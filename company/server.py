@@ -38,6 +38,7 @@ class App:
         totals["tokens_today"] = self.db.tokens_today()
         totals["running"] = self.company.busy()
         state["server_time"] = now_iso()
+        state["candidates"] = int(getattr(self.cfg, "candidates", 3) or 3)
         return state
 
     def deliverable_text(self, run_id: str | None) -> tuple[str, str]:
@@ -107,6 +108,7 @@ def make_handler(app: App):
                     limit = 40
                 return self._json({
                     "steps": app.db.recent_steps(limit),
+                    "candidates": app.db.recent_candidates(60),
                     "proposals": app.db.proposals(20),
                     "reviews": app.db.reviews(10),
                 })
@@ -183,7 +185,7 @@ def make_handler(app: App):
             try:
                 if path == "/api/run":
                     request = str(data.get("request") or "").strip()
-                    run_id = app.company.start(request)
+                    run_id = app.company.start(request, data.get("candidates"))
                     return self._json({"run_id": run_id, "status": "running"}, 202)
                 run_id = app.company.start_scan()
                 return self._json({"run_id": run_id, "status": "running"}, 202)
