@@ -74,6 +74,14 @@ class Config:
             self.review_token_cap = int(os.environ.get("REVIEW_TOKEN_CAP", "1500"))
         except ValueError:
             self.review_token_cap = 1500
+        # سقوف الكوتة: صفر معناها مفتوح. لوحة التحكم هي اللي بتحطها في settings.json
+        self.per_day_cap = 0
+        self.per_agent_cap = 0
+        # عدد المرشحين لكل مهمة: ٣ افتراضيًا، وبيتقرا من settings.json
+        try:
+            self.candidates = max(1, min(4, int(os.environ.get("CANDIDATES", "3"))))
+        except ValueError:
+            self.candidates = 3
 
     def model_for(self, agent_key: str) -> str:
         return self.models.get(agent_key) or self.model
