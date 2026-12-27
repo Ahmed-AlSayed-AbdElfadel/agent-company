@@ -1,0 +1,83 @@
+"""إعدادات الشركة: تقرا ملف .env وتحوّله لإعدادات جاهزة."""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
+
+
+def load_env(path: Path | None = None) -> None:
+    """يقرا .env لو موجود. القيم اللي في البيئة الاصلا بتفضل هي اللي تتحسب."""
+    path = path or (ROOT / ".env")
+    if not path.exists():
+        return
+    try:
+        raw = path.read_text(encoding="utf-8")
+    except OSError:
+        return
+    for line in raw.splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+        if key and key not in os.environ:
+            os.environ[key] = value
+
+
+def _flag(name: str, default: str = "0") -> bool:
+    return os.environ.get(name, default).strip().lower() in ("1", "true", "yes", "on")
+
+
+class Config:
+    def __init__(self) -> None:
+        load_env()
+        self.api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+        self.model = (os.environ.get("GEMINI_MODEL", "").strip() or DEFAULT_MODEL)
+        # سلّم الموديلات: كل وظيفة ليها موديلها، وكلهم من الإعدادات مش من الكود
+        cheap = os.environ.get("MODEL_CHEAP", "").strip() or self.model
+        self.models = {
+            "writer": os.environ.get("MODEL_WRITER", "").strip() or self.model,
+            "reviewer": os.environ.get("MODEL_REVIEWER", "").strip() or self.model,
+            "orchestrator": os.environ.get("MODEL_ORCHESTRATOR", "").strip() or cheap,
+            "updater": os.environ.get("MODEL_UPDATER", "").strip() or cheap,
+            "product": os.environ.get("MODEL_REVIEW", "").strip() or cheap,
+        }
+        ladder = [m.strip() for m in os.environ.get("MODEL_LADDER", "").split(",") if m.strip()]
+        self.model_ladder = ladder or list(dict.fromkeys([self.model, cheap]))
+        self.groq_api_key = os.environ.get("GROQ_API_KEY", "").strip()
+        self.groq_model = os.environ.get("GROQ_MODEL", "").strip() or "llama-3.3-70b-versatile"
+        # من غير مفتاح = وضع تجربة دايمًا، حتى لو DRY_RUN=0
+        self.dry_run = (not self.api_key) or _flag("DRY_RUN")
+        self.host = os.environ.get("HOST", "0.0.0.0").strip() or "0.0.0.0"
+        try:
+            self.port = int(os.environ.get("PORT", "8000"))
+        except ValueError:
+            self.port = 8000
+        try:
+            self.step_delay = max(0.0, float(os.environ.get("DRY_STEP_DELAY", "1.1")))
+        except ValueError:
+            self.step_delay = 1.1
+        self.updater_every_run = _flag("UPDATER_EVERY_RUN", "1")
+        try:
+            self.max_tasks = max(1, min(4, int(os.environ.get("MAX_TASKS", "3"))))
+        except ValueError:
+            self.max_tasks = 3
+        try:
+            self.max_output_tokens = int(os.environ.get("MAX_OUTPUT_TOKENS", "1200"))
+        except ValueError:
+            self.max_output_tokens = 1200
+        try:
+            self.review_token_cap = int(os.environ.get("REVIEW_TOKEN_CAP", "1500"))
+        except ValueError:
+            self.review_token_cap = 1500
+
+    def model_for(self, agent_key: str) -> str:
+        return self.models.get(agent_key) or self.model
+
+    @property
+    def mode(self) -> str:
+        return "dry" if self.dry_run else "live"

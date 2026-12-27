@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b12">
+<title>شركة الوكلاء</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="boot" class="boot">
+  <div class="boot-card">
+    <div class="spinner"></div>
+    <p>بنجهّز المكتب…</p>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">و</div>
+      <div class="brand-text">
+        <h1>شركة الوكلاء</h1>
+        <p id="subtitle">النسخة الأولى — أربعة وكلاء شغالين</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="stat-active">0</b><small>شغّال</small></div>
+      <div class="stat"><b id="stat-tokens">0</b><small>توكن النهاردة</small></div>
+      <div class="stat"><b id="stat-done">0</b><small>مهام خلصت</small></div>
+    </div>
+    <div class="badges">
+      <span id="mode-badge" class="badge">…</span>
+      <span id="model-badge" class="badge ghost">…</span>
+      <button id="deliverable-btn" class="badge link hidden" type="button">آخر تسليم</button>
+    </div>
+  </header>
+
+  <div class="live-strip">
+    <span id="updated-line">…</span>
+    <span id="static-note" hidden>دي نسخة منشورة للعرض بس. تشغيل الشركة من تبويب Actions في الريبو.</span>
+  </div>
+
+  <main class="layout">
+    <section class="stage">
+      <canvas id="office"></canvas>
+      <div id="webgl-warn" class="webgl-warn hidden">
+        الرسم ثلاثي الأبعاد مش شغال على المتصفح ده. جرّب Chrome أو Edge.
+      </div>
+      <div class="legend" aria-hidden="true">
+        <span><i style="background:#22c55e"></i>شغّال</span>
+        <span><i style="background:#f59e0b"></i>مستني</span>
+        <span><i style="background:#3b82f6"></i>خلّص</span>
+        <span><i style="background:#64748b"></i>مستريح</span>
+        <span><i style="background:#334155"></i>مش متعيّن</span>
+      </div>
+      <div class="hint">اسحب بالماوس للف — عجلة الماوس للتقريب — دوس على أي مكتب تشوف تفاصيله</div>
+      <button id="back-btn" class="back-btn hidden" type="button">↩ رجوع للمكتب</button>
+      <button id="drawer-btn" class="drawer-btn" type="button">الفريق والسجل</button>
+    </section>
+
+    <aside class="side" id="side">
+      <div class="side-head">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="team" type="button">الفريق</button>
+          <button class="tab" data-tab="log" type="button">السجل</button>
+          <button class="tab" data-tab="props" type="button">المقترحات</button>
+        </div>
+        <button id="side-close" class="side-close" type="button" aria-label="قفل">×</button>
+      </div>
+      <div class="tab-body" id="tab-team"></div>
+      <div class="tab-body" id="tab-log" hidden></div>
+      <div class="tab-body" id="tab-props" hidden></div>
+    </aside>
+  </main>
+
+  <footer class="composer">
+    <div class="composer-inner">
+      <input id="request" type="text" placeholder="اكتب طلبك للشركة… مثال: ٣ أفكار بوستات لمتجر ملابس صيفي" autocomplete="off" enterkeyhint="send">
+      <button id="run-btn" class="btn primary" type="button">شغّل الشركة</button>
+      <button id="demo-btn" class="btn ghost" type="button">مهمة تجريبية</button>
+    </div>
+    <div class="status-line"><span id="status-line">جاهزين. اكتب طلب وابدأ.</span></div>
+  </footer>
+</div>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <button id="modal-close" class="modal-close" type="button" aria-label="قفل">×</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/three@0.160.0/build/three.min.js" onerror="window.__threeCdnFailed=true"></script>
+<script src="app.js"></script>
+</body>
+</html>

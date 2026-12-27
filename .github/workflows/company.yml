@@ -1,0 +1,47 @@
+name: company
+
+# التشغيل المجدول بس، ومعاه تشغيل يدوي من تبويب Actions.
+# مفيش push ولا pull_request ولا pull_request_target، لأن الشغل بيمسك
+# GEMINI_API_KEY من السيكرتس، وأي تريجر من برّه الريبو ممكن يعرّضه.
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: company-run
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: تشغيل دورة واحدة
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          RUNS_PER_DAY: '48'
+          RUN_TIMEOUT: '240'
+        run: python3 publish.py
+
+      - name: كوميت بس لما يحصل تغيير فعلي
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "مفيش تغيير، مفيش كوميت."
+            exit 0
+          fi
+          git config user.name "agent-company"
+          git config user.email "agent-company@users.noreply.github.com"
+          git add -A
+          git commit -m "company: run $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          git push

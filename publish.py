@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""تشغيل الشركة مرة واحدة — ده اللي جيت هب أكشنز بينده عليه كل ٥ دقايق.
+
+بياخد أول مهمة حالتها pending من tasks.json، بيشغّل الشركة عليها، وبعدين بيكتب
+state.json وlog.json اللي صفحة المكتب بتقراهم. لو مفيش مفتاح، أو مفيش مهمة،
+أو الكوتة اليومية خلصت، بيقفل من غير ما يغيّر حاجة.
+
+    python3 publish.py            # اللي الأكشنز بتعمله
+    DEMO=1 python3 publish.py     # تجربة من غير مفتاح (بتعمل حالة عرض)
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import time
+import traceback
+from datetime import datetime
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+sys.path.insert(0, str(BASE))
+
+from company.config import Config  # noqa: E402
+from company.db import DB  # noqa: E402
+from company.llm import LLM  # noqa: E402
+from company.pipeline import Company  # noqa: E402
+from company.state import StateStore  # noqa: E402
+
+STATE = BASE / "state.json"
+LOG = BASE / "log.json"
+TASKS = BASE / "tasks.json"
+DB_PATH = BASE / "data" / "company.db"
+OUTPUTS = BASE / "outputs"
+
+RUNS_PER_DAY = int(os.environ.get("RUNS_PER_DAY", "48") or "48")
+RUN_TIMEOUT = int(os.environ.get("RUN_TIMEOUT", "240") or "240")
+LOG_KEEP = 200
+
+
+def now_iso() -> str:
+    return datetime.now().astimezone().replace(microsecond=0).isoformat()
+
+
+def today() -> str:
+    return datetime.now().astimezone().date().isoformat()
+
+
+def load_json(path: Path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return default
+
+
+def write_json(path: Path, data) -> None:
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+
+def payload(cfg: Config, store: StateStore, db: DB) -> dict:
+    """نفس الشكل اللي السيرفر المحلي بيبعته، عشان الصفحة تبقى واحدة في الحالتين."""
+    state = store.snapshot()
+    by_seat = db.tokens_by_seat_today()
+    for seat in state.get("seats", []):
+        seat["tokens_today"] = by_seat.get(seat["id"], 0)
+        seat["model"] = cfg.model_for(seat["id"]) if seat.get("kind") == "agent" else ""
+    totals = state.setdefault("totals", {})
+    totals["tokens_today"] = db.tokens_today()
+    totals["running"] = False
+    state["server_time"] = now_iso()
+    return state
+
+
+def merged_log(state: dict, db: DB) -> dict:
+    """السجل بيكمل من تشغيل للتشغيل، لأن قاعدة البيانات نفسها مش بترفع مع الريبو."""
+    fresh = db.recent_steps(LOG_KEEP)
+    known = {step.get("id") for step in fresh}
+    old = load_json(LOG, {}) or {}
+    steps = fresh + [s for s in (old.get("steps") or []) if s.get("id") not in known]
+    return {
+        "steps": steps[:LOG_KEEP],
+        "proposals": (state.get("proposals") or [])[:20],
+        "reviews": (state.get("reviews") or [])[:10],
+    }
+
+
+def run_one(cfg: Config, store: StateStore, db: DB, request: str) -> dict:
+    company = Company(cfg, store, db, LLM(cfg), OUTPUTS)
+    company.start(request)
+    deadline = time.time() + RUN_TIMEOUT
+    while company.busy() and time.time() < deadline:
+        time.sleep(1)
+    return store.data.get("last_run") or {}
+
+
+def main() -> int:
+    cfg = Config()
+    demo = os.environ.get("DEMO", "").strip() in ("1", "true", "yes")
+
+    if not cfg.api_key and not demo:
+        print("مفيش GEMINI_API_KEY في سيكرتس الريبو، فمفيش شغل حقيقي.")
+        print("الصفحة هتفضل على آخر حالة محفوظة، وده اللي باين فيها.")
+        return 0
+
+    tasks = load_json(TASKS, [])
+    if not isinstance(tasks, list):
+        print("tasks.json مش قايمة. مش هعمل حاجة.")
+        return 0
+    pending = [t for t in tasks if isinstance(t, dict) and t.get("status") == "pending"]
+    if not pending:
+        print("مفيش مهام مستنية في tasks.json.")
+        return 0
+    task = pending[0]
+
+    store = StateStore(STATE, cfg.mode, cfg.model)
+    company_state = store.data.setdefault("company", {})
+    usage = company_state.get("usage") or {}
+    if usage.get("date") != today():
+        usage = {"date": today(), "runs": 0}
+    if int(usage.get("runs", 0)) >= RUNS_PER_DAY:
+        print(f"الكوتة اليومية خلصت ({usage.get('runs')}/{RUNS_PER_DAY}). الشركة ترجع بكرة.")
+        return 0
+
+    db = DB(DB_PATH)
+    last = run_one(cfg, store, db, str(task.get("request") or ""))
+
+    usage["runs"] = int(usage.get("runs", 0)) + 1
+    store.update(lambda st: st["company"].__setitem__("usage", usage))
+
+    status = last.get("status") or "unknown"
+    task.update({
+        "status": "done" if status == "done" else "failed",
+        "run_id": last.get("id") or "",
+        "deliverable": last.get("deliverable") or "",
+        "finished_at": now_iso(),
+    })
+    if status != "done":
+        task["error"] = (last.get("error") or status)[:300]
+    write_json(TASKS, tasks)
+
+    state = payload(cfg, store, db)
+    write_json(STATE, state)
+    write_json(LOG, merged_log(state, db))
+    print(f"خلصت: {status} — {task.get('request', '')[:60]}")
+    if task.get("deliverable"):
+        print("التسليم:", task["deliverable"])
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except SystemExit:
+        raise
+    except Exception:  # noqa: BLE001 - أي عطل برمجي لازم يبان أحمر في الأكشنز
+        traceback.print_exc()
+        raise SystemExit(1)

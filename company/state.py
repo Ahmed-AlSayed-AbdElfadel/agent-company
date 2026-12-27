@@ -1,0 +1,182 @@
+"""ملف الحالة — المصدر الوحيد للحقيقة. أي حد بيقرا أو يكتب منه بس."""
+from __future__ import annotations
+
+import json
+import threading
+import uuid
+from datetime import datetime
+from pathlib import Path
+from typing import Any, Callable
+
+from .seats import DEPARTMENTS, SEATS
+
+
+def now_iso() -> str:
+    return datetime.now().astimezone().replace(microsecond=0).isoformat()
+
+
+def init_state(mode: str, model: str) -> dict:
+    seats = []
+    for seat in SEATS:
+        seats.append({
+            "id": seat["id"],
+            "name": seat["name"],
+            "role": seat["role"],
+            "dept": seat["dept"],
+            "kind": seat["kind"],
+            "duty": seat.get("duty", ""),
+            "hired": bool(seat.get("hired")),
+            "status": "idle",
+            "task": "",
+            "tokens": 0,
+            "last_summary": "",
+            "updated_at": now_iso(),
+        })
+    return {
+        "company": {
+            "name": "شركة الوكلاء",
+            "owner": "أحمد",
+            "version": "1.0.0",
+            "mode": mode,
+            "model": model,
+            "created_at": now_iso(),
+            "updated_at": now_iso(),
+        },
+        "departments": DEPARTMENTS,
+        "totals": {"tasks_done": 0, "tasks_failed": 0, "running": False},
+        "seats": seats,
+        "proposals": [],
+        "reviews": [],
+        "handoffs": [],
+        "last_run": None,
+    }
+
+
+class StateStore:
+    def __init__(self, path: Path, mode: str = "dry", model: str = "") -> None:
+        self.path = Path(path)
+        self.lock = threading.RLock()
+        self.mode = mode
+        self.model = model
+        self.data: dict = {}
+        self.load()
+
+    # --- قراءة وكتابة
+    def load(self) -> dict:
+        with self.lock:
+            if self.path.exists():
+                try:
+                    self.data = json.loads(self.path.read_text(encoding="utf-8"))
+                    if not isinstance(self.data, dict) or "seats" not in self.data:
+                        raise ValueError("bad state")
+                except (OSError, ValueError, json.JSONDecodeError):
+                    self.data = init_state(self.mode, self.model)
+            else:
+                self.data = init_state(self.mode, self.model)
+            self._sync_company()
+            self._write()
+            return self.data
+
+    def _sync_company(self) -> None:
+        company = self.data.setdefault("company", {})
+        company["mode"] = self.mode
+        company["model"] = self.model
+        self.data["departments"] = DEPARTMENTS
+        self.data.setdefault("handoffs", [])
+        self.data.setdefault("reviews", [])
+        # أي كرسي جديد في seats.py بيتضاف من غير ما نمسح الحالة القديمة
+        known = {s.get("id") for s in self.data.get("seats", [])}
+        for seat in SEATS:
+            if seat["id"] not in known:
+                self.data["seats"].append({
+                    "id": seat["id"], "name": seat["name"], "role": seat["role"],
+                    "dept": seat["dept"], "kind": seat["kind"], "duty": seat.get("duty", ""),
+                    "hired": bool(seat.get("hired")),
+                    "status": "idle", "task": "", "tokens": 0, "last_summary": "",
+                    "updated_at": now_iso(),
+                })
+
+    def _write(self) -> None:
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = self.path.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(self.data, ensure_ascii=False, indent=2), encoding="utf-8")
+        tmp.replace(self.path)
+
+    def snapshot(self) -> dict:
+        with self.lock:
+            return json.loads(json.dumps(self.data, ensure_ascii=False))
+
+    def update(self, fn: Callable[[dict], Any]) -> dict:
+        """تعديل آمن: بنقفل، بنعدّل، بنكتب، وبعدين بنرجع نسخة."""
+        with self.lock:
+            fn(self.data)
+            self.data["company"]["updated_at"] = now_iso()
+            self._write()
+            return json.loads(json.dumps(self.data, ensure_ascii=False))
+
+    # --- مساعدات
+    def seat(self, seat_id: str) -> dict:
+        for seat in self.data.get("seats", []):
+            if seat["id"] == seat_id:
+                return seat
+        raise KeyError(seat_id)
+
+    def set_seat(self, seat_id: str, **fields) -> None:
+        def mutate(state: dict) -> None:
+            for seat in state.get("seats", []):
+                if seat["id"] == seat_id:
+                    seat.update(fields)
+                    seat["updated_at"] = now_iso()
+                    return
+        self.update(mutate)
+
+    def add_tokens(self, seat_id: str, tokens: int) -> None:
+        def mutate(state: dict) -> None:
+            for seat in state.get("seats", []):
+                if seat["id"] == seat_id:
+                    seat["tokens"] = int(seat.get("tokens", 0)) + int(tokens)
+                    seat["updated_at"] = now_iso()
+                    return
+        self.update(mutate)
+
+    def set_totals(self, **fields) -> None:
+        self.update(lambda state: state.setdefault("totals", {}).update(fields))
+
+    def set_last_run(self, payload: dict | None) -> None:
+        self.update(lambda state: state.__setitem__("last_run", payload))
+
+    def add_handoff(self, from_id: str, to_id: str, label: str) -> None:
+        """تسليم شغل من كرسي لكرسي — الكلاب بتمشي على السجل ده."""
+        def mutate(state: dict) -> None:
+            items = state.setdefault("handoffs", [])
+            items.insert(0, {
+                "id": "ho-" + uuid.uuid4().hex[:10],
+                "from": from_id,
+                "to": to_id,
+                "label": (label or "")[:90],
+                "at": now_iso(),
+            })
+            del items[40:]
+        self.update(mutate)
+
+    def add_proposal(self, proposal: dict) -> None:
+        def mutate(state: dict) -> None:
+            items = state.setdefault("proposals", [])
+            items.insert(0, proposal)
+            del items[40:]
+        self.update(mutate)
+
+    def update_proposal(self, proposal_id: str, **fields) -> None:
+        def mutate(state: dict) -> None:
+            for item in state.get("proposals", []):
+                if item.get("id") == proposal_id:
+                    item.update(fields)
+        self.update(mutate)
+
+    def reset_statuses(self) -> None:
+        def mutate(state: dict) -> None:
+            for seat in state.get("seats", []):
+                if seat.get("status") in ("working", "waiting"):
+                    seat["status"] = "idle"
+                    seat["task"] = ""
+        self.update(mutate)

@@ -1,0 +1,19 @@
+# أسرار وإعدادات محلية
+.env
+.env.local
+
+# قاعدة البيانات المحلية (السجل المرفوع هو log.json)
+data/
+*.db
+*.db-journal
+*.sqlite
+
+# بايثون
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ويندوز
+Thumbs.db
+desktop.ini
