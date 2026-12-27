@@ -4,6 +4,7 @@ name: company
 # مفيش push ولا pull_request ولا pull_request_target، لأن الشغل بيمسك
 # GEMINI_API_KEY من السيكرتس، وأي تريجر من برّه الريبو ممكن يعرّضه.
 on:
+  # جيت هب بيأخر أول تشغيل مجدول شوية بعد ما الوركفلو يتضاف، وده طبيعي.
   schedule:
     - cron: '*/5 * * * *'
   workflow_dispatch:
