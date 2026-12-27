@@ -1579,10 +1579,31 @@ async function openSeatPanel(seatId) {
   await refreshSeatPanel(false);
 }
 
+/* في النسخة المنشورة مفيش سيرفر، فبنبني بيانات الكرسي من الحالة والسجل نفسهم. */
+function staticSeatPayload(seatId) {
+  const state = view.data || {};
+  const seat = (state.seats || []).find((s) => s.id === seatId) || {};
+  const steps = (view.steps || []).filter((s) => s.seat_id === seatId);
+  const run = state.last_run || {};
+  const doneKeys = new Set(steps.filter((s) => s.status === "done" && s.task_key)
+    .map((s) => s.task_key));
+  const remaining = (run.plan || [])
+    .filter((t) => t && t.title && !doneKeys.has(t.title))
+    .map((t) => t.title);
+  return {
+    seat: seat,
+    steps: steps,
+    remaining: remaining,
+    run: { id: run.id, request: run.request, status: run.status, at: run.at },
+  };
+}
+
 async function refreshSeatPanel(silent) {
   if (!view.modalSeat) return;
   try {
-    const data = await getJSON("/api/seat?id=" + encodeURIComponent(view.modalSeat));
+    const data = STATIC
+      ? staticSeatPayload(view.modalSeat)
+      : await getJSON("/api/seat?id=" + encodeURIComponent(view.modalSeat));
     renderSeatPanel(data);
   } catch (err) {
     if (!silent) openModal('<div class="m-loading">' + esc(err.message) + "</div>");

@@ -4,6 +4,11 @@
 
 # قاعدة البيانات المحلية (السجل المرفوع هو log.json)
 data/
+config.json
+session*
+*.session
+logs/
+*.log
 *.db
 *.db-journal
 *.sqlite
