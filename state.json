@@ -5,8 +5,8 @@
     "version": "1.0.0",
     "mode": "dry",
     "model": "gemini-3.5-flash-lite",
-    "created_at": "2026-12-27T21:44:44+02:00",
-    "updated_at": "2026-12-27T21:44:45+02:00",
+    "created_at": "2026-12-27T23:53:25+02:00",
+    "updated_at": "2026-12-27T23:53:45+02:00",
     "usage": {
       "date": "2026-12-27",
       "runs": 1
@@ -55,10 +55,10 @@
     }
   ],
   "totals": {
-    "tasks_done": 1,
+    "tasks_done": 3,
     "tasks_failed": 0,
     "running": false,
-    "tokens_today": 3413
+    "tokens_today": 11441
   },
   "seats": [
     {
@@ -73,7 +73,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T21:44:44+02:00",
+      "updated_at": "2026-12-27T23:53:25+02:00",
       "tokens_today": 0,
       "model": ""
     },
@@ -89,7 +89,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T21:44:44+02:00",
+      "updated_at": "2026-12-27T23:53:25+02:00",
       "tokens_today": 0,
       "model": ""
     },
@@ -105,7 +105,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T21:44:44+02:00",
+      "updated_at": "2026-12-27T23:53:25+02:00",
       "tokens_today": 0,
       "model": ""
     },
@@ -119,10 +119,10 @@
       "hired": true,
       "status": "done",
       "task": "خلّص",
-      "tokens": 228,
+      "tokens": 855,
       "last_summary": "قسّم الطلب لـ 2 مهام",
-      "updated_at": "2026-12-27T21:44:44+02:00",
-      "tokens_today": 228,
+      "updated_at": "2026-12-27T23:53:44+02:00",
+      "tokens_today": 855,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -134,10 +134,10 @@
       "duty": "بيبص على سجل الشركة كل يوم ويطلع منه اقتراح واحد بس للتغيير، بالأرقام. شغال بسقف توكن يومي صريح، وعمره ما بيطبّق حاجة لوحده — أحمد اللي بيوافق أو يرفض.",
       "hired": true,
       "status": "done",
-      "task": "خلّص",
-      "tokens": 0,
-      "last_summary": "",
-      "updated_at": "2026-12-27T21:44:44+02:00",
+      "task": "",
+      "tokens": 469,
+      "last_summary": "مراجعة 2026-12-27: نقلل توكن المراجعة نفسها",
+      "updated_at": "2026-12-27T23:53:33+02:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -148,13 +148,13 @@
       "dept": "design",
       "kind": "agent",
       "duty": "يصمم شكل الشاشات والأزرار والتناسق البصري.",
-      "hired": false,
-      "status": "idle",
-      "task": "",
-      "tokens": 0,
-      "last_summary": "",
-      "updated_at": "2026-12-27T21:44:44+02:00",
-      "tokens_today": 0,
+      "hired": true,
+      "status": "done",
+      "task": "خلّص",
+      "tokens": 681,
+      "last_summary": "مصمم واجهات: لخّص نفس الطلب في نقاط قصيرة قابلة للتنفيذ: اقترح ٣ مهام أول",
+      "updated_at": "2026-12-27T23:53:44+02:00",
+      "tokens_today": 681,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -164,13 +164,13 @@
       "dept": "design",
       "kind": "agent",
       "duty": "يرتّب خطوات المستخدم عشان يوصل لهدفه بأقل مجهود.",
-      "hired": false,
-      "status": "idle",
-      "task": "",
-      "tokens": 0,
-      "last_summary": "",
-      "updated_at": "2026-12-27T21:44:44+02:00",
-      "tokens_today": 0,
+      "hired": true,
+      "status": "done",
+      "task": "خلّص",
+      "tokens": 680,
+      "last_summary": "مصمم تجربة: لخّص نفس الطلب في نقاط قصيرة قابلة للتنفيذ: اقترح ٣ مهام أول",
+      "updated_at": "2026-12-27T23:53:44+02:00",
+      "tokens_today": 680,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -180,12 +180,12 @@
       "dept": "design",
       "kind": "agent",
       "duty": "يعمل بوسترات وهوية بصرية للبراندات.",
-      "hired": false,
+      "hired": true,
       "status": "idle",
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T21:44:44+02:00",
+      "updated_at": "2026-12-27T23:53:25+02:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -196,12 +196,12 @@
       "dept": "design",
       "kind": "agent",
       "duty": "يعمل أنيميشن قصير وشاشات متحركة.",
-      "hired": false,
+      "hired": true,
       "status": "idle",
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T21:44:44+02:00",
+      "updated_at": "2026-12-27T23:53:25+02:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -212,12 +212,12 @@
       "dept": "engineering",
       "kind": "agent",
       "duty": "يكتب خدمات السيرفر وقواعد البيانات.",
-      "hired": false,
+      "hired": true,
       "status": "idle",
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T21:44:44+02:00",
+      "updated_at": "2026-12-27T23:53:25+02:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -228,12 +228,12 @@
       "dept": "engineering",
       "kind": "agent",
       "duty": "يبني واجهات الويب اللي المستخدم بيشوفها.",
-      "hired": false,
+      "hired": true,
       "status": "idle",
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T21:44:44+02:00",
+      "updated_at": "2026-12-27T23:53:25+02:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -244,12 +244,12 @@
       "dept": "engineering",
       "kind": "agent",
       "duty": "يبني تطبيقات الأندرويد والآيفون.",
-      "hired": false,
+      "hired": true,
       "status": "idle",
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T21:44:44+02:00",
+      "updated_at": "2026-12-27T23:53:25+02:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -260,12 +260,12 @@
       "dept": "engineering",
       "kind": "agent",
       "duty": "يجهّز التشغيل والنشر والمتابعة.",
-      "hired": false,
+      "hired": true,
       "status": "idle",
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T21:44:44+02:00",
+      "updated_at": "2026-12-27T23:53:25+02:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -276,12 +276,12 @@
       "dept": "engineering",
       "kind": "agent",
       "duty": "ينقل البيانات ويجهّزها للتحليل.",
-      "hired": false,
+      "hired": true,
       "status": "idle",
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T21:44:44+02:00",
+      "updated_at": "2026-12-27T23:53:25+02:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -292,13 +292,13 @@
       "dept": "engineering",
       "kind": "agent",
       "duty": "يراجع الكود قبل ما يدخل الشركة.",
-      "hired": false,
-      "status": "idle",
-      "task": "",
-      "tokens": 0,
-      "last_summary": "",
-      "updated_at": "2026-12-27T21:44:44+02:00",
-      "tokens_today": 0,
+      "hired": true,
+      "status": "done",
+      "task": "خلّص",
+      "tokens": 1757,
+      "last_summary": "pick — مرشح 1",
+      "updated_at": "2026-12-27T23:53:44+02:00",
+      "tokens_today": 1757,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -311,10 +311,10 @@
       "hired": true,
       "status": "done",
       "task": "خلّص",
-      "tokens": 1584,
-      "last_summary": "pass — 8/10",
-      "updated_at": "2026-12-27T21:44:44+02:00",
-      "tokens_today": 1584,
+      "tokens": 2991,
+      "last_summary": "pick — مرشح 1",
+      "updated_at": "2026-12-27T23:53:29+02:00",
+      "tokens_today": 2991,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -324,12 +324,12 @@
       "dept": "qa",
       "kind": "agent",
       "duty": "يجرّب الميزات ويلاقي الأخطاء.",
-      "hired": false,
+      "hired": true,
       "status": "idle",
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T21:44:44+02:00",
+      "updated_at": "2026-12-27T23:53:25+02:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -340,12 +340,12 @@
       "dept": "qa",
       "kind": "agent",
       "duty": "يتأكد إن المفاتيح والبيانات محمية.",
-      "hired": false,
+      "hired": true,
       "status": "idle",
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T21:44:44+02:00",
+      "updated_at": "2026-12-27T23:53:25+02:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -356,12 +356,12 @@
       "dept": "qa",
       "kind": "agent",
       "duty": "يدوّر على الثغرات قبل غيرك ما يلاقيها.",
-      "hired": false,
+      "hired": true,
       "status": "idle",
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T21:44:44+02:00",
+      "updated_at": "2026-12-27T23:53:25+02:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -373,12 +373,12 @@
       "kind": "agent",
       "duty": "بيكتب المحتوى والتسليمات بالعربي المصري الواضح، على قد المهمة بالظبط.",
       "hired": true,
-      "status": "done",
-      "task": "خلّص",
-      "tokens": 1314,
-      "last_summary": "لخّص نفس الطلب في نقاط قصيرة قابلة للتنفيذ: اقترح ٣ مهام أولى تنفع الشركة تبدأ ب",
-      "updated_at": "2026-12-27T21:44:44+02:00",
-      "tokens_today": 1314,
+      "status": "idle",
+      "task": "",
+      "tokens": 0,
+      "last_summary": "",
+      "updated_at": "2026-12-27T23:53:25+02:00",
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -388,13 +388,13 @@
       "dept": "marketing",
       "kind": "agent",
       "duty": "ينشر ويتفاعل على السوشيال ميديا.",
-      "hired": false,
-      "status": "idle",
-      "task": "",
-      "tokens": 0,
-      "last_summary": "",
-      "updated_at": "2026-12-27T21:44:44+02:00",
-      "tokens_today": 0,
+      "hired": true,
+      "status": "done",
+      "task": "خلّص",
+      "tokens": 1165,
+      "last_summary": "مسؤول سوشيال: لخّص نفس الطلب في نقاط قصيرة قابلة للتنفيذ: اكتب ٣ أفكار بوس",
+      "updated_at": "2026-12-27T23:53:29+02:00",
+      "tokens_today": 1165,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -404,13 +404,13 @@
       "dept": "marketing",
       "kind": "agent",
       "duty": "يجّهز حملات الإعلانات ويقيس نتايجها.",
-      "hired": false,
-      "status": "idle",
-      "task": "",
-      "tokens": 0,
-      "last_summary": "",
-      "updated_at": "2026-12-27T21:44:44+02:00",
-      "tokens_today": 0,
+      "hired": true,
+      "status": "done",
+      "task": "خلّص",
+      "tokens": 1179,
+      "last_summary": "مسؤول إعلانات: لخّص نفس الطلب في نقاط قصيرة قابلة للتنفيذ: اكتب ٣ أفكار بوس",
+      "updated_at": "2026-12-27T23:53:29+02:00",
+      "tokens_today": 1179,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -420,13 +420,13 @@
       "dept": "marketing",
       "kind": "agent",
       "duty": "يقرا الأرقام ويقول إيه اللي بيجيب نتيجة.",
-      "hired": false,
-      "status": "idle",
-      "task": "",
-      "tokens": 0,
-      "last_summary": "",
-      "updated_at": "2026-12-27T21:44:44+02:00",
-      "tokens_today": 0,
+      "hired": true,
+      "status": "done",
+      "task": "خلّص",
+      "tokens": 1272,
+      "last_summary": "محلل نمو: لخّص نفس الطلب في نقاط قصيرة قابلة للتنفيذ: اقترح ٣ مهام أول",
+      "updated_at": "2026-12-27T23:53:44+02:00",
+      "tokens_today": 1272,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -436,12 +436,12 @@
       "dept": "media",
       "kind": "agent",
       "duty": "يخطط ويجهّز فيديوهات وريلز.",
-      "hired": false,
+      "hired": true,
       "status": "idle",
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T21:44:44+02:00",
+      "updated_at": "2026-12-27T23:53:25+02:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -452,12 +452,12 @@
       "dept": "media",
       "kind": "agent",
       "duty": "يظبط الصوت والموسيقى.",
-      "hired": false,
+      "hired": true,
       "status": "idle",
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T21:44:44+02:00",
+      "updated_at": "2026-12-27T23:53:25+02:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -468,12 +468,12 @@
       "dept": "media",
       "kind": "agent",
       "duty": "يعدّل الصور ويجهّزها للنشر.",
-      "hired": false,
+      "hired": true,
       "status": "idle",
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T21:44:44+02:00",
+      "updated_at": "2026-12-27T23:53:25+02:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -484,12 +484,12 @@
       "dept": "data",
       "kind": "agent",
       "duty": "يوصل الموديلات ويبني الوكلاء.",
-      "hired": false,
+      "hired": true,
       "status": "idle",
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T21:44:44+02:00",
+      "updated_at": "2026-12-27T23:53:25+02:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -500,12 +500,12 @@
       "dept": "data",
       "kind": "agent",
       "duty": "يحلل البيانات ويطلع منها قرار.",
-      "hired": false,
+      "hired": true,
       "status": "idle",
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T21:44:44+02:00",
+      "updated_at": "2026-12-27T23:53:25+02:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -516,12 +516,12 @@
       "dept": "data",
       "kind": "agent",
       "duty": "يحسّن صياغة الأوامر اللي بتوصل للموديلات.",
-      "hired": false,
+      "hired": true,
       "status": "idle",
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T21:44:44+02:00",
+      "updated_at": "2026-12-27T23:53:25+02:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -535,10 +535,10 @@
       "hired": true,
       "status": "done",
       "task": "خلّص",
-      "tokens": 287,
+      "tokens": 861,
       "last_summary": "اقترح 3 حاجات (معتمد للمراجعة)",
-      "updated_at": "2026-12-27T21:44:44+02:00",
-      "tokens_today": 287,
+      "updated_at": "2026-12-27T23:53:44+02:00",
+      "tokens_today": 861,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -548,151 +548,466 @@
       "dept": "special",
       "kind": "agent",
       "duty": "يبحث في المصادر الخارجية ويرجع بمعلومات موثقة.",
-      "hired": false,
+      "hired": true,
       "status": "idle",
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T21:44:44+02:00",
+      "updated_at": "2026-12-27T23:53:25+02:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     }
   ],
   "proposals": [
     {
-      "id": "prop-da787b99",
+      "id": "prop-4a81d8d5",
       "title": "أدوات تقييم جودة النصوص",
       "why": "بوابة الجودة محتاجة مقياس ثابت بدل الإحساس.",
       "body": "التحقق: اختار أداة مجانية، جرّبها على ٥ تسليمات معروفة، وشوف هل نتايجها متسقة.",
       "status": "معتمد للمراجعة",
       "by": "المحدّث",
-      "created_at": "2026-12-27T21:44:44+02:00",
+      "created_at": "2026-12-27T23:53:43+02:00",
       "notes": "الاقتراحات واضحة ومكتوب معاها خطوات تحقق. متعتمدة كأفكار بس، ومحتاجة قرار أحمد وتجربة قبل أي استخدام."
     },
     {
-      "id": "prop-25534845",
+      "id": "prop-9edcffd6",
       "title": "موديلات مفتوحة تشتغل على الجهاز (Ollama)",
       "why": "من غير تكلفة ولا إنترنت، وممكن تبقى خطة بديلة لو المفتاح خلص.",
       "body": "التحقق: نزّل Ollama على اللاب، جرّب موديل صغير على مهمة كتابة واحدة، وقارن الجودة بالوقت والتوكن.",
       "status": "معتمد للمراجعة",
       "by": "المحدّث",
-      "created_at": "2026-12-27T21:44:44+02:00",
+      "created_at": "2026-12-27T23:53:43+02:00",
       "notes": "الاقتراحات واضحة ومكتوب معاها خطوات تحقق. متعتمدة كأفكار بس، ومحتاجة قرار أحمد وتجربة قبل أي استخدام."
     },
     {
-      "id": "prop-93e56051",
+      "id": "prop-4be64f30",
       "title": "موديلات Flash-Lite المجانية من Google",
       "why": "أرخص وأسرع فئة في عيلة Gemini، مناسبة لمهام الوكلاء القصيرة.",
       "body": "التحقق: افتح صفحة الموديلات في Google AI Studio، شوف الموديلات المتاحة في الطبقة المجانية، وجرّب واحد منهم على مهمة تجريبية قبل ما يتحط في .env.",
       "status": "معتمد للمراجعة",
       "by": "المحدّث",
-      "created_at": "2026-12-27T21:44:44+02:00",
+      "created_at": "2026-12-27T23:53:43+02:00",
+      "notes": "الاقتراحات واضحة ومكتوب معاها خطوات تحقق. متعتمدة كأفكار بس، ومحتاجة قرار أحمد وتجربة قبل أي استخدام."
+    },
+    {
+      "id": "prop-6f28d70d",
+      "title": "أدوات تقييم جودة النصوص",
+      "why": "بوابة الجودة محتاجة مقياس ثابت بدل الإحساس.",
+      "body": "التحقق: اختار أداة مجانية، جرّبها على ٥ تسليمات معروفة، وشوف هل نتايجها متسقة.",
+      "status": "معتمد للمراجعة",
+      "by": "المحدّث",
+      "created_at": "2026-12-27T23:53:29+02:00",
+      "notes": "الاقتراحات واضحة ومكتوب معاها خطوات تحقق. متعتمدة كأفكار بس، ومحتاجة قرار أحمد وتجربة قبل أي استخدام."
+    },
+    {
+      "id": "prop-929dc1de",
+      "title": "موديلات مفتوحة تشتغل على الجهاز (Ollama)",
+      "why": "من غير تكلفة ولا إنترنت، وممكن تبقى خطة بديلة لو المفتاح خلص.",
+      "body": "التحقق: نزّل Ollama على اللاب، جرّب موديل صغير على مهمة كتابة واحدة، وقارن الجودة بالوقت والتوكن.",
+      "status": "معتمد للمراجعة",
+      "by": "المحدّث",
+      "created_at": "2026-12-27T23:53:29+02:00",
+      "notes": "الاقتراحات واضحة ومكتوب معاها خطوات تحقق. متعتمدة كأفكار بس، ومحتاجة قرار أحمد وتجربة قبل أي استخدام."
+    },
+    {
+      "id": "prop-0db5a4bd",
+      "title": "موديلات Flash-Lite المجانية من Google",
+      "why": "أرخص وأسرع فئة في عيلة Gemini، مناسبة لمهام الوكلاء القصيرة.",
+      "body": "التحقق: افتح صفحة الموديلات في Google AI Studio، شوف الموديلات المتاحة في الطبقة المجانية، وجرّب واحد منهم على مهمة تجريبية قبل ما يتحط في .env.",
+      "status": "معتمد للمراجعة",
+      "by": "المحدّث",
+      "created_at": "2026-12-27T23:53:29+02:00",
+      "notes": "الاقتراحات واضحة ومكتوب معاها خطوات تحقق. متعتمدة كأفكار بس، ومحتاجة قرار أحمد وتجربة قبل أي استخدام."
+    },
+    {
+      "id": "prop-050059a5",
+      "title": "أدوات تقييم جودة النصوص",
+      "why": "بوابة الجودة محتاجة مقياس ثابت بدل الإحساس.",
+      "body": "التحقق: اختار أداة مجانية، جرّبها على ٥ تسليمات معروفة، وشوف هل نتايجها متسقة.",
+      "status": "معتمد للمراجعة",
+      "by": "المحدّث",
+      "created_at": "2026-12-27T23:53:28+02:00",
+      "notes": "الاقتراحات واضحة ومكتوب معاها خطوات تحقق. متعتمدة كأفكار بس، ومحتاجة قرار أحمد وتجربة قبل أي استخدام."
+    },
+    {
+      "id": "prop-68b3c62e",
+      "title": "موديلات مفتوحة تشتغل على الجهاز (Ollama)",
+      "why": "من غير تكلفة ولا إنترنت، وممكن تبقى خطة بديلة لو المفتاح خلص.",
+      "body": "التحقق: نزّل Ollama على اللاب، جرّب موديل صغير على مهمة كتابة واحدة، وقارن الجودة بالوقت والتوكن.",
+      "status": "معتمد للمراجعة",
+      "by": "المحدّث",
+      "created_at": "2026-12-27T23:53:28+02:00",
+      "notes": "الاقتراحات واضحة ومكتوب معاها خطوات تحقق. متعتمدة كأفكار بس، ومحتاجة قرار أحمد وتجربة قبل أي استخدام."
+    },
+    {
+      "id": "prop-2215abb8",
+      "title": "موديلات Flash-Lite المجانية من Google",
+      "why": "أرخص وأسرع فئة في عيلة Gemini، مناسبة لمهام الوكلاء القصيرة.",
+      "body": "التحقق: افتح صفحة الموديلات في Google AI Studio، شوف الموديلات المتاحة في الطبقة المجانية، وجرّب واحد منهم على مهمة تجريبية قبل ما يتحط في .env.",
+      "status": "معتمد للمراجعة",
+      "by": "المحدّث",
+      "created_at": "2026-12-27T23:53:28+02:00",
       "notes": "الاقتراحات واضحة ومكتوب معاها خطوات تحقق. متعتمدة كأفكار بس، ومحتاجة قرار أحمد وتجربة قبل أي استخدام."
     }
   ],
-  "reviews": [],
+  "reviews": [
+    {
+      "id": "rev-79a436da",
+      "date": "2026-12-27",
+      "title": "نقلل توكن المراجعة نفسها",
+      "body": "نقصّر ملخص المراجعة اليومية لأرقام أساسية بس، ونخلي التفاصيل تظهر عند الطلب.",
+      "why": "المراجعة النهاردة كلّفت جزء من 7051 توكن اتصرقت في اليوم.",
+      "kind": "prompt_fix",
+      "target": "product",
+      "status": "pending",
+      "created_at": "2026-12-27T23:53:33+02:00",
+      "tokens": 469,
+      "repeat_of": ""
+    }
+  ],
   "handoffs": [
     {
-      "id": "ho-de377ddb7c",
+      "id": "ho-07cbe6b80d",
       "from": "reviewer",
       "to": "ahmed",
       "label": "التسليم جاهز",
-      "at": "2026-12-27T21:44:44+02:00"
+      "at": "2026-12-27T23:53:44+02:00"
     },
     {
-      "id": "ho-ec82d0a744",
-      "from": "reviewer",
-      "to": "orchestrator",
-      "label": "تم: نسخة مختصرة",
-      "at": "2026-12-27T21:44:44+02:00"
-    },
-    {
-      "id": "ho-14db286ff5",
-      "from": "reviewer",
+      "id": "ho-cad2ba16e3",
+      "from": "code_review",
       "to": "orchestrator",
       "label": "تم: المسودة الأساسية",
-      "at": "2026-12-27T21:44:44+02:00"
+      "at": "2026-12-27T23:53:44+02:00"
     },
     {
-      "id": "ho-10a7aedf48",
+      "id": "ho-a9ec636d8f",
+      "from": "code_review",
+      "to": "orchestrator",
+      "label": "تم: نسخة مختصرة",
+      "at": "2026-12-27T23:53:44+02:00"
+    },
+    {
+      "id": "ho-78a204acad",
+      "from": "growth",
+      "to": "code_review",
+      "label": "حكم على: نسخة مختصرة",
+      "at": "2026-12-27T23:53:44+02:00"
+    },
+    {
+      "id": "ho-42de076df2",
+      "from": "growth",
+      "to": "code_review",
+      "label": "حكم على: المسودة الأساسية",
+      "at": "2026-12-27T23:53:44+02:00"
+    },
+    {
+      "id": "ho-f86793e3e7",
       "from": "updater",
       "to": "reviewer",
       "label": "مراجعة اقتراحات المحدّث",
-      "at": "2026-12-27T21:44:44+02:00"
+      "at": "2026-12-27T23:53:43+02:00"
     },
     {
-      "id": "ho-17724d6617",
-      "from": "reviewer",
-      "to": "writer",
-      "label": "تعديل: نسخة مختصرة",
-      "at": "2026-12-27T21:44:44+02:00"
-    },
-    {
-      "id": "ho-8e9795ca33",
-      "from": "reviewer",
-      "to": "writer",
-      "label": "تعديل: المسودة الأساسية",
-      "at": "2026-12-27T21:44:44+02:00"
-    },
-    {
-      "id": "ho-a1758aa404",
-      "from": "writer",
-      "to": "reviewer",
-      "label": "مراجعة: نسخة مختصرة",
-      "at": "2026-12-27T21:44:44+02:00"
-    },
-    {
-      "id": "ho-e84c038383",
-      "from": "writer",
-      "to": "reviewer",
-      "label": "مراجعة: المسودة الأساسية",
-      "at": "2026-12-27T21:44:44+02:00"
-    },
-    {
-      "id": "ho-dda2d15173",
+      "id": "ho-738baaa691",
       "from": "orchestrator",
-      "to": "writer",
+      "to": "ux",
       "label": "نسخة مختصرة",
-      "at": "2026-12-27T21:44:44+02:00"
+      "at": "2026-12-27T23:53:42+02:00"
     },
     {
-      "id": "ho-0c4a6b814e",
+      "id": "ho-2b9ab4c5b2",
       "from": "orchestrator",
-      "to": "writer",
+      "to": "ui",
+      "label": "نسخة مختصرة",
+      "at": "2026-12-27T23:53:42+02:00"
+    },
+    {
+      "id": "ho-5d0af400dc",
+      "from": "orchestrator",
+      "to": "growth",
+      "label": "نسخة مختصرة",
+      "at": "2026-12-27T23:53:42+02:00"
+    },
+    {
+      "id": "ho-f6361d17c2",
+      "from": "orchestrator",
+      "to": "ux",
       "label": "المسودة الأساسية",
-      "at": "2026-12-27T21:44:44+02:00"
+      "at": "2026-12-27T23:53:42+02:00"
+    },
+    {
+      "id": "ho-7da4320d57",
+      "from": "orchestrator",
+      "to": "ui",
+      "label": "المسودة الأساسية",
+      "at": "2026-12-27T23:53:42+02:00"
+    },
+    {
+      "id": "ho-765abfbb2b",
+      "from": "orchestrator",
+      "to": "growth",
+      "label": "المسودة الأساسية",
+      "at": "2026-12-27T23:53:42+02:00"
+    },
+    {
+      "id": "ho-5bcc407a22",
+      "from": "reviewer",
+      "to": "ahmed",
+      "label": "التسليم جاهز",
+      "at": "2026-12-27T23:53:29+02:00"
+    },
+    {
+      "id": "ho-d85d5f61f7",
+      "from": "reviewer",
+      "to": "orchestrator",
+      "label": "تم: المسودة الأساسية",
+      "at": "2026-12-27T23:53:29+02:00"
+    },
+    {
+      "id": "ho-0efe63d39e",
+      "from": "reviewer",
+      "to": "orchestrator",
+      "label": "تم: نسخة مختصرة",
+      "at": "2026-12-27T23:53:29+02:00"
+    },
+    {
+      "id": "ho-5537d8e88e",
+      "from": "ads",
+      "to": "reviewer",
+      "label": "حكم على: المسودة الأساسية",
+      "at": "2026-12-27T23:53:29+02:00"
+    },
+    {
+      "id": "ho-4905ab3000",
+      "from": "ads",
+      "to": "reviewer",
+      "label": "حكم على: نسخة مختصرة",
+      "at": "2026-12-27T23:53:29+02:00"
+    },
+    {
+      "id": "ho-ad4f8d931d",
+      "from": "updater",
+      "to": "reviewer",
+      "label": "مراجعة اقتراحات المحدّث",
+      "at": "2026-12-27T23:53:29+02:00"
+    },
+    {
+      "id": "ho-9952b38275",
+      "from": "orchestrator",
+      "to": "social",
+      "label": "نسخة مختصرة",
+      "at": "2026-12-27T23:53:29+02:00"
+    },
+    {
+      "id": "ho-89ee35b4b9",
+      "from": "orchestrator",
+      "to": "growth",
+      "label": "نسخة مختصرة",
+      "at": "2026-12-27T23:53:29+02:00"
+    },
+    {
+      "id": "ho-9555eba87f",
+      "from": "orchestrator",
+      "to": "ads",
+      "label": "نسخة مختصرة",
+      "at": "2026-12-27T23:53:29+02:00"
+    },
+    {
+      "id": "ho-04c59cae21",
+      "from": "orchestrator",
+      "to": "social",
+      "label": "المسودة الأساسية",
+      "at": "2026-12-27T23:53:29+02:00"
+    },
+    {
+      "id": "ho-658ef751cd",
+      "from": "orchestrator",
+      "to": "growth",
+      "label": "المسودة الأساسية",
+      "at": "2026-12-27T23:53:29+02:00"
+    },
+    {
+      "id": "ho-2a7d533d8b",
+      "from": "orchestrator",
+      "to": "ads",
+      "label": "المسودة الأساسية",
+      "at": "2026-12-27T23:53:29+02:00"
+    },
+    {
+      "id": "ho-cbe387c67f",
+      "from": "reviewer",
+      "to": "ahmed",
+      "label": "التسليم جاهز",
+      "at": "2026-12-27T23:53:28+02:00"
+    },
+    {
+      "id": "ho-928866d918",
+      "from": "reviewer",
+      "to": "orchestrator",
+      "label": "تم: المسودة الأساسية",
+      "at": "2026-12-27T23:53:28+02:00"
+    },
+    {
+      "id": "ho-2693d1ce9a",
+      "from": "reviewer",
+      "to": "orchestrator",
+      "label": "تم: نسخة مختصرة",
+      "at": "2026-12-27T23:53:28+02:00"
+    },
+    {
+      "id": "ho-b2754e5718",
+      "from": "social",
+      "to": "reviewer",
+      "label": "حكم على: المسودة الأساسية",
+      "at": "2026-12-27T23:53:28+02:00"
+    },
+    {
+      "id": "ho-65a2cc0498",
+      "from": "social",
+      "to": "reviewer",
+      "label": "حكم على: نسخة مختصرة",
+      "at": "2026-12-27T23:53:28+02:00"
+    },
+    {
+      "id": "ho-b23becf6ae",
+      "from": "updater",
+      "to": "reviewer",
+      "label": "مراجعة اقتراحات المحدّث",
+      "at": "2026-12-27T23:53:28+02:00"
+    },
+    {
+      "id": "ho-8fedd89293",
+      "from": "orchestrator",
+      "to": "ads",
+      "label": "المسودة الأساسية",
+      "at": "2026-12-27T23:53:28+02:00"
+    },
+    {
+      "id": "ho-046a794f3c",
+      "from": "orchestrator",
+      "to": "social",
+      "label": "المسودة الأساسية",
+      "at": "2026-12-27T23:53:28+02:00"
+    },
+    {
+      "id": "ho-59f55772fa",
+      "from": "orchestrator",
+      "to": "ads",
+      "label": "نسخة مختصرة",
+      "at": "2026-12-27T23:53:28+02:00"
+    },
+    {
+      "id": "ho-7a2d668e1a",
+      "from": "orchestrator",
+      "to": "social",
+      "label": "نسخة مختصرة",
+      "at": "2026-12-27T23:53:28+02:00"
     }
   ],
   "last_run": {
-    "id": "run-20261227-214444",
+    "id": "run-20261227-235341-a9e6",
     "request": "اقترح ٣ مهام أولى تنفع الشركة تبدأ بيها فعليًا لمتجر ملابس صغير، وكل مهمة في سطر واحد.",
     "goal": "تنفيذ الطلب: اقترح ٣ مهام أولى تنفع الشركة تبدأ بيها فعليًا لمتجر ملابس صغير، وكل مهمة في سطر واحد",
     "status": "done",
-    "at": "2026-12-27T21:44:44+02:00",
-    "deliverable": "run-20261227-214444.md",
-    "tokens": 3413,
+    "at": "2026-12-27T23:53:44+02:00",
+    "deliverable": "run-20261227-235341-a9e6.md",
+    "tokens": 4390,
+    "candidates": 3,
     "plan": [
       {
         "title": "المسودة الأساسية",
-        "brief": "اكتب تسليم كامل يرد على الطلب: اقترح ٣ مهام أولى تنفع الشركة تبدأ بيها فعليًا لمتجر ملابس صغير، وكل مهمة في سطر واحد."
+        "brief": "اكتب تسليم كامل يرد على الطلب: اقترح ٣ مهام أولى تنفع الشركة تبدأ بيها فعليًا لمتجر ملابس صغير، وكل مهمة في سطر واحد.",
+        "dept": "marketing"
       },
       {
         "title": "نسخة مختصرة",
-        "brief": "لخّص نفس الطلب في نقاط قصيرة قابلة للتنفيذ: اقترح ٣ مهام أولى تنفع الشركة تبدأ بيها فعليًا لمتجر ملابس صغير، وكل مهمة في سطر واحد."
+        "brief": "لخّص نفس الطلب في نقاط قصيرة قابلة للتنفيذ: اقترح ٣ مهام أولى تنفع الشركة تبدأ بيها فعليًا لمتجر ملابس صغير، وكل مهمة في سطر واحد.",
+        "dept": "marketing"
       }
     ],
     "tasks": [
       {
         "title": "المسودة الأساسية",
+        "dept": "marketing",
         "verdict": "pass",
-        "score": 8
+        "score": 9,
+        "decision": "pick",
+        "winner": 1,
+        "reason": "اخترت محلل نمو لأنه أوضح واحد في الرد على «المسودة الأساسية» ومنظم كفاية. اترفض: مصمم واجهات (8/10)، مصمم تجربة (8/10) — أقصر أو أقل ترتيبًا.",
+        "count": 3,
+        "candidates": [
+          {
+            "seat_id": "growth",
+            "seat_name": "محلل نمو",
+            "role": "أرقام النمو",
+            "score": 9,
+            "chosen": true
+          },
+          {
+            "seat_id": "ui",
+            "seat_name": "مصمم واجهات",
+            "role": "شكل الشاشات",
+            "score": 8,
+            "chosen": false
+          },
+          {
+            "seat_id": "ux",
+            "seat_name": "مصمم تجربة",
+            "role": "رحلة المستخدم",
+            "score": 8,
+            "chosen": false
+          }
+        ]
       },
       {
         "title": "نسخة مختصرة",
+        "dept": "marketing",
         "verdict": "pass",
-        "score": 8
+        "score": 9,
+        "decision": "pick",
+        "winner": 1,
+        "reason": "اخترت محلل نمو لأنه أوضح واحد في الرد على «نسخة مختصرة» ومنظم كفاية. اترفض: مصمم واجهات (8/10)، مصمم تجربة (8/10) — أقصر أو أقل ترتيبًا.",
+        "count": 3,
+        "candidates": [
+          {
+            "seat_id": "growth",
+            "seat_name": "محلل نمو",
+            "role": "أرقام النمو",
+            "score": 9,
+            "chosen": true
+          },
+          {
+            "seat_id": "ui",
+            "seat_name": "مصمم واجهات",
+            "role": "شكل الشاشات",
+            "score": 8,
+            "chosen": false
+          },
+          {
+            "seat_id": "ux",
+            "seat_name": "مصمم تجربة",
+            "role": "رحلة المستخدم",
+            "score": 8,
+            "chosen": false
+          }
+        ]
       }
     ]
   },
-  "server_time": "2026-12-27T21:44:45+02:00"
+  "server_time": "2026-12-27T23:53:45+02:00",
+  "settings": {
+    "model": "gemini-3.5-flash-lite",
+    "candidates": 3,
+    "caps": {
+      "per_request": 800,
+      "per_day": 20000,
+      "per_agent": 2000
+    },
+    "daily_review": true,
+    "dry_run": true,
+    "updated_at": "2026-12-27T23:12:02+02:00",
+    "updated_by": "أحمد (لوحة التحكم)"
+  },
+  "candidates": 3
 }
