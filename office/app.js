@@ -98,19 +98,24 @@ function enableStaticMode() {
 }
 
 /* آخر تحديث: بنقوله بصراحة من غير تجميل. */
+function arNum(n) {
+  return Number(n).toLocaleString("ar-EG", { useGrouping: false });
+}
+
+function arPlural(n, one, two, few, many) {
+  if (n === 1) return one;
+  if (n === 2) return two;
+  if (n >= 3 && n <= 10) return arNum(n) + " " + few;
+  return arNum(n) + " " + many;
+}
+
 function arAgo(minutes) {
   if (minutes < 1) return "دلوقتي";
-  if (minutes === 1) return "قبل دقيقة";
-  if (minutes === 2) return "قبل دقيقتين";
-  if (minutes < 60) return "قبل " + fmtNum(minutes) + " دقيقة";
+  if (minutes < 60) return "قبل " + arPlural(minutes, "دقيقة", "دقيقتين", "دقايق", "دقيقة");
   const hours = Math.floor(minutes / 60);
-  if (hours === 1) return "قبل ساعة";
-  if (hours === 2) return "قبل ساعتين";
-  if (hours < 24) return "قبل " + fmtNum(hours) + " ساعات";
+  if (hours < 24) return "قبل " + arPlural(hours, "ساعة", "ساعتين", "ساعات", "ساعة");
   const days = Math.floor(hours / 24);
-  if (days === 1) return "قبل يوم";
-  if (days === 2) return "قبل يومين";
-  return "قبل " + fmtNum(days) + " يوم";
+  return "قبل " + arPlural(days, "يوم", "يومين", "أيام", "يوم");
 }
 
 function arClock(date) {
