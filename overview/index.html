@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b12">
+<title>شركة الوكلاء: نظرة عامة</title>
+<style>
+:root{
+  --bg:#070b12;
+  --panel:#0e1522;
+  --panel-2:rgba(255,255,255,.035);
+  --line:rgba(255,255,255,.08);
+  --line-strong:rgba(255,255,255,.16);
+  --text:#e9eefb;
+  --muted:#8b97ab;
+  --accent:#8b7cff;
+  --accent-2:#3fb6ff;
+  --green:#22c55e;
+  --amber:#f59e0b;
+  --grey:#64748b;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:
+    radial-gradient(1100px 620px at 82% -12%, rgba(139,124,255,.16), transparent 62%),
+    radial-gradient(900px 520px at 8% 108%, rgba(63,182,255,.12), transparent 60%),
+    var(--bg);
+  color:var(--text);
+  font-family:"Segoe UI","Tahoma","Noto Sans Arabic",system-ui,-apple-system,sans-serif;
+  font-size:15px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1060px;margin:0 auto;padding:22px 16px 40px}
+a{color:#9fb4ff;text-decoration:none;border-bottom:1px solid rgba(159,180,255,.3)}
+a:hover{border-bottom-color:#9fb4ff}
+code{
+  font-family:"Cascadia Mono",Consolas,ui-monospace,monospace;
+  font-size:.86em;
+  direction:ltr;
+  unicode-bidi:embed;
+  display:inline-block;
+  padding:1px 6px;
+  border-radius:7px;
+  background:rgba(139,124,255,.12);
+  border:1px solid rgba(139,124,255,.22);
+  color:#cfc7ff;
+  overflow-wrap:anywhere;
+}
+
+/* ---------- hero ---------- */
+.hero{padding:14px 0 18px}
+.chip{
+  display:inline-block;font-size:11.5px;padding:4px 11px;border-radius:999px;
+  border:1px solid rgba(139,124,255,.35);background:rgba(139,124,255,.12);color:#cfc7ff;
+}
+.hero h1{margin:10px 0 6px;font-size:26px;line-height:1.3;letter-spacing:.2px}
+.hero p{margin:0;color:var(--muted);max-width:60ch}
+.meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12.5px;color:var(--muted)}
+.meta .sep{width:4px;height:4px;border-radius:50%;background:var(--line-strong)}
+
+/* ---------- sections ---------- */
+section{margin-top:34px}
+h2{
+  display:flex;align-items:center;gap:10px;
+  margin:0 0 4px;font-size:18px;letter-spacing:.2px;
+}
+h2 .n{
+  width:26px;height:26px;flex:0 0 26px;border-radius:9px;display:grid;place-items:center;
+  font-size:13px;color:#0a0f19;background:linear-gradient(140deg,#b9a8ff,#7c6bff 55%,#3fb6ff);
+}
+.lead{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+
+/* ---------- flow ---------- */
+.flow{
+  display:grid;
+  grid-template-columns:1fr 26px 1fr 26px 1fr 26px 1fr 26px 1fr;
+  align-items:stretch;
+  gap:6px 0;
+}
+.node{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:12px 13px;display:flex;flex-direction:column;gap:5px;
+  box-shadow:0 10px 26px rgba(0,0,0,.28);
+}
+.node .top{display:flex;align-items:center;gap:7px}
+.node .idx{
+  font-size:11px;width:18px;height:18px;flex:0 0 18px;border-radius:6px;display:grid;place-items:center;
+  background:rgba(255,255,255,.07);color:var(--muted);font-variant-numeric:tabular-nums;
+}
+.node h3{margin:0;font-size:14px}
+.node p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55}
+.node .who{margin-top:auto;font-size:11px;color:#7f8ba0}
+.node.o{border-color:rgba(139,124,255,.4)}
+.node.w{border-color:rgba(63,182,255,.4)}
+.node.q{border-color:rgba(245,158,11,.42)}
+.node.d{border-color:rgba(34,197,94,.42)}
+.arrow{display:grid;place-items:center;color:var(--grey);font-size:19px;line-height:1}
+.arrow::before{content:"←"}
+.loopback{
+  margin-top:10px;font-size:12.5px;color:var(--muted);
+  border-inline-start:2px solid rgba(245,158,11,.45);padding-inline-start:10px;
+}
+.loopback b{color:#f0d9a8;font-weight:600}
+
+/* ---------- side loops ---------- */
+.loops{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.loop{
+  background:var(--panel-2);border:1px dashed var(--line-strong);border-radius:var(--radius);
+  padding:12px 13px;
+}
+.loop h3{margin:0 0 4px;font-size:13.5px;display:flex;align-items:center;gap:7px}
+.loop h3 .tag{font-size:10.5px;color:var(--muted);font-weight:400}
+.loop p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.6}
+
+/* ---------- cards ---------- */
+.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 13px;
+  display:flex;flex-direction:column;gap:6px;
+}
+.card h3{margin:0;font-size:13.5px}
+.card p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.6}
+.card .file{font-size:11.5px;color:#9fb4ff}
+
+/* ---------- two panels ---------- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;
+}
+.panel h3{margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:8px}
+.panel h3 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.panel h3 .dot.b{background:var(--accent-2)}
+.panel ul{margin:0;padding-inline-start:16px;display:flex;flex-direction:column;gap:7px}
+.panel li{font-size:12.5px;color:var(--muted);line-height:1.6}
+.panel li b{color:#dbe3f5;font-weight:600}
+.diff{
+  margin-top:12px;border-radius:14px;padding:11px 13px;font-size:12.5px;line-height:1.6;
+  background:rgba(63,182,255,.07);border:1px solid rgba(63,182,255,.22);color:#c8dcf5;
+}
+.diff b{color:#e6f0ff}
+.gap{
+  margin-top:10px;border-radius:14px;padding:11px 13px;font-size:12.5px;line-height:1.6;
+  background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.25);color:#f3ddb4;
+}
+.gap b{color:#ffe9c2}
+
+/* ---------- team ---------- */
+.team{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seat{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 13px;
+  display:flex;gap:10px;
+}
+.seat .ava{
+  width:32px;height:32px;flex:0 0 32px;border-radius:10px;display:grid;place-items:center;
+  font-size:14px;color:#0a0f19;font-weight:700;
+}
+.seat h3{margin:0;font-size:13.5px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.seat h3 small{font-size:10.5px;color:var(--muted);font-weight:400}
+.seat p{margin:3px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
+.greybox{
+  margin-top:12px;background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:13px;
+}
+.greybox h3{margin:0 0 6px;font-size:13.5px}
+.greybox p{margin:0 0 8px;font-size:12.5px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span{
+  font-size:11.5px;padding:3px 9px;border-radius:999px;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);color:#9aa6ba;
+}
+.chips span b{color:#cfd8e8;font-weight:600}
+
+/* ---------- rules ---------- */
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rule{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 13px;
+}
+.rule h3{margin:0 0 4px;font-size:13.5px;display:flex;gap:8px;align-items:center}
+.rule h3 .k{
+  width:20px;height:20px;flex:0 0 20px;border-radius:7px;display:grid;place-items:center;
+  font-size:11px;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.35);color:#8ee0ac;
+}
+.rule p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.6}
+
+/* ---------- state strip ---------- */
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.stat{
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 10px;text-align:center;
+}
+.stat b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.stat small{display:block;font-size:10.5px;color:var(--muted);margin-top:1px}
+
+footer{
+  margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
+  font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;
+}
+
+/* ---------- phone ---------- */
+@media (max-width:820px){
+  .flow{grid-template-columns:1fr;gap:0}
+  .arrow{height:22px}
+  .arrow::before{content:"↓"}
+  .cards{grid-template-columns:1fr}
+  .two,.loops,.team,.rules{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .hero h1{font-size:22px}
+  body{font-size:15px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="chip">شركة الوكلاء</span>
+    <h1>نظرة عامة على الشركة</h1>
+    <p>شركة برمجيات صغيرة كل موظفيها وكلاء ذكاء اصطناعي، شغّالة على جيت هب مجانًا من غير سيرفر عندك، ومكتبها بيتفتح في المتصفح.</p>
+    <div class="meta">
+      <span>اتعملت يوم الأحد ٢٧ ديسمبر ٢٠٢٦</span>
+      <span class="sep"></span>
+      <a href="https://github.com/Ahmed-AlSayed-AbdElfadel/agent-company" target="_blank" rel="noopener">الريبو على جيت هب</a>
+      <a href="https://ahmed-alsayed-abdelfadel.github.io/agent-company/" target="_blank" rel="noopener">المكتب المنشور</a>
+    </div>
+  </header>
+
+  <section>
+    <h2><span class="n">١</span> المسار: من طلبك للتسليم</h2>
+    <p class="lead">خمس خطوات بالترتيب. الكتّاب بيشتغلوا مع بعض، وبوابة الجودة هي اللي بتقرر التسليم يخرج ولا يرجع يتعدّل.</p>
+
+    <div class="flow">
+      <div class="node">
+        <div class="top"><span class="idx">١</span><h3>طلبك</h3></div>
+        <p>بتكتب الطلب مرة واحدة، وحالته <code>pending</code> لحد ما ياخده أول تشغيل.</p>
+        <div class="who"><code>tasks.json</code></div>
+      </div>
+      <div class="arrow" aria-hidden="true"></div>
+
+      <div class="node o">
+        <div class="top"><span class="idx">٢</span><h3>مدير المشاريع</h3></div>
+        <p>يفهم الطلب ويقسّمه لـ ١–٣ مهام صغيرة، وكل مهمة ليها تفصيل مكتوب.</p>
+        <div class="who">وكيل · الإدارة</div>
+      </div>
+      <div class="arrow" aria-hidden="true"></div>
+
+      <div class="node w">
+        <div class="top"><span class="idx">٣</span><h3>الكاتب</h3></div>
+        <p>يكتب كل مهمة لوحدها. المهام بتشتغل في نفس الوقت، مش واحدة ورا التانية.</p>
+        <div class="who">وكيل · التسويق</div>
+      </div>
+      <div class="arrow" aria-hidden="true"></div>
+
+      <div class="node q">
+        <div class="top"><span class="idx">٤</span><h3>بوابة الجودة</h3></div>
+        <p>تقارن النص بالطلب: توافق بدرجة، أو ترفض بملاحظات محددة.</p>
+        <div class="who">وكيل · الجودة والأمان</div>
+      </div>
+      <div class="arrow" aria-hidden="true"></div>
+
+      <div class="node d">
+        <div class="top"><span class="idx">٥</span><h3>التسليم</h3></div>
+        <p>يتكتب ملف واحد فيه كل المهام ودرجة بوابة الجودة وملاحظاتها.</p>
+        <div class="who"><code>outputs/</code> + <code>state.json</code></div>
+      </div>
+    </div>
+
+    <p class="loopback"><b>حلقة التعديل:</b> لو بوابة الجودة رفضت، الكاتب يعدّل مرة واحدة بس، والنص يرجع يتراجع تاني. مفيش لوب مفتوح: مرتين مراجعة كحد أقصى وبعدها التسليم يخرج بملاحظاتها.</p>
+
+    <div class="loops">
+      <div class="loop">
+        <h3>المحدّث <span class="tag">حلقة جانبية · مع كل تشغيل</span></h3>
+        <p>بيدوّر على موديلات وأدوات مجانية جديدة، واقتراحاته بتروح لبوابة الجودة الأول. اللي بيعدّي بيتسجل مستني قرارك، وعمره ما بيستخدم حاجة لوحده.</p>
+      </div>
+      <div class="loop">
+        <h3>مدير المنتج <span class="tag">حلقة جانبية · مرة في اليوم</span></h3>
+        <p>بيقرا سجل اليوم من قاعدة البيانات ويطلع اقتراح واحد بس بالأرقام. الاقتراح بيتسجل مستني موافقتك، والفكرة اللي تترفض بتتعلّم عشان ما تتكررش.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">٢</span> قطع البرنامج</h2>
+    <p class="lead">ستة أجزاء، كل جزء مسؤول عن حاجة واحدة.</p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>ملف الحالة</h3>
+        <p>فيه ٣١ كرسي، حالة كل واحد ومهمته وتوكنه، وآخر تشغيل. هو المصدر الوحيد للحقيقة، والصفحة بتقرا منه بس.</p>
+        <div class="file"><code>state.json</code></div>
+      </div>
+      <div class="card">
+        <h3>السجل</h3>
+        <p>SQLite محلي فيه كل تشغيل وكل خطوة وكل توكن. اللي بيترفع مع الريبو نسخة مختصرة منه عشان الصفحة المنشورة تعرضه.</p>
+        <div class="file"><code>data/company.db</code> → <code>log.json</code></div>
+      </div>
+      <div class="card">
+        <h3>الوكلاء</h3>
+        <p>كل وكيل دالة واحدة بتاخد مهمة وبترجع نتيجة. عشان تعيّن موظف: تكتب له دالة، تضيفه في السجل، وتخلي <code>hired=True</code>.</p>
+        <div class="file"><code>company/agents.py</code> + <code>seats.py</code></div>
+      </div>
+      <div class="card">
+        <h3>صفحة المكتب</h3>
+        <p>بتقرا ملف الحالة كل ٢٠ ثانية وتعرض الكراسي والحركة وآخر تحديث، من غير ما تعمل تحديث للصفحة.</p>
+        <div class="file"><code>office/</code></div>
+      </div>
+      <div class="card">
+        <h3>السيرفر المحلي</h3>
+        <p>سيرفر صغير بيقدّم الصفحة، وبيديها أزرار: تشغيل الشركة، مسح المحدّث، المراجعة اليومية، وفتح آخر تسليم.</p>
+        <div class="file"><code>company/server.py</code></div>
+      </div>
+      <div class="card">
+        <h3>المشغّل</h3>
+        <p>ده اللي جيت هب بينفذه كل ٥ دقايق: دورة واحدة، وبعدها كوميت بس لو في تغيير فعلي في الملفات.</p>
+        <div class="file"><code>publish.py</code> + <code>.github/workflows/company.yml</code></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">٣</span> فين بيشتغل</h2>
+    <p class="lead">نفس الكود بيشتغل في مكانين، وكل مكان ليه اللي يناسبه.</p>
+
+    <div class="two">
+      <div class="panel">
+        <h3><span class="dot"></span> على اللاب: <code>py run.py</code></h3>
+        <ul>
+          <li><b>المكتب بيفتح لوحده</b> على <code>127.0.0.1:8000</code>، ومن الموبايل على نفس الواي فاي بالرابط اللي في الكونسول.</li>
+          <li><b>بتشغّل وتقرر من الصفحة:</b> زرار تشغيل، ومسح للمحدّث، ومراجعة يومية بقرار موافقة أو رفض.</li>
+          <li><b>كل حاجة على الجهاز:</b> قاعدة البيانات، والتسليمات، وتعليمات الوكلاء اللي اتوافق عليها.</li>
+          <li><b>المراجعة اليومية بتلف لوحدها</b> كل نص ساعة، وبتنفّذ بعد الساعة ٨ بالليل.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3><span class="dot b"></span> على جيت هب: Pages + الأكشنز</h3>
+        <ul>
+          <li><b>الصفحة بتقرا الحالة من الريبو</b>: مفيش سيرفر شغّال، ومفيش زرار تشغيل (الصفحة عامة ومينفعش يبقى فيها توكن).</li>
+          <li><b>الوركفلو كل ٥ دقايق:</b> ياخد أقدم مهمة مستنية، ينفّذ دورة واحدة، ويكوميت لو في تغيير.</li>
+          <li><b>سقف ٤٨ تشغيل في اليوم.</b> التشغيل الواحد بيقف عند ٤ دقايق، والجوب كله ٦ دقايق كحد أقصى. لو السقف خلص، الشركة ترجع بكرة والمهمة تفضل مستنية.</li>
+          <li><b>الريبو عام والأكشنز مجانية</b>، والسقف ٤٨ تشغيل في اليوم معمول عشان كوتة الموديل المجانية، مش عشان جيت هب.</li>
+          <li><b>التشغيل اليدوي</b> من تبويب Actions في الريبو، اختار <code>company</code> ← <code>Run workflow</code>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="diff"><b>الفرق في سطر:</b> على اللاب بتشغّل وتقرر من الصفحة والسجل كامل على جهازك. على جيت هب الصفحة للعرض بس، والتشغيل بالمجدول، واللي بيوصلها من السجل نسخة مختصرة.</div>
+    <div class="gap"><b>حاجة ناقصة بصراحة:</b> المراجعة اليومية مش موصولة بالوركفلو على جيت هب. بتشتغل بس لما تفتح البرنامج على اللاب. يعني الشركة على جيت هب بتكتب وتتراجع، بس مدير المنتج لسه مش بيلف لوحده هناك.</div>
+  </section>
+
+  <section>
+    <h2><span class="n">٤</span> الوكلاء</h2>
+    <p class="lead">خمسة شغالين فعلاً، و٢٣ كرسي جاهزين في المكتب بس لسه رماديين.</p>
+
+    <div class="team">
+      <div class="seat">
+        <div class="ava" style="background:linear-gradient(140deg,#b9a8ff,#7c6bff)">م</div>
+        <div>
+          <h3>مدير المشاريع <small>الإدارة</small></h3>
+          <p>يستلم طلبك ويقسّمه لـ ١–٣ مهام، وبيشغّل الكتّاب مع بعض بدل ما يمشيهم واحد ورا التاني.</p>
+        </div>
+      </div>
+      <div class="seat">
+        <div class="ava" style="background:linear-gradient(140deg,#7ee0ff,#3fb6ff)">ك</div>
+        <div>
+          <h3>كاتب المحتوى <small>التسويق</small></h3>
+          <p>يكتب التسليم بالعربي المصري على قد المهمة بالظبط، وبيعدّل مرة واحدة لو بوابة الجودة رفضت.</p>
+        </div>
+      </div>
+      <div class="seat">
+        <div class="ava" style="background:linear-gradient(140deg,#ffd28a,#f59e0b)">ج</div>
+        <div>
+          <h3>بوابة الجودة <small>الجودة والأمان</small></h3>
+          <p>بتراجع كل حاجة قبل ما توصلك: التسليم واقتراحات المحدّث. بترفض بملاحظات محددة ودرجة من ١٠.</p>
+        </div>
+      </div>
+      <div class="seat">
+        <div class="ava" style="background:linear-gradient(140deg,#d8b4fe,#a855f7)">ح</div>
+        <div>
+          <h3>المحدّث <small>وحدات خاصة</small></h3>
+          <p>يدوّر على موديلات وأدوات مجانية جديدة ويقترحها بخطوات تحقق، واقتراحاته مستنية قرارك.</p>
+        </div>
+      </div>
+      <div class="seat">
+        <div class="ava" style="background:linear-gradient(140deg,#b9a8ff,#7c6bff)">ن</div>
+        <div>
+          <h3>مدير المنتج <small>الإدارة</small></h3>
+          <p>مراجعة يومية واحدة بس بسقف ١٥٠٠ توكن، واقتراح واحد مستني موافقتك، وعمره ما بيطبّق لوحده.</p>
+        </div>
+      </div>
+      <div class="seat" style="opacity:.75">
+        <div class="ava" style="background:rgba(255,255,255,.08);color:#8b97ab">٣</div>
+        <div>
+          <h3>وثلاثة كراسي إدارة <small>بشري</small></h3>
+          <p>أنت وريو وإنستنكت. مش وكلاء ومش بيصرفوا توكن، بس القرار النهائي والتنفيذ بيمرّوا من هنا.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="greybox">
+      <h3>٢٣ كرسي رمادي مستنيين شغل حقيقي</h3>
+      <p>موجودين في المكتب من أول يوم، وبيبانوا رماديين ومش بيصرفوا أي توكن. الكرسي بيتفتح لما يتكتب له دالة ويضاف في السجل ويتخلي <code>hired=True</code>، يعني لما يبقى في شغل يستاهل.</p>
+      <div class="chips">
+        <span><b>٤</b> تصميم</span>
+        <span><b>٦</b> هندسة</span>
+        <span><b>٣</b> جودة وأمان</span>
+        <span><b>٣</b> تسويق</span>
+        <span><b>٣</b> ميديا</span>
+        <span><b>٣</b> بيانات وذكاء</span>
+        <span><b>١</b> باحث خارجي</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">٥</span> القواعد اللي بيمشي عليها</h2>
+    <p class="lead">أربع قواعد، كلها مكتوبة في الكود نفسه مش في ورق برّه.</p>
+
+    <div class="rules">
+      <div class="rule">
+        <h3><span class="k">١</span> اقتراح واحد في اليوم</h3>
+        <p>مدير المنتج بيطلع اقتراح واحد بس، والأرقام من السجل نفسه مش من دماغ الموديل. الفكرة المرفوضة بتتعلّم عشان ما ترجعش تاني.</p>
+      </div>
+      <div class="rule">
+        <h3><span class="k">٢</span> مفيش حاجة توصلك غير مراجَعة</h3>
+        <p>كل تسليم بيعدّي على بوابة الجودة قبل ما يتحسب خلص، واقتراحات المحدّث كذلك. التسليم بيوصلك ومعاه درجة المراجعة وملاحظاتها.</p>
+      </div>
+      <div class="rule">
+        <h3><span class="k">٣</span> مفيش سر في الريبو</h3>
+        <p>المفتاح بيتقرا من سيكرتس جيت هب بس، وملف <code>.env</code> مش بيتحفظ أبدًا. الوركفلو مبيشتغلش على push ولا pull request، عشان المفتاح ما يتعرضش.</p>
+      </div>
+      <div class="rule">
+        <h3><span class="k">٤</span> سقف توكن لكل كرسي</h3>
+        <p>١٢٠٠ توكن لكل رد، و١٥٠٠ للمراجعة اليومية، و٣ مهام في التشغيل الواحد، و٤٨ تشغيل في اليوم. لو السقف خلص، الشركة تقفل بدل ما تحرق الكوتة.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">٦</span> حالته دلوقتي</h2>
+    <p class="lead">ده اللي مكتوب في ملف الحالة في الريبو وقت ما الصفحة دي اتعملت.</p>
+
+    <div class="stats">
+      <div class="stat"><b>تجربة</b><small>الوضع (بدون مفتاح)</small></div>
+      <div class="stat"><b>١</b><small>مهمة خلصت</small></div>
+      <div class="stat"><b>٣</b><small>مهام مستنية</small></div>
+      <div class="stat"><b>٣٤١٣</b><small>توكن النهاردة</small></div>
+      <div class="stat"><b>٣</b><small>اقتراحات مستنية قرارك</small></div>
+      <div class="stat"><b>٩:٤٤ م</b><small>آخر تحديث للحالة</small></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>اتعملت يوم الأحد ٢٧ ديسمبر ٢٠٢٦، من الريبو نفسه، آخر كوميت ١٠:٢٦ م.</span>
+    <span>شركة الوكلاء · النسخة ١.٠.٠</span>
+  </footer>
+
+</div>
+</body>
+</html>
