@@ -8,6 +8,7 @@ import json
 import re
 
 from .config import ROOT
+from .seats import DEPARTMENTS
 
 # ---------------------------------------------------------------- أدوات مساعدة
 
@@ -61,6 +62,8 @@ def _json_block(text: str) -> dict:
 # ---------------------------------------------------------------- مخططات المخرجات
 # الـAPI بيرجّع JSON بالشكل ده بالظبط، فمفيش تحليل نصي باليد.
 
+DEPT_IDS = [d["id"] for d in DEPARTMENTS]
+
 ORCH_SCHEMA = {
     "type": "object",
     "properties": {
@@ -72,8 +75,9 @@ ORCH_SCHEMA = {
                 "properties": {
                     "title": {"type": "string"},
                     "brief": {"type": "string"},
+                    "dept": {"type": "string", "enum": DEPT_IDS},
                 },
-                "required": ["title", "brief"],
+                "required": ["title", "brief", "dept"],
             },
         },
     },
@@ -155,25 +159,50 @@ def _clean_list(value, limit=4) -> list[str]:
 
 ORCH_SYSTEM = (
     "انت مدير مشاريع في شركة وكلاء ذكاء اصطناعي صغيرة. "
-    "بتاخد طلب المالك (أحمد) وتقسّمه لمهام صغيرة (من ١ لـ ٣) تنفّذها وظيفة الكاتب. "
+    "بتاخد طلب المالك (أحمد) وتقسّمه لمهام صغيرة (من ١ لـ ٣). "
     "المهام لازم تكون محددة وقابلة للتنفيذ، ومتكررش نفس الشغل. "
+    "وكل مهمة بتتحدد لها قسم واحد من الأقسام دي بالظبط: "
+    + ", ".join(f"{d['id']} ({d['name']})" for d in DEPARTMENTS) + ". "
+    "القسم بيحدد الموظفين اللي هيشتغلوا على المهمة، فاختاره على قد نوع الشغل. "
     "ردّك JSON فقط، من غير أي كلام قبله أو بعده، بالشكل ده: "
-    '{"goal": "الهدف في سطر", "tasks": [{"title": "عنوان قصير", "brief": "تفصيل المهمة"}]}'
+    '{"goal": "الهدف في سطر", "tasks": [{"title": "عنوان قصير", "brief": "تفصيل المهمة", '
+    '"dept": "marketing"}]}'
 )
 
 ORCH_DRY_GOAL = "تنفيذ طلب المالك وتسليمه جاهز للمراجعة"
+
+
+DEPT_KEYWORDS = [
+    ("design", ("تصميم", "شعار", "لوجو", "ألوان", "واجهة", "هوية", "بوستر")),
+    ("engineering", ("كود", "برنامج", "موقع", "سيرفر", "تطبيق", "خطأ", "باج", "api")),
+    ("qa", ("اختبار", "مراجعة", "جودة", "أمان", "ثغرة")),
+    ("media", ("فيديو", "ريل", "صوت", "صورة", "مونتاج")),
+    ("data", ("تحليل", "بيانات", "أرقام", "إحصاء", "موديل")),
+    ("marketing", ("بوست", "محتوى", "رسالة", "خطة", "إعلان", "تسويق", "وصف", "مقال")),
+]
+
+
+def guess_dept(text: str) -> str:
+    """تخمين القسم من كلام الطلب — بيستخدم في وضع التجربة ولو الموديل سكت."""
+    low = (text or "").lower()
+    for dept, words in DEPT_KEYWORDS:
+        for word in words:
+            if word in low:
+                return dept
+    return "marketing"
 
 
 def _dry_orchestrator(request: str) -> dict:
     short = request.strip().rstrip(".")
     if len(short) > 90:
         short = short[:90] + "…"
+    dept = guess_dept(request)
     return {
         "goal": f"تنفيذ الطلب: {short}",
         "tasks": [
-            {"title": "المسودة الأساسية",
+            {"title": "المسودة الأساسية", "dept": dept,
              "brief": f"اكتب تسليم كامل يرد على الطلب: {request}"},
-            {"title": "نسخة مختصرة",
+            {"title": "نسخة مختصرة", "dept": dept,
              "brief": f"لخّص نفس الطلب في نقاط قصيرة قابلة للتنفيذ: {request}"},
         ],
     }
@@ -193,7 +222,10 @@ def orchestrator(llm, request: str) -> dict:
             continue
         title = str(item.get("title") or "").strip() or "مهمة"
         brief = str(item.get("brief") or "").strip() or title
-        tasks.append({"title": title[:80], "brief": brief[:800]})
+        dept = str(item.get("dept") or "").strip()
+        if dept not in DEPT_IDS:
+            dept = guess_dept(title + " " + brief)
+        tasks.append({"title": title[:80], "brief": brief[:800], "dept": dept})
     if not tasks:
         tasks = _dry_orchestrator(request)["tasks"]
     goal = str(data.get("goal") or ORCH_DRY_GOAL).strip()
@@ -368,9 +400,175 @@ def updater(llm) -> dict:
             "summary": f"اقترح {len(proposals)} حاجات", "usage": out}
 
 
+# ---------------------------------------------------------------- الموظف المتخصص
+
+# كل مرشح بياخد زاوية مختلفة، عشان التلاتة ما يطلعوش نفس الكلام
+ANGLES = [
+    ("الأساسيات", "ابدأ بالأساسي: أقصر طريق يوصل للطلب من غير لف. ركّز على اللي أحمد هيستخدمه فورًا."),
+    ("زاوية مختلفة", "هات زاوية مختلفة عن المتوقع: فكرة أو ترتيب محدش فكر فيه، بس يفضل قابل للتنفيذ."),
+    ("دقة وتفاصيل", "ركّز على الدقة والتفاصيل: أرقام، خطوات، وشروط واضحة، وأي حاجة محتاجة تحقق."),
+    ("إيجاز", "اختصر للضروري: أقل كلام وأكتر فايدة، من غير أي مقدمات."),
+]
+
+SPECIALIST_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "title": {"type": "string"},
+        "body": {"type": "string"},
+        "notes": {"type": "string"},
+    },
+    "required": ["title", "body"],
+}
+
+
+def _seat_persona(seat: dict) -> str:
+    dept = next((d["name"] for d in DEPARTMENTS if d["id"] == seat.get("dept")), "")
+    return (f"انت {seat.get('name', 'موظف')}، {seat.get('role', '')} في قسم {dept} في شركة وكلاء صغيرة. "
+            f"شغلك بالظبط: {seat.get('duty', '')}.")
+
+
+def _dry_specialist(seat: dict, brief: str, request: str, variant: int) -> str:
+    topic = _short_topic(request)
+    angle_name, _ = ANGLES[(variant - 1) % len(ANGLES)]
+    dept = next((d["name"] for d in DEPARTMENTS if d["id"] == seat.get("dept")), "")
+    return (
+        f"# {topic}\n\n"
+        f"*مرشح {variant} — {seat.get('name', 'موظف')} ({dept}) · زاوية: {angle_name}*\n\n"
+        "## الفكرة في سطر\n"
+        f"{seat.get('name', 'الموظف')} بياخد المهمة من زاوية «{angle_name}» ويسلّمها جاهزة للاستخدام.\n\n"
+        "## التفاصيل\n"
+        f"1. **المهمة زي ما هي:** {brief.strip()[:180]}\n"
+        "2. **التنفيذ:** خطوة واحدة واضحة، وبعدها خطوة تحقق سريعة إن النتيجة فعلًا بترد على الطلب.\n"
+        "3. **الحدود:** أي رقم أو وعد محتاج تأكيد من أحمد قبل ما يتحسب.\n\n"
+        "## خطوة النهاردة\n"
+        "خد النص ده زي ما هو، عدّل اللي عندك، واستخدمه.\n"
+    )
+
+
+def specialist(llm, seat: dict, brief: str, request: str, variant: int = 1) -> dict:
+    angle_name, angle_hint = ANGLES[(variant - 1) % len(ANGLES)]
+    system = (
+        _seat_persona(seat) + " "
+        "بتكتب بالعربي المصري الواضح والبسيط، على قد المهمة بالظبط، بلا حشو وبلا مقدمات. "
+        "مفيش أي كلام عن نفسك أو عن كونك موديل. "
+        f"الزاوية المطلوبة منك في النسخة دي: {angle_name} — {angle_hint}"
+    )
+    prompt = f"طلب المالك الأصلي:\n{request}\n\nالمهمة المطلوبة منك:\n{brief}"
+    out = llm.complete(
+        "writer", system + _extra("writer") + _extra("specialist"), prompt,
+        dry_fn=lambda: json.dumps({
+            "title": _short_topic(request),
+            "body": _dry_specialist(seat, brief, request, variant),
+            "notes": f"مرشح {variant} — {seat.get('name', '')}",
+        }, ensure_ascii=False),
+        temperature=min(0.95, 0.45 + 0.2 * (variant - 1)), schema=SPECIALIST_SCHEMA,
+    )
+    data = out.get("json") or {}
+    text = (data.get("body") or out["text"]).strip()
+    if data.get("title") and not text.lstrip().startswith("#"):
+        text = "# " + str(data["title"]).strip() + "\n\n" + text
+    return {"data": {"text": text, "seat_id": seat.get("id", ""),
+                     "seat_name": seat.get("name", ""), "role": seat.get("role", "")},
+            "raw": text, "summary": f"{seat.get('name', '')}: {brief[:60]}", "usage": out}
+
+
+# ---------------------------------------------------------------- الحكم بين المرشحين
+
+JUDGE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "decision": {"type": "string", "enum": ["pick", "merge"]},
+        "winner": {"type": "integer"},
+        "scores": {"type": "array", "items": {"type": "integer"}},
+        "reason": {"type": "string"},
+        "merged_title": {"type": "string"},
+        "merged_body": {"type": "string"},
+    },
+    "required": ["decision", "winner", "scores", "reason"],
+}
+
+JUDGE_SYSTEM = (
+    "انت بوابة الجودة والحكم في شركة وكلاء. بيوصلك طلب المالك، والمهمة، وكل مرشح لوحده "
+    "باسم الموظف اللي كتبه. مهمتك: تقيّم كل مرشح من ١٠ مقابل الطلب، وتختار الأحسن، "
+    "أو تدمج أحسن أجزاء المرشحين في نسخة واحدة أحسن منهم كلهم. "
+    "قواعد: مفيش مجاملة، والدرجة لازم تفرّق بينهم. لو الدمج هيطلع أحسن، اكتب النسخة المدموجة كاملة. "
+    "السبب لازم يقول بالظبط ليه اختارت ده وليه رفضت التانيين. "
+    "ردّك JSON فقط: "
+    '{"decision": "pick" أو "merge", "winner": رقم المرشح, "scores": [درجة كل مرشح], '
+    '"reason": "سبب الاختيار والرفض", "merged_title": "لو دمج", "merged_body": "لو دمج"}'
+)
+
+
+def _dry_judge(request: str, task_title: str, candidates: list[dict]) -> dict:
+    scores = []
+    for index, cand in enumerate(candidates, 1):
+        text = cand.get("text") or ""
+        score = 5
+        if len(text) > 160:
+            score += 1
+        if text.count("#") >= 2:
+            score += 1
+        if len(text) > 320:
+            score += 1
+        if index == 1:
+            score += 1
+        scores.append(max(1, min(10, score)))
+    best = max(range(len(scores)), key=lambda i: (scores[i], -i))
+    rejected = [f"{c.get('seat_name') or 'مرشح'} ({scores[i]}/10)" for i, c in enumerate(candidates) if i != best]
+    reason = (f"اخترت {candidates[best].get('seat_name') or 'المرشح الأول'} لأنه أوضح واحد في الرد على "
+              f"«{task_title}» ومنظم كفاية. ")
+    if rejected:
+        reason += "اترفض: " + "، ".join(rejected) + " — أقصر أو أقل ترتيبًا."
+    return {"decision": "pick", "winner": best + 1, "scores": scores, "reason": reason,
+            "merged_title": "", "merged_body": ""}
+
+
+def judge(llm, request: str, task_title: str, candidates: list[dict]) -> dict:
+    parts = [f"طلب المالك:\n{request}", f"المهمة: {task_title}", ""]
+    for index, cand in enumerate(candidates, 1):
+        parts.append(f"--- المرشح {index} — {cand.get('seat_name', '')} ({cand.get('role', '')}) ---")
+        parts.append(cand.get("text") or "")
+        parts.append("")
+    parts.append("قيّم كل مرشح، واختار أو ادمج. مفيش أي كلام خارج JSON.")
+    out = llm.complete(
+        "reviewer", JUDGE_SYSTEM + _extra("reviewer"), "\n".join(parts),
+        dry_fn=lambda: json.dumps(_dry_judge(request, task_title, candidates), ensure_ascii=False),
+        temperature=0.2, max_output_tokens=900, schema=JUDGE_SCHEMA,
+    )
+    data = out.get("json") or _safe_json(
+        out["text"], lambda: _dry_judge(request, task_title, candidates))
+    count = max(1, len(candidates))
+    scores: list[int] = []
+    for index in range(count):
+        try:
+            raw = (data.get("scores") or [])[index]
+            scores.append(max(0, min(10, int(float(raw)))))
+        except (IndexError, TypeError, ValueError):
+            scores.append(0)
+    try:
+        winner = int(data.get("winner") or 1)
+    except (TypeError, ValueError):
+        winner = 1
+    winner = max(1, min(count, winner))
+    decision = str(data.get("decision") or "pick").strip().lower()
+    if decision not in ("pick", "merge"):
+        decision = "pick"
+    merged = str(data.get("merged_body") or "").strip()
+    if decision == "merge" and not merged:
+        decision = "pick"
+    reason = str(data.get("reason") or "").strip()[:900]
+    return {"data": {"decision": decision, "winner": winner, "scores": scores, "reason": reason,
+                     "merged_title": str(data.get("merged_title") or "").strip()[:120],
+                     "merged_body": merged},
+            "raw": out["text"], "summary": f"{decision} — مرشح {winner}",
+            "usage": out}
+
+
 REGISTRY = {
     "orchestrator": orchestrator,
     "writer": writer,
+    "specialist": specialist,
+    "judge": judge,
     "reviewer": reviewer,
     "updater": updater,
 }
