@@ -84,9 +84,19 @@ class StateStore:
         self.data["departments"] = DEPARTMENTS
         self.data.setdefault("handoffs", [])
         self.data.setdefault("reviews", [])
-        # أي كرسي جديد في seats.py بيتضاف من غير ما نمسح الحالة القديمة
+        # أي كرسي جديد في seats.py بيتضاف، والمتعيّن بيتحدّث من غير ما نمسح الحالة القديمة
         known = {s.get("id") for s in self.data.get("seats", [])}
+        by_id = {s.get("id"): s for s in self.data.get("seats", [])}
         for seat in SEATS:
+            if seat["id"] in by_id:
+                row = by_id[seat["id"]]
+                row["name"] = seat["name"]
+                row["role"] = seat["role"]
+                row["dept"] = seat["dept"]
+                row["kind"] = seat["kind"]
+                row["duty"] = seat.get("duty", "")
+                row["hired"] = bool(seat.get("hired"))
+                continue
             if seat["id"] not in known:
                 self.data["seats"].append({
                     "id": seat["id"], "name": seat["name"], "role": seat["role"],
