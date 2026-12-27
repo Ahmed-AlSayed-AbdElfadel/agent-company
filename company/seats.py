@@ -14,7 +14,7 @@ DEPARTMENTS = [
 DEPT_BY_ID = {d["id"]: d for d in DEPARTMENTS}
 
 # kind: human (أحمد/ريو/إنستنكت) أو agent
-# hired: True للاربع شغالين دلوقتي، والباقي رمادي لحد ما يثبت نفسه
+# كل الكراسي متوظفة: الموظف الواقف مش بيصرف أي توكن لحد ما يجيله شغل في قسمه.
 SEATS = [
     # الإدارة
     {"id": "ahmed", "name": "أحمد", "role": "المالك", "dept": "management", "kind": "human",
@@ -32,73 +32,73 @@ SEATS = [
              "شغال بسقف توكن يومي صريح، وعمره ما بيطبّق حاجة لوحده — أحمد اللي بيوافق أو يرفض."},
 
     # التصميم
-    {"id": "ui", "name": "مصمم واجهات", "role": "شكل الشاشات", "dept": "design", "kind": "agent", "hired": False,
+    {"id": "ui", "name": "مصمم واجهات", "role": "شكل الشاشات", "dept": "design", "kind": "agent", "hired": True,
      "duty": "يصمم شكل الشاشات والأزرار والتناسق البصري."},
-    {"id": "ux", "name": "مصمم تجربة", "role": "رحلة المستخدم", "dept": "design", "kind": "agent", "hired": False,
+    {"id": "ux", "name": "مصمم تجربة", "role": "رحلة المستخدم", "dept": "design", "kind": "agent", "hired": True,
      "duty": "يرتّب خطوات المستخدم عشان يوصل لهدفه بأقل مجهود."},
-    {"id": "graphic", "name": "مصمم جرافيك", "role": "بوسترات وهوية", "dept": "design", "kind": "agent", "hired": False,
+    {"id": "graphic", "name": "مصمم جرافيك", "role": "بوسترات وهوية", "dept": "design", "kind": "agent", "hired": True,
      "duty": "يعمل بوسترات وهوية بصرية للبراندات."},
-    {"id": "motion", "name": "مصمم موشن", "role": "حركة وأنيميشن", "dept": "design", "kind": "agent", "hired": False,
+    {"id": "motion", "name": "مصمم موشن", "role": "حركة وأنيميشن", "dept": "design", "kind": "agent", "hired": True,
      "duty": "يعمل أنيميشن قصير وشاشات متحركة."},
 
     # الهندسة
     {"id": "backend", "name": "مهندس باك إند", "role": "السيرفر وقواعد البيانات", "dept": "engineering",
-     "kind": "agent", "hired": False, "duty": "يكتب خدمات السيرفر وقواعد البيانات."},
+     "kind": "agent", "hired": True, "duty": "يكتب خدمات السيرفر وقواعد البيانات."},
     {"id": "frontend", "name": "مهندس فرونت إند", "role": "واجهات الويب", "dept": "engineering",
-     "kind": "agent", "hired": False, "duty": "يبني واجهات الويب اللي المستخدم بيشوفها."},
+     "kind": "agent", "hired": True, "duty": "يبني واجهات الويب اللي المستخدم بيشوفها."},
     {"id": "mobile", "name": "مهندس موبايل", "role": "تطبيقات الموبايل", "dept": "engineering",
-     "kind": "agent", "hired": False, "duty": "يبني تطبيقات الأندرويد والآيفون."},
+     "kind": "agent", "hired": True, "duty": "يبني تطبيقات الأندرويد والآيفون."},
     {"id": "devops", "name": "مهندس ديفوبس", "role": "تشغيل ونشر", "dept": "engineering",
-     "kind": "agent", "hired": False, "duty": "يجهّز التشغيل والنشر والمتابعة."},
+     "kind": "agent", "hired": True, "duty": "يجهّز التشغيل والنشر والمتابعة."},
     {"id": "data_eng", "name": "مهندس بيانات", "role": "خطوط البيانات", "dept": "engineering",
-     "kind": "agent", "hired": False, "duty": "ينقل البيانات ويجهّزها للتحليل."},
+     "kind": "agent", "hired": True, "duty": "ينقل البيانات ويجهّزها للتحليل."},
     {"id": "code_review", "name": "مراجع كود", "role": "مراجعة الكود", "dept": "engineering",
-     "kind": "agent", "hired": False, "duty": "يراجع الكود قبل ما يدخل الشركة."},
+     "kind": "agent", "hired": True, "duty": "يراجع الكود قبل ما يدخل الشركة."},
 
     # الجودة والأمان
     {"id": "reviewer", "name": "بوابة الجودة", "role": "تراجع كل تسليم", "dept": "qa",
      "kind": "agent", "hired": True, "fn": "reviewer",
      "duty": "بتراجع كل نتيجة قبل ما توصل لأحمد، وترفض اللي مش جاهز مع ملاحظات واضحة."},
     {"id": "qa_tester", "name": "مختبر جودة", "role": "اختبار وظيفي", "dept": "qa",
-     "kind": "agent", "hired": False, "duty": "يجرّب الميزات ويلاقي الأخطاء."},
+     "kind": "agent", "hired": True, "duty": "يجرّب الميزات ويلاقي الأخطاء."},
     {"id": "security", "name": "مسؤول أمن", "role": "حماية البيانات", "dept": "qa",
-     "kind": "agent", "hired": False, "duty": "يتأكد إن المفاتيح والبيانات محمية."},
+     "kind": "agent", "hired": True, "duty": "يتأكد إن المفاتيح والبيانات محمية."},
     {"id": "pentest", "name": "فاحص ثغرات", "role": "اختبار اختراق", "dept": "qa",
-     "kind": "agent", "hired": False, "duty": "يدوّر على الثغرات قبل غيرك ما يلاقيها."},
+     "kind": "agent", "hired": True, "duty": "يدوّر على الثغرات قبل غيرك ما يلاقيها."},
 
     # التسويق
     {"id": "writer", "name": "كاتب المحتوى", "role": "يكتب التسليم", "dept": "marketing",
      "kind": "agent", "hired": True, "fn": "writer",
      "duty": "بيكتب المحتوى والتسليمات بالعربي المصري الواضح، على قد المهمة بالظبط."},
     {"id": "social", "name": "مسؤول سوشيال", "role": "النشر والتفاعل", "dept": "marketing",
-     "kind": "agent", "hired": False, "duty": "ينشر ويتفاعل على السوشيال ميديا."},
+     "kind": "agent", "hired": True, "duty": "ينشر ويتفاعل على السوشيال ميديا."},
     {"id": "ads", "name": "مسؤول إعلانات", "role": "الحملات المدفوعة", "dept": "marketing",
-     "kind": "agent", "hired": False, "duty": "يجّهز حملات الإعلانات ويقيس نتايجها."},
+     "kind": "agent", "hired": True, "duty": "يجّهز حملات الإعلانات ويقيس نتايجها."},
     {"id": "growth", "name": "محلل نمو", "role": "أرقام النمو", "dept": "marketing",
-     "kind": "agent", "hired": False, "duty": "يقرا الأرقام ويقول إيه اللي بيجيب نتيجة."},
+     "kind": "agent", "hired": True, "duty": "يقرا الأرقام ويقول إيه اللي بيجيب نتيجة."},
 
     # الميديا
     {"id": "video", "name": "منتج فيديو", "role": "فيديو وريلز", "dept": "media",
-     "kind": "agent", "hired": False, "duty": "يخطط ويجهّز فيديوهات وريلز."},
+     "kind": "agent", "hired": True, "duty": "يخطط ويجهّز فيديوهات وريلز."},
     {"id": "audio", "name": "مهندس صوت", "role": "صوت وموسيقى", "dept": "media",
-     "kind": "agent", "hired": False, "duty": "يظبط الصوت والموسيقى."},
+     "kind": "agent", "hired": True, "duty": "يظبط الصوت والموسيقى."},
     {"id": "photo", "name": "محرر صور", "role": "تعديل الصور", "dept": "media",
-     "kind": "agent", "hired": False, "duty": "يعدّل الصور ويجهّزها للنشر."},
+     "kind": "agent", "hired": True, "duty": "يعدّل الصور ويجهّزها للنشر."},
 
     # البيانات والذكاء
     {"id": "ai_eng", "name": "مهندس ذكاء اصطناعي", "role": "موديلات ووكلاء", "dept": "data",
-     "kind": "agent", "hired": False, "duty": "يوصل الموديلات ويبني الوكلاء."},
+     "kind": "agent", "hired": True, "duty": "يوصل الموديلات ويبني الوكلاء."},
     {"id": "analyst", "name": "محلل بيانات", "role": "تحليل الأرقام", "dept": "data",
-     "kind": "agent", "hired": False, "duty": "يحلل البيانات ويطلع منها قرار."},
+     "kind": "agent", "hired": True, "duty": "يحلل البيانات ويطلع منها قرار."},
     {"id": "prompt_eng", "name": "مهندس برومبت", "role": "صياغة الأوامر", "dept": "data",
-     "kind": "agent", "hired": False, "duty": "يحسّن صياغة الأوامر اللي بتوصل للموديلات."},
+     "kind": "agent", "hired": True, "duty": "يحسّن صياغة الأوامر اللي بتوصل للموديلات."},
 
     # وحدات خاصة
     {"id": "updater", "name": "المحدّث", "role": "يدوّر على الجديد", "dept": "special",
      "kind": "agent", "hired": True, "fn": "updater",
      "duty": "بيدوّر على موديلات وأدوات مجانية جديدة ويقترحها. عمره ما بيستخدم حاجة لوحده — كل اقتراح بيتراجع الأول."},
     {"id": "researcher", "name": "الباحث الخارجي", "role": "بحث برّه الشركة", "dept": "special",
-     "kind": "agent", "hired": False, "duty": "يبحث في المصادر الخارجية ويرجع بمعلومات موثقة."},
+     "kind": "agent", "hired": True, "duty": "يبحث في المصادر الخارجية ويرجع بمعلومات موثقة."},
 ]
 
 SEAT_BY_ID = {s["id"]: s for s in SEATS}
