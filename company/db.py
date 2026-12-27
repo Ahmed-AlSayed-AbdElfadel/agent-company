@@ -64,7 +64,24 @@ CREATE TABLE IF NOT EXISTS reviews (
   tokens INTEGER DEFAULT 0,
   mode TEXT
 );
+CREATE TABLE IF NOT EXISTS candidates (
+  id TEXT PRIMARY KEY,
+  run_id TEXT NOT NULL,
+  task_key TEXT DEFAULT '',
+  seat_id TEXT,
+  seat_name TEXT,
+  role TEXT,
+  output TEXT,
+  score INTEGER DEFAULT 0,
+  chosen INTEGER DEFAULT 0,
+  note TEXT,
+  status TEXT,
+  tokens INTEGER DEFAULT 0,
+  mode TEXT,
+  created_at TEXT
+);
 CREATE INDEX IF NOT EXISTS idx_steps_run ON steps(run_id);
+CREATE INDEX IF NOT EXISTS idx_candidates_run ON candidates(run_id);
 CREATE INDEX IF NOT EXISTS idx_steps_started ON steps(started_at);
 """
 
@@ -183,6 +200,35 @@ class DB:
             (today_start_iso(),),
         ).fetchall()
         return {r["seat_id"]: int(r["t"] or 0) for r in rows}
+
+    # --- المرشحين (٣ لكل مهمة)
+    def add_candidate(self, candidate_id: str, run_id: str, task_key: str, seat_id: str,
+                      seat_name: str, role: str, output: str, tokens: int, mode: str,
+                      status: str = "done") -> None:
+        self._exec(
+            "INSERT INTO candidates (id, run_id, task_key, seat_id, seat_name, role, output, tokens,"
+            " mode, status, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            (candidate_id, run_id, task_key, seat_id, seat_name, role, output, int(tokens), mode,
+             status, now_iso()),
+        )
+
+    def score_candidate(self, candidate_id: str, score: int, chosen: bool, note: str = "") -> None:
+        self._exec("UPDATE candidates SET score=?, chosen=?, note=? WHERE id=?",
+                   (int(score), 1 if chosen else 0, note, candidate_id))
+
+    def recent_candidates(self, limit: int = 60) -> list[dict]:
+        rows = self._exec(
+            "SELECT id, run_id, task_key, seat_id, seat_name, role, output, score, chosen, note,"
+            " status, tokens, mode, created_at FROM candidates ORDER BY created_at DESC LIMIT ?",
+            (int(limit),),
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+    def candidates_for_run(self, run_id: str) -> list[dict]:
+        rows = self._exec(
+            "SELECT * FROM candidates WHERE run_id=? ORDER BY created_at ASC", (run_id,)
+        ).fetchall()
+        return [dict(r) for r in rows]
 
     # --- proposals
     def add_proposal(self, proposal_id: str, seat_id: str, title: str, body: str, why: str,
