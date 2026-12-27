@@ -21,12 +21,13 @@
       <div class="logo">و</div>
       <div class="brand-text">
         <h1>شركة الوكلاء</h1>
-        <p id="subtitle">النسخة الأولى — أربعة وكلاء شغالين</p>
+        <p id="subtitle">٢٨ موظف متوظف · المكتب جاهز</p>
       </div>
     </div>
     <div class="stats">
       <div class="stat"><b id="stat-active">0</b><small>شغّال</small></div>
       <div class="stat"><b id="stat-tokens">0</b><small>توكن النهاردة</small></div>
+      <div class="stat"><b id="stat-standing">0</b><small>واقف</small></div>
       <div class="stat"><b id="stat-done">0</b><small>مهام خلصت</small></div>
     </div>
     <div class="badges">
@@ -51,8 +52,8 @@
         <span><i style="background:#22c55e"></i>شغّال</span>
         <span><i style="background:#f59e0b"></i>مستني</span>
         <span><i style="background:#3b82f6"></i>خلّص</span>
-        <span><i style="background:#64748b"></i>مستريح</span>
-        <span><i style="background:#334155"></i>مش متعيّن</span>
+        <span><i style="background:#64748b"></i>موظف واقف</span>
+        <span><i style="background:#334155"></i>مش متوظف</span>
       </div>
       <div class="hint">اسحب بالماوس للف — عجلة الماوس للتقريب — دوس على أي مكتب تشوف تفاصيله</div>
       <button id="back-btn" class="back-btn hidden" type="button">↩ رجوع للمكتب</button>
@@ -77,6 +78,13 @@
   <footer class="composer">
     <div class="composer-inner">
       <input id="request" type="text" placeholder="اكتب طلبك للشركة… مثال: ٣ أفكار بوستات لمتجر ملابس صيفي" autocomplete="off" enterkeyhint="send">
+      <label class="agents-pick" for="agents">وكلاء على المهمة
+        <select id="agents" aria-label="عدد الوكلاء على المهمة">
+          <option value="1">١</option>
+          <option value="2">٢</option>
+          <option value="3" selected>٣</option>
+        </select>
+      </label>
       <button id="run-btn" class="btn primary" type="button">شغّل الشركة</button>
       <button id="demo-btn" class="btn ghost" type="button">مهمة تجريبية</button>
     </div>
