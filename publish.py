@@ -130,14 +130,23 @@ def main() -> int:
     store.update(lambda st: st["company"].__setitem__("usage", usage))
 
     status = last.get("status") or "unknown"
-    task.update({
-        "status": "done" if status == "done" else "failed",
-        "run_id": last.get("id") or "",
-        "deliverable": last.get("deliverable") or "",
-        "finished_at": now_iso(),
-    })
-    if status != "done":
-        task["error"] = (last.get("error") or status)[:300]
+    if status == "running":
+        # التشغيل لسه مكمّلش في الوقت المسموح: المهمة ترجع مستنية زي ما كانت
+        print("التشغيل لسه شغّال وخلص الوقت المسموح، المهمة رجعت مستنية.")
+        task.update({"status": "pending", "run_id": last.get("id") or ""})
+    elif status == "blocked":
+        # الكوتة اليومية: مش غلطة المهمة، فبترجع مستنية بكرة
+        task.update({"status": "pending", "run_id": last.get("id") or "",
+                     "note": (last.get("error") or "الكوتة خلصت")[:200]})
+    else:
+        task.update({
+            "status": "done" if status == "done" else "failed",
+            "run_id": last.get("id") or "",
+            "deliverable": last.get("deliverable") or "",
+            "finished_at": now_iso(),
+        })
+        if status != "done":
+            task["error"] = (last.get("error") or status)[:300]
     write_json(TASKS, tasks)
 
     state = payload(cfg, store, db)
