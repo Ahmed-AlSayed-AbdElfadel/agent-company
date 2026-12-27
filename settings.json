@@ -1,0 +1,12 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "caps": {
+    "per_request": 800,
+    "per_day": 20000,
+    "per_agent": 2000
+  },
+  "daily_review": true,
+  "dry_run": true,
+  "updated_at": "2026-12-27T23:12:02+02:00",
+  "updated_by": "أحمد (لوحة التحكم)"
+}
