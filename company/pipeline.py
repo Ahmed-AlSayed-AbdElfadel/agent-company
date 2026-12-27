@@ -1,6 +1,14 @@
-"""المشرف العام: بيشغّل الشركة على طلب، بيوازي الشغل، وبيسجّل كل حاجة."""
+"""المشرف العام: بيشغّل الشركة على طلب، بيوازي الشغل، وبيسجّل كل حاجة.
+
+لكل مهمة: الشركة بتختار كام موظف من نفس التخصص (٣ افتراضيًا) بيشتغلوا مع بعض،
+وبوابة الجودة بتقيّم التلاتة وتختار الأحسن أو تدمج أحسن الأجزاء في نسخة واحدة.
+كل المرشحين ودرجاتهم وسبب الاختيار بيتسجّلوا في السجل.
+
+السقوف محترمة: أي خطوة مش مسموح بيها بتستنى (المهمة تفضل مستنية لبكرة) بدل ما تتعدى الحد.
+"""
 from __future__ import annotations
 
+import hashlib
 import threading
 import uuid
 from concurrent.futures import ThreadPoolExecutor
@@ -9,16 +17,58 @@ from pathlib import Path
 
 from . import agents
 from .llm import RateLimited
+from .seats import SEATS
 
 DONE_HOLD_SECONDS = 14
+MAX_CANDIDATES = 4
+PASS_SCORE = 6
+# الحكم بياخد أكبر نداء (٣ مرشحين في برومبت واحد)، فبينوب عنه حد من الجودة
+# لو سقفه اليومي خلص — عشان الشركة متقفش عشان كرسي واحد.
+JUDGE_POOL = ("reviewer", "code_review", "qa_tester", "security", "product")
+PLAN_POOL = ("orchestrator", "product")
+
+
+class BudgetHold(Exception):
+    """السقف اليومي أو سقف الموظف مش هيسمح بالخطوة الجاية: الشغل يستنى مش يتعدى."""
 
 
 def now_iso() -> str:
     return datetime.now().astimezone().replace(microsecond=0).isoformat()
 
 
-def _verdict_ar(verdict: str) -> str:
-    return "ناجح" if verdict == "pass" else "اترفض"
+def _verdict_ar(decision: str) -> str:
+    return "دمج" if decision == "merge" else "اختيار"
+
+
+class Budget:
+    """بوابة الصرف: بتتحسب قبل كل خطوة، والخطوة اللي مش مسموح بيها بترجع مستنية."""
+
+    def __init__(self, cfg, db) -> None:
+        self.cfg = cfg
+        self.db = db
+        self.lock = threading.Lock()
+
+    def estimate(self, out_tokens: int | None = None) -> int:
+        return int(out_tokens or self.cfg.max_output_tokens) + 400
+
+    def check(self, seat_id: str, out_tokens: int | None = None,
+              strict: bool = True) -> tuple[bool, str]:
+        """strict=True: منع الخطوة لو التقدير هيعدي السقف. False: منعها بس لو الكرسي عدّاه فعلًا."""
+        est = self.estimate(out_tokens)
+        day_cap = int(getattr(self.cfg, "per_day_cap", 0) or 0)
+        agent_cap = int(getattr(self.cfg, "per_agent_cap", 0) or 0)
+        with self.lock:
+            spent = self.db.tokens_today()
+            mine = self.db.tokens_today(seat_id) if agent_cap else 0
+        if day_cap and spent + est > day_cap:
+            return False, (f"الحد اليومي للتوكن ({day_cap}) قرب يخلص — اتصرّف {spent}. "
+                           "المهمة استنت لبكرة بدل ما نتعدى الحد.")
+        if agent_cap:
+            if strict and mine + est > agent_cap:
+                return False, f"سقف الموظف اليومي ({agent_cap} توكن) قرب يخلص للكرسي {seat_id}."
+            if not strict and mine >= agent_cap:
+                return False, f"سقف الموظف اليومي ({agent_cap} توكن) خلص للكرسي {seat_id}."
+        return True, ""
 
 
 class Company:
@@ -30,18 +80,27 @@ class Company:
         self.outputs_dir = Path(outputs_dir)
         self.outputs_dir.mkdir(parents=True, exist_ok=True)
         self._run_lock = threading.Lock()
+        self.budget = Budget(cfg, db)
+        self._touched: set[str] = set()
+        # عدد المرشحين المطلوب للطلب الحالي (بيتحدد لكل طلب، والافتراضي من الإعدادات)
+        self._run_candidates = int(getattr(cfg, "candidates", 3) or 3)
 
     # ------------------------------------------------------------------ عام
     def busy(self) -> bool:
         return self._run_lock.locked()
 
-    def start(self, request: str) -> str:
+    def start(self, request: str, candidates: int | None = None) -> str:
         request = (request or "").strip()
         if not request:
             raise ValueError("اكتب طلب الأول.")
         if not self._run_lock.acquire(blocking=False):
             raise RuntimeError("الشركة شغالة على مهمة دلوقتي. استنى تخلص.")
-        run_id = "run-" + datetime.now().strftime("%Y%m%d-%H%M%S")
+        try:
+            wanted = int(candidates) if candidates not in (None, "") else int(self.cfg.candidates or 3)
+        except (TypeError, ValueError):
+            wanted = int(self.cfg.candidates or 3)
+        self._run_candidates = max(1, min(MAX_CANDIDATES, wanted))
+        run_id = "run-" + datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + uuid.uuid4().hex[:4]
         self.db.start_run(run_id, request, self.cfg.mode, self.cfg.model)
         threading.Thread(target=self._guarded, args=(run_id, request), daemon=True).start()
         return run_id
@@ -49,15 +108,18 @@ class Company:
     def start_scan(self) -> str:
         if not self._run_lock.acquire(blocking=False):
             raise RuntimeError("الشركة شغالة على مهمة دلوقتي. استنى تخلص.")
-        run_id = "scan-" + datetime.now().strftime("%Y%m%d-%H%M%S")
+        run_id = "scan-" + datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + uuid.uuid4().hex[:4]
         self.db.start_run(run_id, "مسح المحدّث", self.cfg.mode, self.cfg.model)
         threading.Thread(target=self._guarded_scan, args=(run_id,), daemon=True).start()
         return run_id
 
     # ------------------------------------------------------------------ تشغيل
     def _guarded(self, run_id: str, request: str) -> None:
+        self._touched = set()
         try:
             self._run(run_id, request)
+        except BudgetHold as exc:
+            self._blocked(run_id, request, str(exc))
         except RateLimited as exc:
             if exc.scope == "day":
                 self._blocked(run_id, request, str(exc))
@@ -69,7 +131,7 @@ class Company:
             self._run_lock.release()
 
     def _blocked(self, run_id: str, request: str, message: str) -> None:
-        """السقف اليومي خلص: بنوقف لليوم بدل ما نلف في محاولات بتاكل من الكوتة."""
+        """السقف خلص: بنوقف لليوم بدل ما نلف في محاولات بتاكل من الكوتة."""
         def mutate(state: dict) -> None:
             totals = state.setdefault("totals", {})
             totals["running"] = False
@@ -84,6 +146,7 @@ class Company:
         print(f"[سقف] {message}")
 
     def _guarded_scan(self, run_id: str) -> None:
+        self._touched = set()
         try:
             self.store.set_totals(running=True)
             self._updater_round(run_id)
@@ -103,30 +166,31 @@ class Company:
         self.store.set_totals(running=True)
         self.store.set_last_run({"id": run_id, "request": request, "status": "running",
                                  "at": now_iso(), "deliverable": ""})
-        # ١) مدير المشاريع يقسّم الطلب
-        plan = self._step(run_id, "orchestrator", "بيخطّط للطلب",
-                          lambda: agents.orchestrator(self.llm, request))
+        # ١) مدير المشاريع يقسّم الطلب ويحدد قسم كل مهمة
+        plan_seat, plan = self._step_pool(
+            run_id, PLAN_POOL, "بيخطّط للطلب",
+            lambda seat_id: (lambda: agents.orchestrator(self.llm, request)))
         goal = plan["data"]["goal"]
         tasks = plan["data"]["tasks"][: self.cfg.max_tasks]
-        self.store.set_seat("orchestrator", last_summary=f"قسّم الطلب لـ {len(tasks)} مهام")
-        for task in tasks:
-            self.store.add_handoff("orchestrator", "writer", task["title"])
+        self.store.set_seat(plan_seat, last_summary=f"قسّم الطلب لـ {len(tasks)} مهام")
 
-        # ٢) المتخصصين بالتوازي: الكاتب على كل مهمة + المحدّث بيدوّر في نفس الوقت
+        # ٢) كل مهمة: كام مرشح من نفس القسم بالتوازي، وبعدهم الحكم
         results: list[dict] = []
         updater_block = None
-        with ThreadPoolExecutor(max_workers=min(4, len(tasks) + 1)) as pool:
-            writer_futures = [pool.submit(self._write_and_review, run_id, idx, task, request)
-                              for idx, task in enumerate(tasks)]
+        with ThreadPoolExecutor(max_workers=max(1, len(tasks)) + 1) as pool:
+            task_futures = [pool.submit(self._task_round, run_id, idx, task, request, plan_seat)
+                            for idx, task in enumerate(tasks)]
             updater_future = None
             if self.cfg.updater_every_run:
                 self.store.set_seat("updater", status="waiting", task="مستني دوره")
                 updater_future = pool.submit(self._updater_round, run_id)
-            for future in writer_futures:
+            for future in task_futures:
                 results.append(future.result())
             if updater_future is not None:
                 try:
                     updater_block = updater_future.result()
+                except BudgetHold as exc:
+                    updater_block = {"proposals": [], "error": str(exc)}
                 except Exception as exc:  # noqa: BLE001 - المحدّث مش يوقف التسليم
                     updater_block = {"proposals": [], "error": str(exc)}
 
@@ -143,8 +207,15 @@ class Company:
             state["last_run"] = {
                 "id": run_id, "request": request, "goal": goal, "status": "done",
                 "at": now_iso(), "deliverable": deliverable_path.name, "tokens": total_tokens,
+                "candidates": int(self._run_candidates),
                 "plan": tasks,
-                "tasks": [{"title": r["title"], "verdict": r["verdict"], "score": r["score"]}
+                "tasks": [{"title": r["title"], "dept": r["dept"], "verdict": r["verdict"],
+                           "score": r["score"], "decision": r["decision"],
+                           "winner": r["winner"], "reason": r["reason"],
+                           "count": len(r["candidates"]),
+                           "candidates": [{"seat_id": c["seat_id"], "seat_name": c["seat_name"],
+                                           "role": c["role"], "score": c["score"],
+                                           "chosen": c["chosen"]} for c in r["candidates"]]}
                           for r in results],
             }
         self.store.add_handoff("reviewer", "ahmed", "التسليم جاهز")
@@ -165,8 +236,40 @@ class Company:
         print(f"[فشل] {message}")
 
     # ------------------------------------------------------------------ خطوات
-    def _step(self, run_id: str, seat_id: str, label: str, fn, task_key: str = ""):
+    def _pick_seat(self, pool) -> tuple[str | None, str]:
+        """أول كرسي في المجموعة سقفه اليومي لسه سامح. لو كلهم خلصوا، الشغل يستنى."""
+        why = ""
+        for seat_id in pool:
+            ok, reason = self.budget.check(seat_id, strict=False)
+            if ok:
+                return seat_id, ""
+            why = reason
+        return None, why or "مفيش كرسي فاضي في ميزانية اليوم."
+
+    def _step_pool(self, run_id: str, pool, label: str, make_fn, task_key: str = ""):
+        """خطوة إشراف (تخطيط أو حكم): بتاخد أول كرسي فاضي، ولو اتزحم بين اتنين بتجرّب اللي بعده."""
+        why = ""
+        for seat_id in pool:
+            ok, reason = self.budget.check(seat_id, strict=False)
+            if not ok:
+                why = reason
+                continue
+            try:
+                result = self._step(run_id, seat_id, label, make_fn(seat_id), task_key=task_key,
+                                    strict_budget=False)
+                return seat_id, result
+            except BudgetHold as exc:
+                why = str(exc)
+                continue
+        raise BudgetHold(why or "مفيش كرسي فاضي في ميزانية اليوم.")
+
+    def _step(self, run_id: str, seat_id: str, label: str, fn, task_key: str = "",
+              allow_hold: bool = False, strict_budget: bool = True):
         seat = self.store.seat(seat_id)
+        ok, why = self.budget.check(seat_id, strict=strict_budget)
+        if not ok and not allow_hold:
+            raise BudgetHold(why)
+        self._touched.add(seat_id)
         self.store.set_seat(seat_id, status="working", task=label)
         step_id = "step-" + uuid.uuid4().hex[:10]
         self.db.add_step(step_id, run_id, seat_id, seat["name"], seat["role"], label, task_key)
@@ -184,30 +287,126 @@ class Company:
             self.store.set_seat(seat_id, last_summary=str(result["summary"])[:160])
         return result
 
-    def _write_and_review(self, run_id: str, idx: int, task: dict, request: str) -> dict:
+    # ------------------------------------------------------------------ مهمة واحدة
+    def _candidate_seats(self, dept: str, count: int, seed: str = "") -> list[dict]:
+        """موظفين التخصص: نفس القسم الأول، وبعدين أقرب الأقسام، من غير تكرار.
+
+        البداية بتلف مع كل تشغيل، فكل موظفين القسم بياخدوا شغل مع الوقت،
+        ومحدش بيحرق سقفه لوحده.
+        """
+        pool = [s for s in SEATS if s["kind"] == "agent" and s.get("hired", True)
+                and (s.get("fn") or "specialist") == "specialist"]
+        order = [dept, "marketing", "design", "engineering", "data", "media", "qa"]
+        same = [s for s in pool if s["dept"] == dept]
+        if same and seed:
+            offset = int(hashlib.md5((seed + dept).encode("utf-8")).hexdigest(), 16) % len(same)
+            same = same[offset:] + same[:offset]
+        ordered = same + [s for key in order if key != dept for s in pool if s["dept"] == key]
+        ordered += [s for s in pool if s not in ordered]
+        picked: list[dict] = []
+        for seat in ordered:
+            if seat["id"] in {p["id"] for p in picked}:
+                continue
+            picked.append(seat)
+            if len(picked) >= count:
+                break
+        return picked
+
+    def _candidate(self, run_id: str, seat: dict, task: dict, request: str, variant: int) -> dict | None:
+        """مرشح واحد. لو سقفه اليومي خلص بيتخطى وبيتسجل، مش بيوقف المهمة."""
+        ok, why = self.budget.check(seat["id"])
+        if not ok:
+            cid = "cand-" + uuid.uuid4().hex[:8]
+            self.db.add_candidate(cid, run_id, task["title"], seat["id"], seat["name"],
+                                  seat["role"], "", 0, self.cfg.mode, status="skipped")
+            self.db.score_candidate(cid, 0, False, why[:200])
+            return None
+        result = self._step(
+            run_id, seat["id"], f"مرشح {variant}: {task['title']}",
+            lambda: agents.specialist(self.llm, seat, task["brief"], request, variant),
+            task_key=task["title"])
+        text = result["data"]["text"]
+        usage = result.get("usage") or {}
+        tokens = int(usage.get("in", 0)) + int(usage.get("out", 0))
+        cid = "cand-" + uuid.uuid4().hex[:8]
+        self.db.add_candidate(cid, run_id, task["title"], seat["id"], seat["name"], seat["role"],
+                              text, tokens, usage.get("mode", self.cfg.mode))
+        return {"id": cid, "seat_id": seat["id"], "seat_name": seat["name"], "role": seat["role"],
+                "text": text, "score": 0, "chosen": False}
+
+    def _task_round(self, run_id: str, idx: int, task: dict, request: str,
+                    plan_seat: str = "orchestrator") -> dict:
         title = task["title"]
-        draft = self._step(run_id, "writer", f"يكتب: {title}",
-                           lambda: agents.writer(self.llm, task["brief"], request), task_key=title)
-        text = draft["data"]["text"]
-        self.store.add_handoff("writer", "reviewer", f"مراجعة: {title}")
-        review = self._step(run_id, "reviewer", f"يراجع: {title}",
-                            lambda: agents.reviewer(self.llm, request, title, text, 0), task_key=title)
-        verdict = review["data"]["verdict"]
-        rounds = 1
-        if verdict == "revise":
-            notes = review["data"]["notes"]
-            self.store.add_handoff("reviewer", "writer", f"تعديل: {title}")
-            draft = self._step(run_id, "writer", f"يعدّل: {title}",
-                               lambda: agents.writer(self.llm, task["brief"], request, notes), task_key=title)
-            text = draft["data"]["text"]
-            review = self._step(run_id, "reviewer", f"يراجع تاني: {title}",
-                                lambda: agents.reviewer(self.llm, request, title, text, 1), task_key=title)
-            verdict = review["data"]["verdict"]
-            rounds = 2
-        self.store.add_handoff("reviewer", "orchestrator", f"تم: {title}")
-        return {"title": title, "text": text, "verdict": verdict,
-                "score": review["data"]["score"], "notes": review["data"]["notes"],
-                "rounds": rounds}
+        dept = task.get("dept") or "marketing"
+        try:
+            asked = int(task.get("candidates") or self._run_candidates or self.cfg.candidates or 3)
+        except (TypeError, ValueError):
+            asked = int(self.cfg.candidates or 3)
+        count = max(1, min(MAX_CANDIDATES, asked))
+        # نفس القسم الأول. لو القسم سقفه اليومي قرب يخلص، بنكمّل من أقرب الأقسام
+        # بدل ما المهمة تقف — والموظف الواقف مش بيصرف حاجة.
+        ordered = self._candidate_seats(dept, len(SEATS), seed=run_id)
+        pool_seats = []
+        for seat in ordered:
+            if len(pool_seats) >= count:
+                break
+            ok, _ = self.budget.check(seat["id"])
+            if ok:
+                pool_seats.append(seat)
+        for seat in pool_seats:
+            self.store.add_handoff("orchestrator", seat["id"], title)
+
+        candidates: list[dict] = []
+        if pool_seats:
+            with ThreadPoolExecutor(max_workers=len(pool_seats)) as pool:
+                futures = [pool.submit(self._candidate, run_id, seat, task, request, i + 1)
+                           for i, seat in enumerate(pool_seats)]
+                for future in futures:
+                    item = future.result()
+                    if item:
+                        candidates.append(item)
+        if not candidates:
+            raise BudgetHold(f"مفيش موظف فاضي في ميزانية اليوم يشتغل على «{title}». "
+                             "المهمة استنت لبكرة.")
+
+        judge_seat, judged = self._step_pool(
+            run_id, JUDGE_POOL, f"يحكم على مرشحي: {title}",
+            lambda seat_id: (lambda: agents.judge(self.llm, request, title, candidates)),
+            task_key=title)
+        self.store.add_handoff(pool_seats[0]["id"], judge_seat, f"حكم على: {title}")
+        data = judged["data"]
+        scores = data["scores"]
+        decision = data["decision"]
+        winner = data["winner"]
+        reason = data["reason"]
+
+        for position, cand in enumerate(candidates):
+            cand["score"] = scores[position] if position < len(scores) else 0
+        chosen_index = winner - 1 if decision == "pick" else -1
+        if decision == "merge":
+            final_text = data["merged_body"].strip()
+            if data["merged_title"] and not final_text.lstrip().startswith("#"):
+                final_text = "# " + data["merged_title"] + "\n\n" + final_text
+            best = max(range(len(candidates)), key=lambda i: candidates[i]["score"])
+            winner = best + 1
+        else:
+            final_text = candidates[chosen_index]["text"]
+
+        for position, cand in enumerate(candidates):
+            if decision == "merge":
+                cand["chosen"] = position == winner - 1
+            else:
+                cand["chosen"] = position == chosen_index
+            self.db.score_candidate(cand["id"], cand["score"], cand["chosen"],
+                                    reason if cand["chosen"] else "اترفض: " + reason)
+
+        best_score = max([c["score"] for c in candidates] or [0])
+        verdict = "pass" if best_score >= PASS_SCORE else "revise"
+        self.store.add_handoff(judge_seat, plan_seat, f"تم: {title}")
+        return {"title": title, "dept": dept, "text": final_text, "verdict": verdict,
+                "score": best_score, "decision": decision, "winner": winner,
+                "reason": reason, "candidates": candidates,
+                "notes": reason}
 
     def _updater_round(self, run_id: str) -> dict:
         out = self._step(run_id, "updater", "بيدوّر على موديلات وأدوات مجانية",
@@ -226,12 +425,13 @@ class Company:
 
         # كل اقتراح بيتراجع قبل ما يتحسب جاهز — والمحدّث عمره ما بيستخدمه لوحده
         text_for_review = "\n\n".join(f"- {p['title']}: {p['why']} | {p['body']}" for p in proposals)
-        review = self._step(run_id, "reviewer", "يراجع اقتراحات المحدّث",
-                            lambda: agents.reviewer(
-                                self.llm,
-                                "اقتراحات موديلات وأدوات مجانية جديدة للشركة",
-                                "مراجعة اقتراحات المحدّث",
-                                text_for_review, 1))
+        review_seat, review = self._step_pool(
+            run_id, JUDGE_POOL, "يراجع اقتراحات المحدّث",
+            lambda seat_id: (lambda: agents.reviewer(
+                self.llm,
+                "اقتراحات موديلات وأدوات مجانية جديدة للشركة",
+                "مراجعة اقتراحات المحدّث",
+                text_for_review, 1)))
         status = "معتمد للمراجعة" if review["data"]["verdict"] == "pass" else "مرفوض"
         for pid in batch:
             self.db.set_proposal_status(pid, status)
@@ -243,21 +443,33 @@ class Company:
     # ------------------------------------------------------------------ التسليم
     def _compose(self, run_id: str, request: str, goal: str, results: list[dict],
                  updater_block: dict | None):
+        dept_names = {d["id"]: d["name"] for d in agents.DEPARTMENTS}
         lines = ["# تسليم شركة الوكلاء", "",
                  f"**الطلب:** {request}",
                  f"**الهدف:** {goal}",
                  f"**الوقت:** {now_iso()}",
+                 f"**المرشحين لكل مهمة:** {int(self.cfg.candidates)}",
                  f"**الوضع:** {'تجربة بدون مفتاح' if self.cfg.dry_run else 'متصل بـ ' + self.cfg.model}",
                  ""]
         for i, item in enumerate(results, 1):
             lines.append(f"## {i}. {item['title']}")
-            lines.append(f"*بوابة الجودة: {_verdict_ar(item['verdict'])} — {item['score']}/10 — "
-                         f"{item['rounds']} مراجعة*")
-            if item["notes"]:
-                lines.append(f"> {item['notes']}")
+            lines.append(f"*القسم: {dept_names.get(item['dept'], item['dept'])} · "
+                         f"{len(item['candidates'])} مرشحين · بوابة الجودة: "
+                         f"{_verdict_ar(item['decision'])} — {item['score']}/10*")
+            if item["reason"]:
+                lines.append(f"> {item['reason']}")
             lines.append("")
             lines.append(item["text"])
             lines.append("")
+            lines.append("### المرشحين واللي اترفض")
+            for position, cand in enumerate(item["candidates"], 1):
+                mark = "اتختار" if cand["chosen"] else "اترفض"
+                lines.append(f"**{position}. {cand['seat_name']}** — {cand['role']} — "
+                             f"{cand['score']}/10 — {mark}")
+                lines.append("")
+                if not cand["chosen"]:
+                    lines.append(cand["text"])
+                    lines.append("")
         if updater_block and updater_block.get("proposals"):
             lines.append("## اقتراحات المحدّث (محتاجة قرار أحمد)")
             lines.append(f"*الحالة: {updater_block.get('status', 'قيد المراجعة')}*")
@@ -277,9 +489,11 @@ class Company:
     # ------------------------------------------------------------------ نهاية الشغل
     def _finish_seats(self) -> None:
         active = [s for s in self.store.data.get("seats", [])
-                  if s.get("hired") and s.get("kind") == "agent"]
+                  if s.get("hired") and s.get("kind") == "agent"
+                  and (not self._touched or s["id"] in self._touched)]
         for seat in active:
             self.store.set_seat(seat["id"], status="done", task="خلّص")
+
         def idle_later(seat_id: str) -> None:
             def reset() -> None:
                 current = self.store.seat(seat_id)
