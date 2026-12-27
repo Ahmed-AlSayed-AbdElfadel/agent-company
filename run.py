@@ -19,6 +19,7 @@ from company.pipeline import Company  # noqa: E402
 from company.review import DailyReview  # noqa: E402
 from company.server import App, make_server  # noqa: E402
 from company.state import StateStore  # noqa: E402
+from company import settings as settings_mod  # noqa: E402
 
 STATE_PATH = BASE / "state.json"
 DB_PATH = BASE / "data" / "company.db"
@@ -45,6 +46,8 @@ def main() -> int:
             pass
 
     cfg = Config()
+    # نفس إعدادات لوحة التحكم (الموديل، الحدود، عدد المرشحين) على اللاب كمان
+    settings_mod.apply(cfg, settings_mod.load())
     store = StateStore(STATE_PATH, cfg.mode, cfg.model)
     db = DB(DB_PATH)
     llm = LLM(cfg)
