@@ -27,6 +27,7 @@ from company.llm import LLM  # noqa: E402
 from company.pipeline import Company  # noqa: E402
 from company.review import DailyReview  # noqa: E402
 from company.state import StateStore  # noqa: E402
+from company import settings as settings_mod  # noqa: E402
 
 STATE = BASE / "state.json"
 LOG = BASE / "log.json"
@@ -41,32 +42,14 @@ SETTINGS = BASE / "settings.json"
 
 def load_settings() -> dict:
     """الإعدادات اللي لوحة التحكم بتكتبها. أي قيمة ناقصة بترجع للافتراضي."""
-    data = load_json(SETTINGS, {})
-    return data if isinstance(data, dict) else {}
+    return settings_mod.load(SETTINGS)
 
 def settings_caps(data: dict) -> dict:
-    caps = data.get("caps") if isinstance(data, dict) else None
-    out = {}
-    for key in ("per_request", "per_day", "per_agent"):
-        try:
-            value = int((caps or {}).get(key) or 0)
-        except (TypeError, ValueError):
-            value = 0
-        out[key] = value if value > 0 else 0
-    return out
+    return settings_mod.caps(data)
 
 def apply_settings(cfg: Config, data: dict) -> None:
-    """الموديل وحد الطلب بيتطبقوا على الإعدادات قبل أي شغل."""
-    model = str(data.get("model") or "").strip()
-    if model and model != "local":
-        cfg.model = model
-        for key in list(cfg.models):
-            cfg.models[key] = model
-    caps = settings_caps(data)
-    if caps["per_request"]:
-        cfg.max_output_tokens = min(cfg.max_output_tokens, caps["per_request"])
-    if data.get("dry_run") is True:
-        cfg.dry_run = True
+    """الموديل والحدود وعدد المرشحين بيتطبقوا على الإعدادات قبل أي شغل."""
+    settings_mod.apply(cfg, data)
 
 
 def now_iso() -> str:
@@ -102,7 +85,21 @@ def payload(cfg: Config, store: StateStore, db: DB) -> dict:
     totals["running"] = False
     state["server_time"] = now_iso()
     state["settings"] = load_settings()
+    state["candidates"] = int(getattr(cfg, "candidates", 3) or 3)
     return state
+
+
+CANDIDATE_KEEP = 60
+CANDIDATE_TEXT = 4000
+
+
+def trim_candidates(items: list[dict]) -> list[dict]:
+    out = []
+    for item in items:
+        row = dict(item)
+        row["output"] = (row.get("output") or "")[:CANDIDATE_TEXT]
+        out.append(row)
+    return out
 
 
 def merged_log(state: dict, db: DB) -> dict:
@@ -111,16 +108,21 @@ def merged_log(state: dict, db: DB) -> dict:
     known = {step.get("id") for step in fresh}
     old = load_json(LOG, {}) or {}
     steps = fresh + [s for s in (old.get("steps") or []) if s.get("id") not in known]
+    fresh_cands = db.recent_candidates(CANDIDATE_KEEP)
+    known_cands = {c.get("id") for c in fresh_cands}
+    old_cands = [c for c in (old.get("candidates") or []) if c.get("id") not in known_cands]
     return {
         "steps": steps[:LOG_KEEP],
+        "candidates": trim_candidates(fresh_cands + old_cands)[:CANDIDATE_KEEP],
         "proposals": (state.get("proposals") or [])[:20],
         "reviews": (state.get("reviews") or [])[:10],
     }
 
 
-def run_one(cfg: Config, store: StateStore, db: DB, request: str) -> dict:
+def run_one(cfg: Config, store: StateStore, db: DB, request: str,
+            candidates: int | None = None) -> dict:
     company = Company(cfg, store, db, LLM(cfg), OUTPUTS)
-    company.start(request)
+    company.start(request, candidates)
     deadline = time.time() + RUN_TIMEOUT
     while company.busy() and time.time() < deadline:
         time.sleep(1)
@@ -175,7 +177,7 @@ def main() -> int:
     if day_cap and db.tokens_today() >= day_cap:
         print(f"حد التوكن اليومي خلص ({db.tokens_today()}/{day_cap}). الشركة ترجع بكرة.")
         return 0
-    last = run_one(cfg, store, db, str(task.get("request") or ""))
+    last = run_one(cfg, store, db, str(task.get("request") or ""), task.get("candidates"))
 
     usage["runs"] = int(usage.get("runs", 0)) + 1
     store.update(lambda st: st["company"].__setitem__("usage", usage))
