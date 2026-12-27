@@ -8,6 +8,14 @@ on:
   schedule:
     - cron: '*/5 * * * *'
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "run = تشغيل عادي، review = مراجعة النهاردة"
+        type: choice
+        options:
+          - run
+          - review
+        default: run
 
 permissions:
   contents: write
@@ -30,6 +38,7 @@ jobs:
       - name: تشغيل دورة واحدة
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MODE: ${{ inputs.mode || 'run' }}
           RUNS_PER_DAY: '48'
           RUN_TIMEOUT: '240'
         run: python3 publish.py

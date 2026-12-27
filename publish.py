@@ -25,6 +25,7 @@ from company.config import Config  # noqa: E402
 from company.db import DB  # noqa: E402
 from company.llm import LLM  # noqa: E402
 from company.pipeline import Company  # noqa: E402
+from company.review import DailyReview  # noqa: E402
 from company.state import StateStore  # noqa: E402
 
 STATE = BASE / "state.json"
@@ -36,6 +37,36 @@ OUTPUTS = BASE / "outputs"
 RUNS_PER_DAY = int(os.environ.get("RUNS_PER_DAY", "48") or "48")
 RUN_TIMEOUT = int(os.environ.get("RUN_TIMEOUT", "240") or "240")
 LOG_KEEP = 200
+SETTINGS = BASE / "settings.json"
+
+def load_settings() -> dict:
+    """الإعدادات اللي لوحة التحكم بتكتبها. أي قيمة ناقصة بترجع للافتراضي."""
+    data = load_json(SETTINGS, {})
+    return data if isinstance(data, dict) else {}
+
+def settings_caps(data: dict) -> dict:
+    caps = data.get("caps") if isinstance(data, dict) else None
+    out = {}
+    for key in ("per_request", "per_day", "per_agent"):
+        try:
+            value = int((caps or {}).get(key) or 0)
+        except (TypeError, ValueError):
+            value = 0
+        out[key] = value if value > 0 else 0
+    return out
+
+def apply_settings(cfg: Config, data: dict) -> None:
+    """الموديل وحد الطلب بيتطبقوا على الإعدادات قبل أي شغل."""
+    model = str(data.get("model") or "").strip()
+    if model and model != "local":
+        cfg.model = model
+        for key in list(cfg.models):
+            cfg.models[key] = model
+    caps = settings_caps(data)
+    if caps["per_request"]:
+        cfg.max_output_tokens = min(cfg.max_output_tokens, caps["per_request"])
+    if data.get("dry_run") is True:
+        cfg.dry_run = True
 
 
 def now_iso() -> str:
@@ -70,6 +101,7 @@ def payload(cfg: Config, store: StateStore, db: DB) -> dict:
     totals["tokens_today"] = db.tokens_today()
     totals["running"] = False
     state["server_time"] = now_iso()
+    state["settings"] = load_settings()
     return state
 
 
@@ -97,11 +129,26 @@ def run_one(cfg: Config, store: StateStore, db: DB, request: str) -> dict:
 
 def main() -> int:
     cfg = Config()
+    settings = load_settings()
+    apply_settings(cfg, settings)
     demo = os.environ.get("DEMO", "").strip() in ("1", "true", "yes")
+    mode = os.environ.get("MODE", "").strip().lower() or "run"
 
     if not cfg.api_key and not demo:
         print("مفيش GEMINI_API_KEY في سيكرتس الريبو، فمفيش شغل حقيقي.")
         print("الصفحة هتفضل على آخر حالة محفوظة، وده اللي باين فيها.")
+        return 0
+
+    if mode == "review":
+        # زرار «راجع النهاردة» في اللوحة بيوصل هنا: مراجعة بدري بدل تشغيل مهمة.
+        store = StateStore(STATE, cfg.mode, cfg.model)
+        db = DB(DB_PATH)
+        reviewer = DailyReview(cfg, store, db, LLM(cfg), BASE / "data")
+        result = reviewer.run(manual=True)
+        state = payload(cfg, store, db)
+        write_json(STATE, state)
+        write_json(LOG, merged_log(state, db))
+        print(f"مراجعة: {result.get('status')} — {result.get('message', '')}")
         return 0
 
     tasks = load_json(TASKS, [])
@@ -124,6 +171,10 @@ def main() -> int:
         return 0
 
     db = DB(DB_PATH)
+    day_cap = settings_caps(settings)["per_day"]
+    if day_cap and db.tokens_today() >= day_cap:
+        print(f"حد التوكن اليومي خلص ({db.tokens_today()}/{day_cap}). الشركة ترجع بكرة.")
+        return 0
     last = run_one(cfg, store, db, str(task.get("request") or ""))
 
     usage["runs"] = int(usage.get("runs", 0)) + 1
