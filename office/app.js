@@ -9,8 +9,9 @@ const STATUS_META = {
   working: { label: "شغّال", color: "#22c55e" },
   waiting: { label: "مستني", color: "#f59e0b" },
   done: { label: "خلّص", color: "#3b82f6" },
-  idle: { label: "مستريح", color: "#64748b" },
+  idle: { label: "موظف واقف", color: "#64748b" },
 };
+const UNHIRED_LABEL = "مش متوظف";
 const GREY = "#334155";
 const SAMPLE_REQUESTS = [
   "اكتب ٣ أفكار بوستات لمتجر ملابس صيفي",
@@ -21,6 +22,7 @@ const SAMPLE_REQUESTS = [
 const view = {
   data: null,
   steps: [],
+  candidates: [],
   proposals: [],
   busy: false,
   office: null,
@@ -204,6 +206,7 @@ function applyState(state) {
 
 function applyLog(log) {
   view.steps = log.steps || [];
+  view.candidates = log.candidates || [];
   view.proposals = log.proposals || [];
   view.reviews = log.reviews || [];
 }
@@ -1199,7 +1202,18 @@ function renderAll() {
   $("stat-active").textContent = fmtNum(active.length);
   $("stat-tokens").textContent = fmtNum(totals.tokens_today);
   $("stat-done").textContent = fmtNum(totals.tasks_done);
-  $("subtitle").textContent = agents.length + " وكلاء متعيّنين · " + seats.length + " كرسي في المكتب";
+  const hiredAll = seats.filter((s) => s.hired !== false);
+  const standing = hiredAll.filter((s) => s.kind === "agent" &&
+    (s.status || "idle") === "idle").length;
+  const unhired = seats.length - hiredAll.length;
+  $("subtitle").textContent = fmtNum(agents.length) + " موظف متوظف · " + fmtNum(standing) + " واقف" +
+    (unhired ? " · " + fmtNum(unhired) + " مش متوظف" : "") + " · " + fmtNum(seats.length) + " كرسي";
+  const agentsNode = $("agents");
+  if (agentsNode && !agentsNode.dataset.touched && data.candidates) {
+    agentsNode.value = String(Math.min(3, Math.max(1, Number(data.candidates) || 3)));
+  }
+  const standingNode = $("stat-standing");
+  if (standingNode) standingNode.textContent = fmtNum(standing);
 
   const dry = data.company.mode === "dry";
   const modeBadge = $("mode-badge");
@@ -1245,7 +1259,7 @@ function renderAll() {
 }
 
 function statusLabel(seat) {
-  if (seat.hired === false) return "مش متعيّن";
+  if (seat.hired === false) return UNHIRED_LABEL;
   const meta = STATUS_META[seat.status] || STATUS_META.idle;
   return meta.label;
 }
@@ -1286,13 +1300,49 @@ function renderTeam(seats, departments) {
   });
 }
 
+function candGroups() {
+  const groups = new Map();
+  (view.candidates || []).forEach((cand) => {
+    const key = (cand.run_id || "") + "||" + (cand.task_key || "");
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(cand);
+  });
+  return groups;
+}
+
+function renderCandidates() {
+  const groups = candGroups();
+  if (!groups.size) return "";
+  let html = '<div class="cand-head">المرشحين — كل مهمة بتتوزّع على أكتر من موظف، والحكم بيختار أو يدمج</div>';
+  groups.forEach((items) => {
+    const task = (items[0] && items[0].task_key) || "مهمة";
+    const chosen = items.find((c) => c.chosen);
+    const reason = (chosen && chosen.note) || (items[0] && items[0].note) || "";
+    html += '<div class="cand-group"><div class="cand-task">' + esc(task) +
+      '<span class="cand-count">' + items.length + " مرشحين</span></div>";
+    items.forEach((cand) => {
+      const score = cand.score ? cand.score + "/10" : "—";
+      const chip = cand.status === "skipped" ? "اتخطى" : cand.chosen ? "اتختار" : "اترفض";
+      html += '<button class="cand-row' + (cand.chosen ? " win" : "") +
+        '" data-cand="' + esc(cand.id) + '" type="button">' +
+        '<span class="cand-who">' + esc(cand.seat_name) + '<small>' + esc(cand.role || "") + "</small></span>" +
+        '<span class="cand-score">' + esc(score) + "</span>" +
+        '<span class="cand-chip ' + (cand.chosen ? "ok" : cand.status === "skipped" ? "dry" : "bad") + '">' +
+        esc(chip) + "</span></button>";
+    });
+    if (reason) html += '<div class="cand-reason">سبب الحكم: ' + esc(reason) + "</div>";
+    html += "</div>";
+  });
+  return html;
+}
+
 function renderLog() {
   const box = $("tab-log");
-  if (!view.steps.length) {
+  if (!view.steps.length && !(view.candidates || []).length) {
     box.innerHTML = '<div class="empty">لسه مفيش شغل. اكتب طلب تحت وشغّل الشركة.</div>';
     return;
   }
-  box.innerHTML = view.steps.map((step) => {
+  box.innerHTML = renderCandidates() + view.steps.map((step) => {
     const chipClass = step.status === "failed" ? "chip bad" : step.mode === "dry" ? "chip dry" : "chip ok";
     const chipText = step.status === "failed" ? "فشل" : step.mode === "dry" ? "تجربة" : "مباشر";
     return '<div class="log-item"><div class="log-top">' +
@@ -1303,6 +1353,28 @@ function renderLog() {
       '<div class="log-tok">' + (step.tokens ? fmtNum(step.tokens) + " توكن" : "لسه") +
       (step.status === "working" ? " · شغّال دلوقتي" : "") + "</div></div>";
   }).join("");
+  box.querySelectorAll("[data-cand]").forEach((node) => {
+    node.addEventListener("click", () => openCandidate(node.getAttribute("data-cand")));
+  });
+}
+
+function openCandidate(id) {
+  const cand = (view.candidates || []).find((c) => c.id === id);
+  if (!cand) return;
+  const text = cand.output || "";
+  const status = cand.status === "skipped" ? "اتخطى — مفيش ميزانية توكن كفاية"
+    : cand.chosen ? "اتختار" : "اترفض";
+  openModal(
+    "<h3>" + esc(cand.seat_name) + " — " + esc(cand.role || "") + "</h3>" +
+    '<div class="m-sub">' + esc(cand.task_key || "") + " · الدرجة " +
+    (cand.score ? esc(cand.score + "/10") : "—") + " · " + esc(status) +
+    " · " + fmtNum(cand.tokens || 0) + " توكن</div>" +
+    (cand.note ? '<div class="m-label">كلام بوابة الجودة</div><div class="m-task">' +
+      esc(cand.note) + "</div>" : "") +
+    '<div class="m-label">نص المرشح</div>' +
+    (text.trim() ? '<pre class="deliverable">' + esc(text) + "</pre>"
+      : '<div class="m-task">المرشح ده متسجلش نصه لأنه اتخطى.</div>')
+  );
 }
 
 function reviewNumbers(review) {
@@ -1430,7 +1502,7 @@ function closeModal() {
 }
 
 function seatStatusChip(seat) {
-  if (seat.hired === false) return '<span class="st-chip">مش متعيّن</span>';
+  if (seat.hired === false) return '<span class="st-chip">' + UNHIRED_LABEL + "</span>";
   const meta = STATUS_META[seat.status] || STATUS_META.idle;
   return '<span class="st-chip" style="color:' + meta.color + ";border-color:" + meta.color +
     "55;background:" + meta.color + '1a">' + meta.label + "</span>";
@@ -1515,8 +1587,9 @@ function renderSeatPanel(data) {
   const dept = (view.data && (view.data.departments || []).find((d) => d.id === seat.dept)) || { name: "" };
   const isWorking = seat.status === "working";
   const current = seat.hired === false
-    ? "الكرسي ده لسه مش متعيّن، فمفيش شغل عليه."
-    : (seat.task ? seat.task : (isWorking ? "شغّال" : "مش شغال على حاجة دلوقتي."));
+    ? "الكرسي ده مش متوظف، فمفيش شغل عليه ومش بيصرف أي توكن."
+    : (seat.task ? seat.task
+      : (isWorking ? "شغّال" : "موظف واقف — مستعد يستلم شغل في قسمه، ومش بيصرف توكن لحد ما يجيله."));
 
   let html = '<div class="panel-head"><div>' +
     "<h3>" + esc(seat.name) + seatStatusChip(seat) + "</h3>" +
@@ -1656,10 +1729,12 @@ async function runRequest() {
   $("run-btn").disabled = true;
   setStatus("بنسلّم الطلب لمدير المشاريع…");
   try {
+    const agentsNode = $("agents");
+    const candidates = Number(agentsNode ? agentsNode.value : 3) || 3;
     await getJSON("/api/run", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ request: text }),
+      body: JSON.stringify({ request: text, candidates: candidates }),
     });
     setStatus("الشركة بدأت. تابع الوكلاء في المكتب.", "good");
     await poll();
@@ -1708,6 +1783,10 @@ function wireUI() {
   $("run-btn").addEventListener("click", runRequest);
   $("demo-btn").addEventListener("click", runDemo);
   $("deliverable-btn").addEventListener("click", openDeliverable);
+  const agentsNode = $("agents");
+  if (agentsNode) {
+    agentsNode.addEventListener("change", () => { agentsNode.dataset.touched = "1"; });
+  }
   $("request").addEventListener("keydown", (event) => {
     if (event.key === "Enter") runRequest();
   });
