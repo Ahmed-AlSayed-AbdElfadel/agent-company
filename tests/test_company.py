@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from company import gate  # noqa: E402
+from company import pipeline as pipeline_mod  # noqa: E402
 from company import render as render_mod  # noqa: E402
 from company.db import DB  # noqa: E402
 from company.pipeline import Company  # noqa: E402
@@ -247,7 +248,7 @@ class DeliberateFailure(Base):
         self.assertIn("أجزاء مرفوضة", text)
         self.assertIn("جزئي", text)
         # المحاولة التانية اتعملت فعلًا
-        self.assertEqual(record["parts"][0]["attempts"], 2)
+        self.assertEqual(record["parts"][0]["attempts"], pipeline_mod.MAX_ATTEMPTS)
 
     def test_reviewer_rejection_blocks_approval(self):
         def review(prompt: str) -> dict:
