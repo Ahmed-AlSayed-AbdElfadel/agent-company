@@ -33,6 +33,7 @@ from company.llm import LLM  # noqa: E402
 from company.pipeline import Company  # noqa: E402
 from company.review import DailyReview  # noqa: E402
 from company.state import StateStore  # noqa: E402
+from company import notify  # noqa: E402
 from company import settings as settings_mod  # noqa: E402
 
 STATE = BASE / "state.json"
@@ -177,6 +178,23 @@ def has_approval(number: int) -> bool:
         if any(word in body for word in APPROVAL_WORDS):
             return True
     return False
+
+
+def waiting_items() -> list[str]:
+    """اللي مستني قرار أحمد — بيتكتب في التقرير بدل ما الشغل يقف عليه."""
+    from company.workspace import WorkSpace
+    items: list[str] = []
+    try:
+        ws = WorkSpace(WORK)
+        for slug, project in (ws.index.get("projects") or {}).items():
+            design = project.get("design") or {}
+            if design.get("status") == "waiting":
+                items.append(f"تصميم مستني موافقة: {project.get('title') or slug}")
+            elif design.get("status") == "approved" and not project.get("parts"):
+                items.append(f"تصميم متوافق عليه ومستني بناء: {project.get('title') or slug}")
+    except Exception:  # noqa: BLE001 - التقرير مش يوقف الدورة
+        pass
+    return items
 
 
 def blob_url(name: str) -> str:
@@ -403,6 +421,13 @@ def main() -> int:
         "issue": (issue_task or {}).get("number"),
         "images": record.get("images") or [],
     })
+
+    try:
+        text = notify.report_text(record, label=label, waiting=waiting_items(), repo=REPO)
+        sent, why = notify.send(text)
+        say("التقرير اتبعت على تليجرام" if sent else f"تقرير تليجرام: {why}")
+    except Exception as exc:  # noqa: BLE001
+        say(f"تقرير تليجرام وقع: {exc}")
 
     say(f"النتيجة: {record.get('status')} — {label}")
     if record.get("deliverable"):
