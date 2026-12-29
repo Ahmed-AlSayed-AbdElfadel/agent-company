@@ -7,10 +7,10 @@
       "created_at": "2026-12-29T00:25:21+00:00",
       "parts": {
         "part_1": {
-          "title": "تصميم الشاشة الرئيسية ورفع الملف",
-          "agent": "motion",
-          "dept": "design",
-          "kind": "list",
+          "title": "كود معالجة ملفات الـ CSV وقراءة البيانات",
+          "agent": "android",
+          "dept": "engineering",
+          "kind": "code",
           "status": "approved",
           "files": {
             "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
@@ -19,14 +19,14 @@
             "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
           },
           "test": "proj-c-c5cda5/part_1/test_part.py",
-          "updated_at": "2026-12-29T01:40:56+00:00"
+          "updated_at": "2026-12-29T02:30:40+00:00"
         },
         "part_2": {
-          "title": "تصميم شاشة مراجعة وتعديل البوستات",
-          "agent": "graphic",
-          "dept": "design",
-          "kind": "list",
-          "status": "approved",
+          "title": "كود واجهة التطبيق والربط بين الشاشات",
+          "agent": "backend",
+          "dept": "engineering",
+          "kind": "code",
+          "status": "rejected",
           "files": {
             "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
             "part.spec.json": "مواصفة الجزء: معايير القبول والنوع واللغة",
@@ -34,7 +34,7 @@
             "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
           },
           "test": "proj-c-c5cda5/part_2/test_part.py",
-          "updated_at": "2026-12-29T01:40:56+00:00"
+          "updated_at": "2026-12-29T02:30:40+00:00"
         },
         "part_csv_parser": {
           "title": "وحدة قراءة ومعالجة ملفات الـ CSV",
@@ -200,6 +200,21 @@
           },
           "test": "proj-c-c5cda5/part-4-desktop-ui-review/test_part.py",
           "updated_at": "2026-12-29T02:14:15+00:00"
+        },
+        "part_3": {
+          "title": "كود توليد رسائل تليجرام وآلية النسخ أو النشر",
+          "agent": "backend",
+          "dept": "engineering",
+          "kind": "code",
+          "status": "rejected",
+          "files": {
+            "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
+            "part.spec.json": "مواصفة الجزء: معايير القبول والنوع واللغة",
+            "part.meta.json": "حالة الجزء: مين عمله، المحاولات، نتيجة المراجعة",
+            "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
+          },
+          "test": "proj-c-c5cda5/part_3/test_part.py",
+          "updated_at": "2026-12-29T02:30:40+00:00"
         }
       },
       "design": {
@@ -285,5 +300,5 @@
       }
     }
   },
-  "updated_at": "2026-12-29T02:14:15+00:00"
+  "updated_at": "2026-12-29T02:30:40+00:00"
 }
