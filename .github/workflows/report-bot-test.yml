@@ -1,0 +1,37 @@
+name: report bot test (temporary)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: post one test message with the bot
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: |
+          set -uo pipefail
+          python3 -u - <<'PY'
+          import json, os, urllib.request, urllib.error
+          token = os.environ.get("TG_BOT_TOKEN", "").strip()
+          chat = os.environ.get("TG_CHAT_ID", "").strip()
+          print("token present:", bool(token), "| chat id:", chat)
+          body = json.dumps({"chat_id": int(chat),
+                             "text": "تقرير الشركة — رسالة تجربة من ElsayedCompanyReportBot"}).encode()
+          req = urllib.request.Request("https://api.telegram.org/bot%s/sendMessage" % token,
+                                       data=body, headers={"Content-Type": "application/json"})
+          try:
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  d = json.load(r)
+              m = d.get("result") or {}
+              print("ok:", d.get("ok"), "| message_id:", m.get("message_id"),
+                    "| chat:", (m.get("chat") or {}).get("title"), "| text:", m.get("text"))
+          except urllib.error.HTTPError as e:
+              print("FAILED HTTP", e.code, e.read().decode("utf-8", "replace")[:200])
+          PY
