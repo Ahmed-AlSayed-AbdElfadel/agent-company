@@ -152,8 +152,11 @@ class Company:
         if state.get("status") == "approved":
             return None
         if state.get("status") == "waiting":
+            stored = state.get("file") or ""
+            if stored and not str(stored).startswith(("work/", "outputs/")):
+                stored = f"work/{stored}"
             if state.get("images") and state.get("render") == render_mod.VERSION:
-                return {"status": "design_ready", "deliverable": state.get("file", ""),
+                return {"status": "design_ready", "deliverable": stored,
                         "images": state["images"],
                         "goal": "بانتظار موافقة أحمد على التصميم",
                         "missing": ["موافقة أحمد على التصميم قبل البناء"]}
@@ -174,7 +177,7 @@ class Company:
             self.workspace.set_design(slug, {"status": "waiting", "file": state.get("file", ""),
                                              "screens": len(images), "images": paths,
                                              "render": render_mod.VERSION})
-            return {"status": "design_ready", "deliverable": state.get("file", ""),
+            return {"status": "design_ready", "deliverable": stored,
                     "images": paths, "goal": "بانتظار موافقة أحمد على التصميم",
                     "missing": ["موافقة أحمد على التصميم قبل البناء"]}
         made = self._step(run_id, "ux", "بيصمم الشاشات والحالات",
