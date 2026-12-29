@@ -304,22 +304,27 @@ def _png_pixels(path: Path) -> tuple[int, int, bytes] | None:
 
 
 def ink_ratio(path: Path) -> float:
-    """نسبة البكسلات اللي مش لون الخلفية — مقياس إن الشاشة فيها محتوى فعلًا."""
+    """نسبة البكسلات اللي مختلفة عن لون الخلفية السايد — مقياس إن الشاشة فيها محتوى.
+
+    بناخد أكتر لون متكرر كخلفية، فالمقياس مش بيتأثر بلون الصفحة الافتراضي.
+    """
     decoded = _png_pixels(path)
     if not decoded:
         return 0.0
     width, height, pixels = decoded
     channels = 3 if len(pixels) == width * height * 3 else 4
-    background = (238, 241, 248)
-    marked = 0
-    total = width * height
-    for index in range(0, total, 7):  # كل سبع بكسل كفاية للقياس
+    histogram: dict[tuple[int, int, int], int] = {}
+    samples = []
+    for index in range(0, width * height, 3):
         offset = index * channels
-        if abs(pixels[offset] - background[0]) > 8 or \
-           abs(pixels[offset + 1] - background[1]) > 8 or \
-           abs(pixels[offset + 2] - background[2]) > 8:
-            marked += 1
-    return marked / max(1, len(range(0, total, 7)))
+        color = (pixels[offset] // 8, pixels[offset + 1] // 8, pixels[offset + 2] // 8)
+        histogram[color] = histogram.get(color, 0) + 1
+        samples.append(color)
+    if not samples:
+        return 0.0
+    background = max(histogram, key=histogram.get)
+    marked = sum(1 for color in samples if color != background)
+    return marked / len(samples)
 
 
 def render_screens(spec: dict, out_dir: Path, app_name: str = "برنامج أحمد") -> tuple[list[dict], list[str]]:
