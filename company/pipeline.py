@@ -14,6 +14,7 @@ from datetime import datetime
 from pathlib import Path
 
 from . import agents, design as design_mod, gate, render as render_mod, wabi as wabi_mod
+from .llm import RateLimited
 from .seats import DEPARTMENTS, SEAT_BY_ID, SEATS
 from .workspace import WorkSpace
 
@@ -332,6 +333,11 @@ class Company:
                 return self._run_part_inner(run_id, index, part, request, title)
             except BudgetHold:
                 raise
+            except RateLimited:
+                return {"id": part.get("id") or f"p{index + 1}", "title": title,
+                        "kind": part.get("kind"), "dept": part.get("dept"),
+                        "verdict": "queued", "chars": 0, "attempts": 0,
+                        "reasons": ["سقف الموديلات المجانية — الجزء بيتأجل لدورة جاية."]}
             except Exception as exc:  # noqa: BLE001 - عطل جزء مش يوقّع الدورة
                 return {"id": part.get("id") or f"p{index + 1}", "title": title,
                         "kind": part.get("kind"), "dept": part.get("dept"),
