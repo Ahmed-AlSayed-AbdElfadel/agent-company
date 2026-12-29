@@ -118,6 +118,24 @@ class WorkSpace:
         }
         return {"slug": slug, **self.index["projects"][slug]}
 
+    def design_state(self, slug: str) -> dict:
+        return (self.index["projects"].get(slug) or {}).get("design") or {}
+
+    def set_design(self, slug: str, data: dict) -> None:
+        self.index["projects"].setdefault(slug, {}).setdefault("parts", {})
+        self.index["projects"][slug]["design"] = {**data, "at": now_iso()}
+        self.index_path.write_text(json.dumps(self.index, ensure_ascii=False, indent=2) + "\n",
+                                   encoding="utf-8")
+
+    def write_design(self, slug: str, markdown: str, spec: dict) -> str:
+        """ملف التصميم: فولدر واحد ثابت للمشروع، والملف بيتغيّر بس لما التصميم يتغيّر."""
+        folder = self.root / slug / "design"
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "design.md").write_text(markdown.rstrip() + "\n", encoding="utf-8")
+        (folder / "design.spec.json").write_text(
+            json.dumps(spec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        return f"{slug}/design/design.md"
+
     # ------------------------------------------------------------------ كتابة جزء
     def write_part(self, slug: str, part: dict, text: str, meta: dict) -> dict:
         """بيكتب ملفات الجزء ده بس. أي جزء تاني مش بيتلمس."""
