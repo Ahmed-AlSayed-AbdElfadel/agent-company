@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
-from . import agents, gate
+from . import agents, design as design_mod, gate
 from .seats import DEPARTMENTS, SEAT_BY_ID, SEATS
 from .workspace import WorkSpace
 
@@ -94,7 +94,7 @@ class Company:
 
     # ------------------------------------------------------------------ التشغيل الكامل
     def run_sync(self, request: str, run_id: str | None = None,
-                 recent: list[str] | None = None) -> dict:
+                 recent: list[str] | None = None, approval: bool = False) -> dict:
         request = (request or "").strip()
         if not request:
             raise ValueError("الطلب فاضي.")
@@ -108,7 +108,14 @@ class Company:
                         "mode": self.cfg.mode, "model": self.cfg.model,
                         "parts": [], "missing": [], "deliverable": "", "status": "running"}
         try:
-            record.update(self._execute(run_id, request, recent))
+            project = self.workspace.project(request, title=request.strip()[:60])
+            gate_result = self._design_gate(run_id, request, project["slug"], approval)
+            if gate_result is not None:
+                record.update(gate_result)
+                self._record_end(run_id, record, failed=False)
+                self.db.finish_run(run_id, record["status"], 0, record.get("error"))
+                return record
+            record.update(self._execute(run_id, request, recent, project))
         except BudgetHold as exc:
             record.update({"status": "blocked", "error": str(exc)})
             self._record_end(run_id, record, failed=False)
@@ -128,7 +135,41 @@ class Company:
         return record
 
     # ------------------------------------------------------------------ الخطوات
-    def _execute(self, run_id: str, request: str, recent: list[str] | None) -> dict:
+    def _design_gate(self, run_id: str, request: str, slug: str,
+                     approval: bool) -> dict | None:
+        """لو الطلب بناء: التصميم الأول. بيرجع نتيجة جاهزة لو الشركة وقفت عند البوابة."""
+        if not design_mod.needs_design(request):
+            return None
+        state = self.workspace.design_state(slug)
+        if approval:
+            if state.get("status") != "approved":
+                self.workspace.set_design(slug, {"status": "approved",
+                                                 "file": state.get("file", "")})
+            return None
+        if state.get("status") == "approved":
+            return None
+        if state.get("status") == "waiting":
+            return {"status": "design_ready", "deliverable": state.get("file", ""),
+                    "goal": "بانتظار موافقة أحمد على التصميم",
+                    "missing": ["موافقة أحمد على التصميم قبل البناء"]}
+        made = self._step(run_id, "ux", "بيصمم الشاشات والحالات",
+                          lambda: design_mod.design(self.llm, request))
+        data = made["data"]
+        problems = design_mod.check(data)
+        if problems:
+            return {"status": "failed",
+                    "error": "التصميم ناقص: " + " | ".join(problems[:4]),
+                    "missing": problems}
+        markdown = design_mod.render_markdown(data, request)
+        path = self.workspace.write_design(slug, markdown, data)
+        self.workspace.set_design(slug, {"status": "waiting", "file": path,
+                                         "screens": len(data.get("screens") or [])})
+        return {"status": "design_ready", "deliverable": path,
+                "goal": "التصميم جاهز — مستني موافقة أحمد",
+                "missing": ["موافقة أحمد على التصميم قبل البناء"]}
+
+    def _execute(self, run_id: str, request: str, recent: list[str] | None,
+                 project: dict | None = None) -> dict:
         # ١) الخطة
         planned = self._step(run_id, "orchestrator", "بيقسّم الطلب لخطة",
                              lambda: agents.plan(self.llm, request, MAX_PARTS, recent))
@@ -159,7 +200,7 @@ class Company:
                 results.append(future.result())
 
         # ٣) كل جزء بيتكتب في فولدره — ملف واحد للجزء، والباقي زي ما هو
-        project = self.workspace.project(request, title=goal)
+        project = project or self.workspace.project(request, title=goal)
         events: list[dict] = []
         for part, result in zip(parts, results):
             meta = {"seat": result.get("seat"), "verdict": result.get("verdict"),
