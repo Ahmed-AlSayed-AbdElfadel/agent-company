@@ -1,10 +1,11 @@
 name: company
 
-# التشغيل: كل نص ساعة (٢٤ مرة في اليوم كحد أقصى) + تشغيل يدوي + أول ما يتفتح طلب.
+# التشغيل: كل ٥ دقايق (الريبو عام فالدقايق مجانية) + تشغيل يدوي + أول ما يتفتح طلب.
+# الحماية من الصرف: الدورة اللي ملهاش شغل حقيقي بتخرج في ثواني من غير أي نداء موديل.
 # مفيش push ولا pull_request، عشان أي حد من برّه ما يشغّلش الشغل بمفتاح الشركة.
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -66,7 +67,7 @@ jobs:
           MODE: ${{ inputs.mode || 'run' }}
           RUNS_PER_DAY: '24'
           RUN_TIMEOUT: '240'
-          MODEL_LADDER: 'gemini-3.5-flash-lite,gemini-3.1-flash-lite'
+          MODEL_LADDER: 'gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.5-flash,gemini-3.1-flash,gemini-2.5-flash'
         run: python3 publish.py
 
       # الحالة لازم تتسجل حتى لو التشغيل فشل، عشان الصفحة تعكس الحقيقة.
