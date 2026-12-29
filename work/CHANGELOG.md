@@ -25,3 +25,6 @@
 | 2026-12-29T02:30:40+00:00 | proj-c-c5cda5 | part_1 | part.md، part.spec.json، part.meta.json | اتكتب (محاولات 1) | عدّى كل البوابات |
 | 2026-12-29T02:30:40+00:00 | proj-c-c5cda5 | part_2 | part.md، part.spec.json، part.meta.json | اتكتب واترفض (محاولات 2) | اختبارات الكود فشلت:     ^^^^^^^^^^^^^^^^^^ /   File "/tmp/tmpycmfanwj/part.py", line 219, in <module> /     from app_script import SupplierApp, parse_csv_data, |
 | 2026-12-29T02:30:40+00:00 | proj-c-c5cda5 | part_3 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب واترفض (محاولات 2) | المعيار اللي فشل: الزر ينسخ النص بشكل صحيح إلى الحافظة أو ينفذ الطلب حسب القرارات المعلقة |
+| 2026-12-29T02:35:27+00:00 | proj-c-c5cda5 | part_1_csv_parser | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 2) | عدّى كل البوابات |
+| 2026-12-29T02:35:27+00:00 | proj-c-c5cda5 | part_2_telegram_generator | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
+| 2026-12-29T02:35:27+00:00 | proj-c-c5cda5 | part_3_desktop_ui | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب واترفض (محاولات 2) | الملف المخرج غير مكتمل، حيث ينقطع الكود فجأة في نهاية دالة show_review_screen بدون اكتمال باقي دوال المعالجة والموافقة والنشر (مثل save_current_edit و skip_prod |

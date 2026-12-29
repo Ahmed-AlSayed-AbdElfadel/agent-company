@@ -215,6 +215,51 @@
           },
           "test": "proj-c-c5cda5/part_3/test_part.py",
           "updated_at": "2026-12-29T02:30:40+00:00"
+        },
+        "part_1_csv_parser": {
+          "title": "وحدة قراءة ومعالجة ملفات الـ CSV",
+          "agent": "data_eng",
+          "dept": "engineering",
+          "kind": "code",
+          "status": "approved",
+          "files": {
+            "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
+            "part.spec.json": "مواصفة الجزء: معايير القبول والنوع واللغة",
+            "part.meta.json": "حالة الجزء: مين عمله، المحاولات، نتيجة المراجعة",
+            "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
+          },
+          "test": "proj-c-c5cda5/part_1_csv_parser/test_part.py",
+          "updated_at": "2026-12-29T02:35:27+00:00"
+        },
+        "part_2_telegram_generator": {
+          "title": "وحدة توليد نص بوستات تليجرام",
+          "agent": "windows",
+          "dept": "engineering",
+          "kind": "code",
+          "status": "approved",
+          "files": {
+            "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
+            "part.spec.json": "مواصفة الجزء: معايير القبول والنوع واللغة",
+            "part.meta.json": "حالة الجزء: مين عمله، المحاولات، نتيجة المراجعة",
+            "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
+          },
+          "test": "proj-c-c5cda5/part_2_telegram_generator/test_part.py",
+          "updated_at": "2026-12-29T02:35:27+00:00"
+        },
+        "part_3_desktop_ui": {
+          "title": "واجهة المستخدم وشاشات التطبيق",
+          "agent": "devops",
+          "dept": "engineering",
+          "kind": "code",
+          "status": "rejected",
+          "files": {
+            "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
+            "part.spec.json": "مواصفة الجزء: معايير القبول والنوع واللغة",
+            "part.meta.json": "حالة الجزء: مين عمله، المحاولات، نتيجة المراجعة",
+            "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
+          },
+          "test": "proj-c-c5cda5/part_3_desktop_ui/test_part.py",
+          "updated_at": "2026-12-29T02:35:27+00:00"
         }
       },
       "design": {
@@ -300,5 +345,5 @@
       }
     }
   },
-  "updated_at": "2026-12-29T02:30:40+00:00"
+  "updated_at": "2026-12-29T02:35:27+00:00"
 }
