@@ -95,3 +95,25 @@ jobs:
           done
           echo "الدفع فشل ٤ مرات — التغيير مش مرفوع"
           exit 1
+
+      # مفيش تسليم بيعدّي من غير ما نتأكد إنه فعلاً مرفوع على main
+      - name: تأكيد إن التسليم مرفوع فعلاً
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          test -f data/run-summary.json || { echo "مفيش ملخص دورة"; exit 0; }
+          DELIV=$(python3 -c 'import json;print(json.load(open("data/run-summary.json")).get("deliverable") or "")')
+          ISSUE=$(python3 -c 'import json;print(json.load(open("data/run-summary.json")).get("issue") or "")')
+          if [ -z "$DELIV" ]; then echo "مفيش تسليم في الدورة دي"; exit 0; fi
+          git fetch origin main --depth=1 || true
+          if git cat-file -e "origin/main:$DELIV" 2>/dev/null; then
+            echo "التسليم مرفوع على main: $DELIV"
+            exit 0
+          fi
+          echo "التسليم مش مرفوع: $DELIV"
+          if [ -n "$ISSUE" ] && [ "$ISSUE" != "None" ]; then
+            python3 -c 'import json,os,urllib.request as u; d=json.load(open("data/run-summary.json")); body="تصحيح آلي: الدورة قالت إن التسليم جاهز بس الرفع فشل، فالملف مش موجود في الريبو. الدورة الجاية هتعيد الشغل.\n\n`"+str(d.get("deliverable"))+"`"; req=u.Request("https://api.github.com/repos/"+os.environ["GITHUB_REPOSITORY"]+"/issues/"+str(d["issue"])+"/comments", data=json.dumps({"body":body}).encode(), headers={"Authorization":"Bearer "+os.environ["GITHUB_TOKEN"],"Accept":"application/vnd.github+json","Content-Type":"application/json"}, method="POST"); u.urlopen(req, timeout=30)' || true
+          fi
+          exit 1
