@@ -174,6 +174,10 @@ def check_code(part: dict, text: str) -> list[Issue]:
     issues: list[Issue] = []
     code = extract_code(text)
     if not code.strip():
+        if text.count("```") % 2 == 1:
+            return [Issue("code_truncated",
+                          "الكود مقطوع: بلوك ``` اتفتح وماتقفلش. لازم تقفل البلوك "
+                          "وتكتب الكود كامل أو أقصر.")]
         return [Issue("code_missing", "مطلوب كود بايثون في بلوك ``` ومفيش كود.")]
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "part.py"
