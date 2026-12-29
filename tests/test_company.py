@@ -335,7 +335,15 @@ class QueuedPart(Base):
 
 
 class EmptyScreenGate(unittest.TestCase):
-    """الشاشة اللي معظمها فاضي بتترفض: بنقيس اللي اترسم فعلًا."""
+    """الشاشة اللي معظمها فاضي بتترفض: بنقيس اللي اترسم فعلًا.
+
+    محتاج كروم حقيقي، فبيشتغل لما ALLOW_RENDER_TESTS=1 (اختبار الماكينة في
+    السيلف تست بتاع الأكشنز بيفضل منطق بس، والرسم بيتفحص في بوابة التصميم).
+    """
+
+    def setUp(self) -> None:
+        if os.environ.get("ALLOW_RENDER_TESTS") != "1":
+            self.skipTest("اختبار الرسم بيتشغّل بـALLOW_RENDER_TESTS=1")
 
     def test_blank_page_is_measured_as_empty(self):
         from company import render
