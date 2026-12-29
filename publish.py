@@ -360,6 +360,91 @@ def report_body(record: dict, label: str) -> str:
     return "\n".join(line for line in lines if line is not None)
 
 
+# ---------------------------------------------------------------- حدود الموديلات الحقيقية
+# من لوحة Google AI Studio لمشروع "FB Groups Program" (٢٨ يوم)، لكل موديل سقفه لوحده.
+MODEL_LIMITS = {
+    "gemini-3.5-flash-lite": {"rpm": 15, "tpm": 250_000, "rpd": 500},
+    "gemini-3.1-flash-lite": {"rpm": 15, "tpm": 250_000, "rpd": 500},
+    "gemini-3-flash-preview": {"rpm": 5, "tpm": 250_000, "rpd": 70},
+    "gemini-3.8-flash": {"rpm": 5, "tpm": 250_000, "rpd": 20},
+    "gemini-3.6-flash": {"rpm": 5, "tpm": 250_000, "rpd": 20},
+    "gemini-4-hydrogen": {"rpm": 5, "tpm": 250_000, "rpd": 20},
+    "gemini-helium": {"rpm": 5, "tpm": 250_000, "rpd": 20},
+    "gemma-4-26b-a4b-it": {"rpm": 30, "tpm": 16_000, "rpd": 14_400},
+    "gemma-4-31b-it": {"rpm": 1, "tpm": 16_000, "rpd": 14_400},
+    "gemini-2.5-flash-lite": {"rpm": 10, "tpm": 250_000, "rpd": 20},
+}
+
+# كل دور بياخد الموديل اللي يناسبه: الشغل الكثير على اللي عنده رصيد كبير،
+# والجودة (الخطة والمراجعة) على gemini-3-flash-preview بس بميزانية محددة.
+ROLE_MODELS = {
+    "orchestrator": "gemini-3-flash-preview",
+    "reviewer": "gemini-3-flash-preview",
+    "writer": "gemini-3.5-flash-lite",
+    "product": "gemini-3.5-flash-lite",
+    "updater": "gemma-4-26b-a4b-it",
+}
+QUALITY_MODELS = ("gemini-3-flash-preview",)
+QUALITY_DAILY_CAP = 50          # من ٧٠، الباقي هامش
+BULK_FALLBACK = "gemini-3.5-flash-lite"
+BUDGET_PATH = BASE / "work" / "budget.json"
+BUDGET: dict = {}
+
+
+def load_budget() -> dict:
+    data = load_json(BUDGET_PATH, {})
+    if not isinstance(data, dict) or data.get("date") != today():
+        data = {"date": today(), "used": {}, "plan": {}}
+    data.setdefault("used", {})
+    data.setdefault("plan", {})
+    return data
+
+
+def apply_model_plan(cfg, budget: dict) -> dict:
+    """بيوزّع الموديلات على الأدوار قبل أي نداء، ويحسب الباقي من سقف كل موديل."""
+    used = budget.setdefault("used", {})
+    plan: dict = {}
+    for role, preferred in ROLE_MODELS.items():
+        name = preferred
+        limit = MODEL_LIMITS.get(name, {}).get("rpd", 10 ** 9)
+        if name in QUALITY_MODELS and used.get(name, 0) >= QUALITY_DAILY_CAP:
+            name = BULK_FALLBACK
+        if used.get(name, 0) >= MODEL_LIMITS.get(name, {}).get("rpd", 10 ** 9):
+            name = BULK_FALLBACK
+        if used.get(name, 0) >= MODEL_LIMITS.get(name, {}).get("rpd", 10 ** 9):
+            name = ""
+        plan[role] = name
+    if hasattr(cfg, "models"):
+        cfg.models.update({k: v for k, v in plan.items() if v})
+    order = [BULK_FALLBACK, "gemini-3.1-flash-lite", "gemma-4-26b-a4b-it",
+             "gemini-3-flash-preview"]
+    cfg.model_ladder = [m for m in order
+                        if used.get(m, 0) < MODEL_LIMITS.get(m, {}).get("rpd", 10 ** 9)]
+    if cfg.model_ladder:
+        cfg.model = cfg.model_ladder[0]
+    budget["plan"] = plan
+    budget["limits"] = MODEL_LIMITS
+    return plan
+
+
+def instrument_budget(budget: dict) -> None:
+    """كل نداء بيتحسب على الموديل اللي رد فعلًا — عشان الميزانية تبقى ظاهرة."""
+    used = budget.setdefault("used", {})
+    original = LLM.complete
+    if getattr(original, "_budget_wrapped", False):
+        return
+
+    def counted(self, agent_key, system, prompt, *args, **kwargs):
+        result = original(self, agent_key, system, prompt, *args, **kwargs)
+        name = str((result or {}).get("model") or "")
+        if name and name in MODEL_LIMITS:
+            used[name] = int(used.get(name, 0)) + 1
+        return result
+
+    counted._budget_wrapped = True  # type: ignore[attr-defined]
+    LLM.complete = counted  # type: ignore[assignment]
+
+
 GEMINI_MODELS_URL = "https://generativelanguage.googleapis.com/v1beta/models"
 
 
@@ -508,6 +593,15 @@ def main() -> int:
     finally:
         CYCLE["finished_at"] = now_iso()
         try:
+            if BUDGET:
+                if CYCLE.get("model_plan"):
+                    BUDGET["plan"] = CYCLE["model_plan"]
+                BUDGET["used"] = {k: v for k, v in (BUDGET.get("used") or {}).items() if v}
+                write_json(BUDGET_PATH, BUDGET)
+                CYCLE["budget_used"] = BUDGET["used"]
+        except Exception:  # noqa: BLE001
+            pass
+        try:
             write_json(BASE / "work" / "last-cycle.json", CYCLE)
         except Exception:  # noqa: BLE001 - السجل ما يوقفش الدورة
             pass
@@ -542,6 +636,11 @@ def _main() -> int:
         store.set_last_run({"id": "", "request": "", "status": "interrupted", "at": now_iso()})
     elif (store.data.get("last_run") or {}).get("status") == "running":
         return skip("فيه تشغيل شغال دلوقتي", store)
+
+    global BUDGET
+    BUDGET = load_budget()
+    instrument_budget(BUDGET)
+    CYCLE["model_plan"] = apply_model_plan(cfg, BUDGET)
 
     if mode == "review":
         return run_review(cfg)
