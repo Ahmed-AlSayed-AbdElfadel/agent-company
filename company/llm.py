@@ -15,6 +15,7 @@ import urllib.error
 import urllib.request
 from datetime import date
 
+from . import fallbacks
 from .groq import GroqAdapter
 
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
@@ -62,6 +63,10 @@ class LLM:
         self.blocked: dict[str, str] = {}   # موديل -> اليوم اللي اتقفل فيه
         self.groq = GroqAdapter(getattr(cfg, "groq_api_key", ""),
                                 getattr(cfg, "groq_model", "llama-3.3-70b-versatile"))
+        # بدائل مجانية بسقف منفصل: توكن GitHub بتاع نفس الريبو، وبعده Pollinations
+        self.fallbacks = fallbacks.build(
+            getattr(cfg, "github_token", ""),
+            getattr(cfg, "github_model", "openai/gpt-4o-mini"))
 
     @property
     def mode(self) -> str:
@@ -99,9 +104,13 @@ class LLM:
         model = self.model_for(agent_key)
         if not model:
             if self.groq.available():
-                return self._via_groq(system, prompt, schema, temperature, max_output_tokens)
-            raise RateLimited("سقف الموديلات المجانية خلص النهاردة. الشركة هتشتغل تاني بكرة.",
-                              scope="day")
+                try:
+                    return self._via_groq(system, prompt, schema, temperature,
+                                          max_output_tokens)
+                except Exception:  # noqa: BLE001 - نكمّل على البدائل
+                    pass
+            return self._via_fallback(system, prompt, schema, temperature,
+                                      max_output_tokens)
 
         payload = {
             "systemInstruction": {"parts": [{"text": system}]},
@@ -137,10 +146,20 @@ class LLM:
                     continue
                 raise
         if self.groq.available():
-            return self._via_groq(system, prompt, schema, temperature, max_output_tokens)
-        if last_error is not None:
-            raise last_error
-        raise RateLimited("كل الموديلات المجانية مشغولة دلوقتي. جرّب تاني بعد شوية.", scope="minute")
+            try:
+                return self._via_groq(system, prompt, schema, temperature, max_output_tokens)
+            except Exception:  # noqa: BLE001 - نكمّل على البدائل
+                pass
+        try:
+            return self._via_fallback(system, prompt, schema, temperature, max_output_tokens)
+        except RateLimited:
+            raise
+        except LLMError:
+            if last_error is not None:
+                raise last_error
+            raise
+        finally:
+            pass
 
     def _post(self, model: str, payload: dict, system: str, prompt: str,
               schema: dict | None) -> dict:
@@ -230,6 +249,32 @@ class LLM:
         }
 
     # ------------------------------------------------------------------ Groq (احتياطي)
+    def _via_fallback(self, system: str, prompt: str, schema: dict | None,
+                      temperature: float, max_output_tokens: int | None) -> dict:
+        """بدائل بسقوف منفصلة: لو واحد خلص، اللي بعده بيكمّل في نفس الدورة."""
+        errors: list[str] = []
+        for adapter in self.fallbacks:
+            try:
+                text = adapter.complete(system, prompt, schema=schema,
+                                        temperature=temperature,
+                                        max_tokens=max_output_tokens
+                                        or self.cfg.max_output_tokens)
+            except Exception as exc:  # noqa: BLE001 - كل بديل ليه سقفه
+                errors.append(f"{adapter.name}: {str(exc)[:120]}")
+                continue
+            parsed = None
+            if schema:
+                try:
+                    parsed = json.loads(text)
+                except (ValueError, TypeError):
+                    parsed = None
+            return {"text": text, "json": parsed, "in": estimate_tokens(system + prompt),
+                    "out": estimate_tokens(text), "mode": "live",
+                    "model": f"{adapter.name}"}
+        raise RateLimited(
+            "كل الموديلات المجانية خلصت (جيميني وجروق وجيت هاب وبوليناشنز). "
+            + " | ".join(errors[:3]), scope="day")
+
     def _via_groq(self, system: str, prompt: str, schema: dict | None, temperature: float,
                   max_output_tokens: int | None) -> dict:
         result = self.groq.complete(system, prompt, schema=schema, temperature=temperature,
