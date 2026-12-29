@@ -1,0 +1,11 @@
+{
+  "seat": "android",
+  "verdict": "rejected",
+  "attempts": 2,
+  "score": 0,
+  "reasons": [
+    "اختبارات الكود فشلت:     ^^^^^^^^^^^^^^^^^^ /   File \"/tmp/tmp91uoywjo/part.py\", line 4, in <module> /     from PyQt6.QtWidgets import ( / ModuleNotFoundError: No module named 'PyQt6'"
+  ],
+  "kind": "code",
+  "updated_at": "2026-12-29T02:11:08+00:00"
+}

@@ -10,11 +10,15 @@
 
 | الجزء | الفولدر | الوكيل | الحالة | ملفات | اختبار |
 |-------|---------|--------|--------|-------|--------|
+| معالج ملفات الأسعار CSV | proj-c-c5cda5/csv_parser | windows | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/csv_parser/test_part.py |
+| اختبارات التكامل الشاملة | proj-c-c5cda5/integration_tests | cyber | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/integration_tests/test_part.py |
 | تصميم الشاشة الرئيسية ورفع الملف | proj-c-c5cda5/part_1 | motion | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part_1/test_part.py |
 | تصميم شاشة مراجعة وتعديل البوستات | proj-c-c5cda5/part_2 | graphic | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part_2/test_part.py |
 | وحدة قراءة ومعالجة ملفات الـ CSV | proj-c-c5cda5/part_csv_parser | backend | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part_csv_parser/test_part.py |
 | تطبيق سطح المكتب وشاشات الرفع والمراجعة | proj-c-c5cda5/part_desktop_ui | android | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part_desktop_ui/test_part.py |
 | وحدة توليد وتنسيق بوستات تليجرام | proj-c-c5cda5/part_telegram_formatter | android | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part_telegram_formatter/test_part.py |
+| كود واجهة شاشة مراجعة المنشورات | proj-c-c5cda5/review_screen_code | software_eng | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/review_screen_code/test_part.py |
+| كود واجهة شاشة رفع الملف | proj-c-c5cda5/upload_screen_code | android | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/upload_screen_code/test_part.py |
 
 ## proj-project-00f09a — محرر جراحي: اتأكد إن أي تعديل على جزء بيمس ملف الجزء بس، واك
 

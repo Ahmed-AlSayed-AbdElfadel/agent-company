@@ -80,6 +80,66 @@
           },
           "test": "proj-c-c5cda5/part_desktop_ui/test_part.py",
           "updated_at": "2026-12-29T02:06:43+00:00"
+        },
+        "csv_parser": {
+          "title": "معالج ملفات الأسعار CSV",
+          "agent": "windows",
+          "dept": "engineering",
+          "kind": "code",
+          "status": "approved",
+          "files": {
+            "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
+            "part.spec.json": "مواصفة الجزء: معايير القبول والنوع واللغة",
+            "part.meta.json": "حالة الجزء: مين عمله، المحاولات، نتيجة المراجعة",
+            "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
+          },
+          "test": "proj-c-c5cda5/csv_parser/test_part.py",
+          "updated_at": "2026-12-29T02:11:08+00:00"
+        },
+        "upload_screen_code": {
+          "title": "كود واجهة شاشة رفع الملف",
+          "agent": "android",
+          "dept": "engineering",
+          "kind": "code",
+          "status": "rejected",
+          "files": {
+            "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
+            "part.spec.json": "مواصفة الجزء: معايير القبول والنوع واللغة",
+            "part.meta.json": "حالة الجزء: مين عمله، المحاولات، نتيجة المراجعة",
+            "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
+          },
+          "test": "proj-c-c5cda5/upload_screen_code/test_part.py",
+          "updated_at": "2026-12-29T02:11:08+00:00"
+        },
+        "review_screen_code": {
+          "title": "كود واجهة شاشة مراجعة المنشورات",
+          "agent": "software_eng",
+          "dept": "engineering",
+          "kind": "code",
+          "status": "rejected",
+          "files": {
+            "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
+            "part.spec.json": "مواصفة الجزء: معايير القبول والنوع واللغة",
+            "part.meta.json": "حالة الجزء: مين عمله، المحاولات، نتيجة المراجعة",
+            "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
+          },
+          "test": "proj-c-c5cda5/review_screen_code/test_part.py",
+          "updated_at": "2026-12-29T02:11:08+00:00"
+        },
+        "integration_tests": {
+          "title": "اختبارات التكامل الشاملة",
+          "agent": "cyber",
+          "dept": "qa",
+          "kind": "code",
+          "status": "rejected",
+          "files": {
+            "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
+            "part.spec.json": "مواصفة الجزء: معايير القبول والنوع واللغة",
+            "part.meta.json": "حالة الجزء: مين عمله، المحاولات، نتيجة المراجعة",
+            "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
+          },
+          "test": "proj-c-c5cda5/integration_tests/test_part.py",
+          "updated_at": "2026-12-29T02:11:08+00:00"
         }
       },
       "design": {
@@ -165,5 +225,5 @@
       }
     }
   },
-  "updated_at": "2026-12-29T02:06:43+00:00"
+  "updated_at": "2026-12-29T02:11:08+00:00"
 }

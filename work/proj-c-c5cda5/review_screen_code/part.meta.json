@@ -1,0 +1,11 @@
+{
+  "seat": "software_eng",
+  "verdict": "rejected",
+  "attempts": 2,
+  "score": 4,
+  "reasons": [
+    "اختبارات الكود فشلت:     ^^^^^^^^^^^^^^^^^^ /   File \"/tmp/tmpd0gun8lh/part.py\", line 108, in <module> /     from review_screen import ReviewScreenApp / ModuleNotFoundError: No module named 'review_screen'"
+  ],
+  "kind": "code",
+  "updated_at": "2026-12-29T02:11:08+00:00"
+}

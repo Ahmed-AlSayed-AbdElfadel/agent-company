@@ -14,3 +14,7 @@
 | 2026-12-29T02:06:43+00:00 | proj-c-c5cda5 | part_csv_parser | part.md، part.spec.json، part.meta.json | اتكتب (محاولات 1) | عدّى كل البوابات |
 | 2026-12-29T02:06:43+00:00 | proj-c-c5cda5 | part_telegram_formatter | part.md، part.spec.json، part.meta.json | اتكتب (محاولات 2) | عدّى كل البوابات |
 | 2026-12-29T02:06:43+00:00 | proj-c-c5cda5 | part_desktop_ui | part.md، part.spec.json، part.meta.json | اتكتب واترفض (محاولات 2) | مطلوب كود بايثون في بلوك ``` ومفيش كود. |
+| 2026-12-29T02:11:08+00:00 | proj-c-c5cda5 | csv_parser | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
+| 2026-12-29T02:11:08+00:00 | proj-c-c5cda5 | upload_screen_code | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب واترفض (محاولات 2) | اختبارات الكود فشلت:     ^^^^^^^^^^^^^^^^^^ /   File "/tmp/tmp91uoywjo/part.py", line 4, in <module> /     from PyQt6.QtWidgets import ( / ModuleNotFoundError:  |
+| 2026-12-29T02:11:08+00:00 | proj-c-c5cda5 | review_screen_code | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب واترفض (محاولات 2) | اختبارات الكود فشلت:     ^^^^^^^^^^^^^^^^^^ /   File "/tmp/tmpd0gun8lh/part.py", line 108, in <module> /     from review_screen import ReviewScreenApp / ModuleN |
+| 2026-12-29T02:11:08+00:00 | proj-c-c5cda5 | integration_tests | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب واترفض (محاولات 2) | الطلب الأصلي كان يطلب التصميم فقط (كل شاشة وكل حالة) قبل كتابة أي كود، بينما تم تسليم كود تنفيذي واختبارات تكامل بدلاً من ملف التصميم المطلوب. |
