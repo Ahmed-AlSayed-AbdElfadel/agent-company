@@ -6,10 +6,10 @@
     "mode": "live",
     "model": "gemini-3.5-flash-lite",
     "created_at": "2026-12-27T23:53:25+02:00",
-    "updated_at": "2026-12-29T03:32:14+00:00",
+    "updated_at": "2026-12-29T03:46:18+00:00",
     "usage": {
       "date": "2026-12-29",
-      "runs": 23
+      "runs": 24
     },
     "last_skip": {
       "at": "2026-12-29T00:23:24+00:00",
@@ -59,10 +59,10 @@
     }
   ],
   "totals": {
-    "tasks_done": 22,
+    "tasks_done": 23,
     "tasks_failed": 4,
     "running": false,
-    "tokens_today": 33127
+    "tokens_today": 61681
   },
   "seats": [
     {
@@ -123,10 +123,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 30572,
-      "last_summary": "خطة 3 أجزاء: تنفيذ كود حقيقي وشغال لتطبيق سطح المكتب بناءً على التصميم المعتمد لاستيراد ملفات CSV وتحويلها إلى منشورات تليجرام مع واجهة رفع ومراجعة واختبارات لك",
-      "updated_at": "2026-12-29T03:32:12+00:00",
-      "tokens_today": 2388,
+      "tokens": 33002,
+      "last_summary": "خطة 4 أجزاء: تنفيذ كود حقيقي شغال لتطبيق سطح المكتب لاستيراد ملفات أسعار الموردين وتحويلها لبوستات تليجرام مع شاشة رفع ومراجعة واختبارات",
+      "updated_at": "2026-12-29T03:46:17+00:00",
+      "tokens_today": 2430,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -141,7 +141,7 @@
       "task": "",
       "tokens": 469,
       "last_summary": "مراجعة 2026-12-27: نقلل توكن المراجعة نفسها",
-      "updated_at": "2026-12-29T03:32:12+00:00",
+      "updated_at": "2026-12-29T03:46:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -157,7 +157,7 @@
       "task": "",
       "tokens": 681,
       "last_summary": "مصمم واجهات: لخّص نفس الطلب في نقاط قصيرة قابلة للتنفيذ: اقترح ٣ مهام أول",
-      "updated_at": "2026-12-29T03:32:12+00:00",
+      "updated_at": "2026-12-29T03:46:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -173,7 +173,7 @@
       "task": "",
       "tokens": 4307,
       "last_summary": "إجراءات بوابة التصميم الأول وتوثيقها: اتقبل",
-      "updated_at": "2026-12-29T03:32:12+00:00",
+      "updated_at": "2026-12-29T03:46:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -189,7 +189,7 @@
       "task": "",
       "tokens": 693,
       "last_summary": "تصميم شاشة مراجعة وتعديل البوستات: اتقبل",
-      "updated_at": "2026-12-29T03:32:12+00:00",
+      "updated_at": "2026-12-29T03:46:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -205,7 +205,7 @@
       "task": "",
       "tokens": 810,
       "last_summary": "تصميم الشاشة الرئيسية ورفع الملف: اتقبل",
-      "updated_at": "2026-12-29T03:32:12+00:00",
+      "updated_at": "2026-12-29T03:46:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -221,8 +221,8 @@
       "task": "",
       "tokens": 54993,
       "last_summary": "تطوير كود واجهة مراجعة المنشورات وإدارتها (Review Screen) (محاولة 1)",
-      "updated_at": "2026-12-29T03:32:12+00:00",
-      "tokens_today": 4204,
+      "updated_at": "2026-12-29T03:46:17+00:00",
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -235,10 +235,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 6888,
-      "last_summary": "مُحلل ملفات أسعار الموردين CSV: اتقبل",
-      "updated_at": "2026-12-29T03:32:12+00:00",
-      "tokens_today": 0,
+      "tokens": 20400,
+      "last_summary": "نقطة الدخول الرئيسية للبرنامج: اترفض",
+      "updated_at": "2026-12-29T03:46:17+00:00",
+      "tokens_today": 13512,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -251,10 +251,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 0,
-      "last_summary": "",
-      "updated_at": "2026-12-29T03:32:12+00:00",
-      "tokens_today": 0,
+      "tokens": 7763,
+      "last_summary": "مولد بوستات تليجرام: اترفض",
+      "updated_at": "2026-12-29T03:46:17+00:00",
+      "tokens_today": 7763,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -269,7 +269,7 @@
       "task": "",
       "tokens": 28955,
       "last_summary": "وحدة قراءة ومعالجة ملفات الـ CSV: اترفض",
-      "updated_at": "2026-12-29T03:32:12+00:00",
+      "updated_at": "2026-12-29T03:46:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -285,7 +285,7 @@
       "task": "",
       "tokens": 23879,
       "last_summary": "وحدة قراءة ومعالجة ملفات الـ CSV: اتقبل",
-      "updated_at": "2026-12-29T03:32:12+00:00",
+      "updated_at": "2026-12-29T03:46:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -299,10 +299,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 47378,
+      "tokens": 58203,
       "last_summary": "2/3 معيار",
-      "updated_at": "2026-12-29T03:32:12+00:00",
-      "tokens_today": 4963,
+      "updated_at": "2026-12-29T03:46:17+00:00",
+      "tokens_today": 10825,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -315,10 +315,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 67196,
-      "last_summary": "وقف: كل الموديلات المجانية مشغولة دلوقتي. جرّب تاني بعد شوية.",
-      "updated_at": "2026-12-29T03:32:12+00:00",
-      "tokens_today": 3908,
+      "tokens": 82424,
+      "last_summary": "reject — 5/10",
+      "updated_at": "2026-12-29T03:46:17+00:00",
+      "tokens_today": 15228,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -333,7 +333,7 @@
       "task": "",
       "tokens": 8355,
       "last_summary": "3/3 معيار",
-      "updated_at": "2026-12-29T03:32:12+00:00",
+      "updated_at": "2026-12-29T03:46:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -349,7 +349,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T03:32:12+00:00",
+      "updated_at": "2026-12-29T03:46:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -365,7 +365,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T03:32:12+00:00",
+      "updated_at": "2026-12-29T03:46:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -379,10 +379,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 6104,
+      "tokens": 6675,
       "last_summary": "ملخص",
-      "updated_at": "2026-12-29T03:32:12+00:00",
-      "tokens_today": 439,
+      "updated_at": "2026-12-29T03:46:17+00:00",
+      "tokens_today": 571,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -397,7 +397,7 @@
       "task": "",
       "tokens": 2080,
       "last_summary": "دليل الاستخدام: اتقبل",
-      "updated_at": "2026-12-29T03:32:12+00:00",
+      "updated_at": "2026-12-29T03:46:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -413,7 +413,7 @@
       "task": "",
       "tokens": 2175,
       "last_summary": "مواصفات الأداة (محاولة 1)",
-      "updated_at": "2026-12-29T03:32:12+00:00",
+      "updated_at": "2026-12-29T03:46:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -429,7 +429,7 @@
       "task": "",
       "tokens": 1272,
       "last_summary": "محلل نمو: لخّص نفس الطلب في نقاط قصيرة قابلة للتنفيذ: اقترح ٣ مهام أول",
-      "updated_at": "2026-12-29T03:32:12+00:00",
+      "updated_at": "2026-12-29T03:46:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -445,7 +445,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T03:32:12+00:00",
+      "updated_at": "2026-12-29T03:46:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -461,7 +461,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T03:32:12+00:00",
+      "updated_at": "2026-12-29T03:46:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -477,7 +477,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T03:32:12+00:00",
+      "updated_at": "2026-12-29T03:46:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -493,7 +493,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T03:32:12+00:00",
+      "updated_at": "2026-12-29T03:46:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -509,7 +509,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T03:32:12+00:00",
+      "updated_at": "2026-12-29T03:46:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -525,7 +525,7 @@
       "task": "",
       "tokens": 3823,
       "last_summary": "مواصفة الأداة (محاولة 2)",
-      "updated_at": "2026-12-29T03:32:12+00:00",
+      "updated_at": "2026-12-29T03:46:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -541,7 +541,7 @@
       "task": "",
       "tokens": 861,
       "last_summary": "اقترح 3 حاجات (معتمد للمراجعة)",
-      "updated_at": "2026-12-29T03:32:12+00:00",
+      "updated_at": "2026-12-29T03:46:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -557,7 +557,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T03:32:12+00:00",
+      "updated_at": "2026-12-29T03:46:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -573,8 +573,8 @@
       "task": "",
       "tokens": 17690,
       "last_summary": "إعداد هيكل المشروع وكود قراءة ومعالجة ملفات CSV: اتقبل",
-      "updated_at": "2026-12-29T03:32:12+00:00",
-      "tokens_today": 8343,
+      "updated_at": "2026-12-29T03:46:17+00:00",
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -587,10 +587,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 22822,
-      "last_summary": "تطوير كود واجهة رفع الملف (Upload Screen): اترفض",
-      "updated_at": "2026-12-29T03:32:12+00:00",
-      "tokens_today": 8882,
+      "tokens": 34174,
+      "last_summary": "واجهة سطح المكتب وشاشات الاستعراض: اترفض",
+      "updated_at": "2026-12-29T03:46:17+00:00",
+      "tokens_today": 11352,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -605,7 +605,7 @@
       "task": "",
       "tokens": 20474,
       "last_summary": "كود معالجة ملفات الـ CSV وقراءة البيانات: اتقبل",
-      "updated_at": "2026-12-29T03:32:12+00:00",
+      "updated_at": "2026-12-29T03:46:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -621,7 +621,7 @@
       "task": "",
       "tokens": 13042,
       "last_summary": "وحدة توليد نص بوستات تليجرام: اتقبل",
-      "updated_at": "2026-12-29T03:32:12+00:00",
+      "updated_at": "2026-12-29T03:46:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -637,7 +637,7 @@
       "task": "",
       "tokens": 6546,
       "last_summary": "اختبارات التكامل الشاملة: اترفض",
-      "updated_at": "2026-12-29T03:32:12+00:00",
+      "updated_at": "2026-12-29T03:46:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     }
@@ -774,6 +774,83 @@
     }
   ],
   "handoffs": [
+    {
+      "id": "ho-88cb5843d9",
+      "from": "orchestrator",
+      "to": "app_eng",
+      "label": "واجهة سطح المكتب وشاشات الاستعراض",
+      "at": "2026-12-29T03:46:14+00:00"
+    },
+    {
+      "id": "ho-ff52d6da1e",
+      "from": "orchestrator",
+      "to": "mobile",
+      "label": "مولد بوستات تليجرام",
+      "at": "2026-12-29T03:45:02+00:00"
+    },
+    {
+      "id": "ho-8ccfd1e6d0",
+      "from": "orchestrator",
+      "to": "app_eng",
+      "label": "واجهة سطح المكتب وشاشات الاستعراض",
+      "at": "2026-12-29T03:45:00+00:00"
+    },
+    {
+      "id": "ho-1e8827b9a0",
+      "from": "orchestrator",
+      "to": "frontend",
+      "label": "نقطة الدخول الرئيسية للبرنامج",
+      "at": "2026-12-29T03:44:58+00:00"
+    },
+    {
+      "id": "ho-1e80bab50d",
+      "from": "orchestrator",
+      "to": "mobile",
+      "label": "مولد بوستات تليجرام",
+      "at": "2026-12-29T03:44:57+00:00"
+    },
+    {
+      "id": "ho-5eebf88243",
+      "from": "orchestrator",
+      "to": "frontend",
+      "label": "نقطة الدخول الرئيسية للبرنامج",
+      "at": "2026-12-29T03:44:56+00:00"
+    },
+    {
+      "id": "ho-0bb006387e",
+      "from": "orchestrator",
+      "to": "frontend",
+      "label": "معالج ملفات الـ CSV",
+      "at": "2026-12-29T03:44:54+00:00"
+    },
+    {
+      "id": "ho-a703d9ae1b",
+      "from": "orchestrator",
+      "to": "frontend",
+      "label": "نقطة الدخول الرئيسية للبرنامج",
+      "at": "2026-12-29T03:44:54+00:00"
+    },
+    {
+      "id": "ho-8af1bfa5a1",
+      "from": "orchestrator",
+      "to": "app_eng",
+      "label": "واجهة سطح المكتب وشاشات الاستعراض",
+      "at": "2026-12-29T03:44:54+00:00"
+    },
+    {
+      "id": "ho-2825ecb974",
+      "from": "orchestrator",
+      "to": "mobile",
+      "label": "مولد بوستات تليجرام",
+      "at": "2026-12-29T03:44:49+00:00"
+    },
+    {
+      "id": "ho-5644659395",
+      "from": "orchestrator",
+      "to": "frontend",
+      "label": "معالج ملفات الـ CSV",
+      "at": "2026-12-29T03:44:49+00:00"
+    },
     {
       "id": "ho-af593fb1a8",
       "from": "orchestrator",
@@ -976,128 +1053,60 @@
       "to": "backend",
       "label": "كود واجهة التطبيق والربط بين الشاشات",
       "at": "2026-12-29T02:30:33+00:00"
-    },
-    {
-      "id": "ho-89335045a4",
-      "from": "orchestrator",
-      "to": "backend",
-      "label": "كود توليد رسائل تليجرام وآلية النسخ أو النشر",
-      "at": "2026-12-29T02:30:31+00:00"
-    },
-    {
-      "id": "ho-2d69388fc0",
-      "from": "orchestrator",
-      "to": "android",
-      "label": "كود معالجة ملفات الـ CSV وقراءة البيانات",
-      "at": "2026-12-29T02:30:31+00:00"
-    },
-    {
-      "id": "ho-434ceca4ec",
-      "from": "orchestrator",
-      "to": "backend",
-      "label": "كود توليد رسائل تليجرام وآلية النسخ أو النشر",
-      "at": "2026-12-29T02:30:29+00:00"
-    },
-    {
-      "id": "ho-b03b5d5e42",
-      "from": "orchestrator",
-      "to": "backend",
-      "label": "برمجة واجهة مراجعة واعتماد البوستات",
-      "at": "2026-12-29T02:14:14+00:00"
-    },
-    {
-      "id": "ho-29e9937274",
-      "from": "orchestrator",
-      "to": "devops",
-      "label": "برمجة واجهة رفع الملف والحالات",
-      "at": "2026-12-29T02:14:10+00:00"
-    },
-    {
-      "id": "ho-8622fccd35",
-      "from": "orchestrator",
-      "to": "frontend",
-      "label": "مُحلل ملفات أسعار الموردين CSV",
-      "at": "2026-12-29T02:14:09+00:00"
-    },
-    {
-      "id": "ho-6563aed0f6",
-      "from": "orchestrator",
-      "to": "backend",
-      "label": "برمجة واجهة مراجعة واعتماد البوستات",
-      "at": "2026-12-29T02:14:07+00:00"
-    },
-    {
-      "id": "ho-3d740c137b",
-      "from": "orchestrator",
-      "to": "devops",
-      "label": "برمجة واجهة رفع الملف والحالات",
-      "at": "2026-12-29T02:14:06+00:00"
-    },
-    {
-      "id": "ho-01ec49563a",
-      "from": "orchestrator",
-      "to": "frontend",
-      "label": "مُحلل ملفات أسعار الموردين CSV",
-      "at": "2026-12-29T02:14:05+00:00"
-    },
-    {
-      "id": "ho-d8d9670741",
-      "from": "orchestrator",
-      "to": "data_eng",
-      "label": "مولد منشورات تليجرام التلقائي",
-      "at": "2026-12-29T02:14:04+00:00"
-    },
-    {
-      "id": "ho-8f78966107",
-      "from": "orchestrator",
-      "to": "cyber",
-      "label": "اختبارات التكامل الشاملة",
-      "at": "2026-12-29T02:10:37+00:00"
     }
   ],
   "last_run": {
-    "id": "run-20261229-032709-3879",
+    "id": "run-20261229-034444-b710",
     "request": "عايز برنامج صغير على اللاب بتاعي: أخده ملف أسعار الموردين (CSV) ويطلع لي بوستات تليجرام جاهزة لكل منتج، وأنا أراجعها قبل النشر.\n\nالمطلوب في الطلب ده دلوقتي: التصميم بس — كل شاشة وكل حالة، عشان أوافق قبل ما أي كود يتكتب.",
-    "goal": "تنفيذ كود حقيقي وشغال لتطبيق سطح المكتب بناءً على التصميم المعتمد لاستيراد ملفات CSV وتحويلها إلى منشورات تليجرام مع واجهة رفع ومراجعة واختبارات لكل جزء.",
+    "goal": "تنفيذ كود حقيقي شغال لتطبيق سطح المكتب لاستيراد ملفات أسعار الموردين وتحويلها لبوستات تليجرام مع شاشة رفع ومراجعة واختبارات",
     "status": "partial",
-    "at": "2026-12-29T03:32:12+00:00",
-    "deliverable": "outputs/run-20261229-032709-3879.md",
+    "at": "2026-12-29T03:46:17+00:00",
+    "deliverable": "outputs/run-20261229-034444-b710.md",
     "tokens": 0,
     "error": "",
     "missing": [
-      "تطوير كود واجهة رفع الملف (Upload Screen)",
-      "تطوير كود واجهة مراجعة المنشورات وإدارتها (Review Screen)",
-      "الربط المباشر بتليجرام عبر Bot API (حتى يتم تأكيد القرار المطلوب في التصميم).",
-      "تصميم قوالب مخصصة متعددة للبوستات (سيتم الاكتفاء بالقالب الثابت لحين تأكيد الطلب)."
+      "نقطة الدخول الرئيسية للبرنامج",
+      "مولد بوستات تليجرام",
+      "واجهة سطح المكتب وشاشات الاستعراض",
+      "الربط المباشر بتليجرام Bot API للنشر الفوري (يحتاج تأكيد مفتاح البوت)",
+      "قوالب مخصصة متعددة للبوستات (سيتم استخدام قالب ثابت حالياً)"
     ],
     "parts": [
       {
-        "title": "إعداد هيكل المشروع وكود قراءة ومعالجة ملفات CSV",
-        "verdict": "approved",
-        "score": 9,
+        "title": "نقطة الدخول الرئيسية للبرنامج",
+        "verdict": "rejected",
+        "score": 0,
         "attempts": 3,
-        "seat": "software_eng",
+        "seat": "frontend",
         "kind": "code"
       },
       {
-        "title": "تطوير كود واجهة رفع الملف (Upload Screen)",
+        "title": "معالج ملفات الـ CSV",
+        "verdict": "approved",
+        "score": 9,
+        "attempts": 2,
+        "seat": "frontend",
+        "kind": "code"
+      },
+      {
+        "title": "مولد بوستات تليجرام",
+        "verdict": "rejected",
+        "score": 5,
+        "attempts": 3,
+        "seat": "mobile",
+        "kind": "code"
+      },
+      {
+        "title": "واجهة سطح المكتب وشاشات الاستعراض",
         "verdict": "rejected",
         "score": 5,
         "attempts": 3,
         "seat": "app_eng",
         "kind": "code"
-      },
-      {
-        "title": "تطوير كود واجهة مراجعة المنشورات وإدارتها (Review Screen)",
-        "verdict": "rejected",
-        "score": null,
-        "attempts": 0,
-        "seat": null,
-        "kind": "code"
       }
     ]
   },
-  "server_time": "2026-12-29T03:32:14+00:00",
+  "server_time": "2026-12-29T03:46:18+00:00",
   "settings": {
     "model": "gemini-3.5-flash-lite",
     "candidates": 1,
@@ -1114,6 +1123,10 @@
   "candidates": 1,
   "recent_requests": [
     {
+      "at": "2026-12-29T03:46:18+00:00",
+      "request": "عايز برنامج صغير على اللاب بتاعي: أخده ملف أسعار الموردين (CSV) ويطلع لي بوستات تليجرام جاهزة لكل منتج، وأنا أراجعها قبل النشر.\n\nالمطلوب في الطلب ده دلوقتي: التصميم بس — كل شاشة وكل حالة، عشان أوافق ق"
+    },
+    {
       "at": "2026-12-29T03:32:14+00:00",
       "request": "عايز برنامج صغير على اللاب بتاعي: أخده ملف أسعار الموردين (CSV) ويطلع لي بوستات تليجرام جاهزة لكل منتج، وأنا أراجعها قبل النشر.\n\nالمطلوب في الطلب ده دلوقتي: التصميم بس — كل شاشة وكل حالة، عشان أوافق ق"
     },
@@ -1127,10 +1140,6 @@
     },
     {
       "at": "2026-12-29T02:50:02+00:00",
-      "request": "عايز برنامج صغير على اللاب بتاعي: أخده ملف أسعار الموردين (CSV) ويطلع لي بوستات تليجرام جاهزة لكل منتج، وأنا أراجعها قبل النشر.\n\nالمطلوب في الطلب ده دلوقتي: التصميم بس — كل شاشة وكل حالة، عشان أوافق ق"
-    },
-    {
-      "at": "2026-12-29T02:35:51+00:00",
       "request": "عايز برنامج صغير على اللاب بتاعي: أخده ملف أسعار الموردين (CSV) ويطلع لي بوستات تليجرام جاهزة لكل منتج، وأنا أراجعها قبل النشر.\n\nالمطلوب في الطلب ده دلوقتي: التصميم بس — كل شاشة وكل حالة، عشان أوافق ق"
     }
   ]

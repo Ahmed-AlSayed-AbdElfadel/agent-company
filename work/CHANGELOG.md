@@ -37,3 +37,7 @@
 | 2026-12-29T03:30:21+00:00 | proj-c-c5cda5 | part_1 | part.md، part.spec.json، part.meta.json | اتكتب (محاولات 3) | عدّى كل البوابات |
 | 2026-12-29T03:30:21+00:00 | proj-c-c5cda5 | part_2 | part.md، part.spec.json، part.meta.json | اتكتب واترفض (محاولات 3) | اختبارات الكود فشلت: ---------------------------------------------------------------------- / Ran 3 tests in 0.002s /  / FAILED (errors=3) |
 | 2026-12-29T03:30:21+00:00 | proj-c-c5cda5 | part_3 | part.md، part.spec.json، part.meta.json | اتكتب واترفض (محاولات 0) | RateLimited: كل الموديلات المجانية مشغولة دلوقتي. جرّب تاني بعد شوية. |
+| 2026-12-29T03:46:16+00:00 | proj-c-c5cda5 | part_main | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب واترفض (محاولات 3) | الكود مش بيكومپايل:     ولتشغيل البرنامج الفعلي على ملف CSV: /             ^^^^^^^^ / SyntaxError: invalid syntax |
+| 2026-12-29T03:46:16+00:00 | proj-c-c5cda5 | part_parser | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 2) | عدّى كل البوابات |
+| 2026-12-29T03:46:16+00:00 | proj-c-c5cda5 | part_generator | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب واترفض (محاولات 3) | الجزء مطلوب بالإنجليزي والمخرج عربي. |
+| 2026-12-29T03:46:16+00:00 | proj-c-c5cda5 | part_ui | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب واترفض (محاولات 3) | المعيار اللي فشل: يحتوي على أزرار التخطي والاعتماد والنشر |

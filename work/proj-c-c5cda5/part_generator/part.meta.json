@@ -1,0 +1,11 @@
+{
+  "seat": "mobile",
+  "verdict": "rejected",
+  "attempts": 3,
+  "score": 5,
+  "reasons": [
+    "الجزء مطلوب بالإنجليزي والمخرج عربي."
+  ],
+  "kind": "code",
+  "updated_at": "2026-12-29T03:46:16+00:00"
+}
