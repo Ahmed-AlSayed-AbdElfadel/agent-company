@@ -268,6 +268,26 @@ class DeliberateFailure(Base):
         self.assertEqual(record["status"], "partial")
 
 
+class DesignFirst(Base):
+    """التصميم قبل البناء: أول تشغيل بيقف عند التصميم، والتاني بعد الموافقة يبني."""
+
+    def test_build_request_stops_at_design_until_approved(self):
+        self.company.llm = FakeLLM(plan=plan_two_parts())
+        first = self.company.run_sync("اعمل برنامج صغير يحول سطر منتج لبوست")
+        self.assertEqual(first["status"], "design_ready", first)
+        self.assertTrue(first["deliverable"].endswith("design/design.md"))
+        design_file = self.root / "work" / first["deliverable"]
+        self.assertTrue(design_file.exists())
+        text = design_file.read_text(encoding="utf-8")
+        self.assertIn("تصميم قبل البناء", text)
+        # مفيش أي جزء اتنفّذ قبل الموافقة
+        self.assertEqual(first.get("parts"), [])
+
+        second = self.company.run_sync("اعمل برنامج صغير يحول سطر منتج لبوست", approval=True)
+        self.assertIn(second["status"], ("done", "partial"), second)
+        self.assertTrue(second.get("parts"))
+
+
 class BadPlan(Base):
     def test_plan_without_acceptance_fails_loudly(self):
         bad = {"goal": "خطة", "parts": [
