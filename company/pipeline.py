@@ -299,14 +299,17 @@ class Company:
             attempts.append(row)
             final.update({"text": text, "chars": len(text), "score": rdata["score"],
                           "attempts": attempt,
-                          "reasons": [] if approve else (rdata["reasons"] or
-                                                         [f"معايير متحققة: {gdata['met']}/{gdata['total']}"])})
+                          "reasons": [] if approve else (
+                              ([f"المعيار اللي فشل: {c['criterion']}"
+                                for c in gdata["criteria"] if not c.get("met")]
+                               + (rdata["reasons"] or []))
+                              or [f"معايير متحققة: {gdata['met']}/{gdata['total']}"])})
             if approve:
                 final["verdict"] = "approved"
                 break
-            feedback = (rdata["reasons"] or []) + [
-                f"معيار مش متحقق: {c['criterion']}" for c in gdata["criteria"]
-                if not c.get("met")]
+            failed_criteria = [f"المعيار اللي فشل: {c['criterion']}"
+                               for c in gdata["criteria"] if not c.get("met")]
+            feedback = failed_criteria + (rdata["reasons"] or [])
             previous = text
         final["attempts_log"] = attempts
         self.store.set_seat(seat["id"],
