@@ -22,11 +22,11 @@ def enabled() -> bool:
     return bool(_env("TG_BOT_TOKEN") and _env("TG_CHAT_ID"))
 
 
-def send(text: str) -> tuple[bool, str]:
-    """بيبعت رسالة. بيرجع (اتبعتت؟، السبب)."""
+def send(text: str) -> tuple[bool, str, int]:
+    """بيبعت رسالة. بيرجع (اتبعتت؟، السبب، رقم الرسالة في تليجرام)."""
     token, chat = _env("TG_BOT_TOKEN"), _env("TG_CHAT_ID")
     if not token or not chat:
-        return False, "مفيش TG_BOT_TOKEN أو TG_CHAT_ID — التقرير اتخطى."
+        return False, "مفيش TG_BOT_TOKEN أو TG_CHAT_ID — التقرير اتخطى.", 0
     body = json.dumps({
         "chat_id": chat,
         "text": text[:LIMIT],
@@ -36,12 +36,13 @@ def send(text: str) -> tuple[bool, str]:
                                      headers={"Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(request, timeout=20) as response:
-            response.read()
-        return True, ""
+            data = json.loads(response.read().decode("utf-8") or "{}")
+        message_id = int(((data.get("result") or {}).get("message_id")) or 0)
+        return True, "", message_id
     except urllib.error.HTTPError as exc:
-        return False, f"تليجرام رفض الرسالة ({exc.code})"
+        return False, f"تليجرام رفض الرسالة ({exc.code})", 0
     except (urllib.error.URLError, TimeoutError) as exc:
-        return False, f"مفيش اتصال بتليجرام: {exc}"
+        return False, f"مفيش اتصال بتليجرام: {exc}", 0
 
 
 def waiting_list(designs: list[dict], pending: list[str]) -> list[str]:
