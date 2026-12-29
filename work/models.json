@@ -1,0 +1,128 @@
+{
+  "at": "2026-12-29T07:58:37+00:00",
+  "count": 39,
+  "models": [
+    "gemma-4-26b-a4b-it",
+    "gemma-4-31b-it",
+    "gemini-flash-latest",
+    "gemini-flash-lite-latest",
+    "gemini-pro-latest",
+    "gemini-2.5-pro",
+    "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
+    "gemini-3-flash-preview",
+    "gemini-3.1-pro-preview",
+    "gemini-3.1-pro-preview-customtools",
+    "gemini-3.1-flash-lite-preview",
+    "gemini-3.1-flash-lite",
+    "nano-banana-pro-preview",
+    "gemini-nano-banana-2.1",
+    "gemini-nano-banana-3",
+    "gemini-3.5-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-omni-flash-preview",
+    "gemini-omni-1.1-flash",
+    "gemini-omni-1.2-flash",
+    "gemini-3.5-transcribe",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "gemini-4-argon",
+    "gemini-4-carbon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon",
+    "gemini-helium",
+    "gemini-4-helium",
+    "lyria-3-clip-preview",
+    "lyria-3-pro-preview",
+    "lyria-3.5",
+    "lyria-4",
+    "gemini-robotics-er-2-preview",
+    "gemini-2.5-computer-use-preview-10-2025",
+    "gemini-transcribe-1",
+    "antigravity-preview-05-2026"
+  ],
+  "probes": {
+    "gemini-3.8-flash": {
+      "ok": false,
+      "http": 503,
+      "status": "UNAVAILABLE",
+      "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+      "listed": true
+    },
+    "gemini-3.6-flash": {
+      "ok": false,
+      "http": 503,
+      "status": "UNAVAILABLE",
+      "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+      "listed": true
+    },
+    "gemini-3-flash-preview": {
+      "ok": true,
+      "sample": "تم",
+      "listed": true
+    },
+    "gemini-3.1-flash-lite": {
+      "skipped": "مش محتاجينه — اللي قبله رد فعلًا",
+      "listed": true
+    },
+    "gemini-4-hydrogen": {
+      "skipped": "مش محتاجينه — اللي قبله رد فعلًا",
+      "listed": true
+    },
+    "gemini-helium": {
+      "skipped": "مش محتاجينه — اللي قبله رد فعلًا",
+      "listed": true
+    },
+    "gemma-4-26b-a4b-it": {
+      "skipped": "مش محتاجينه — اللي قبله رد فعلًا",
+      "listed": true
+    },
+    "gemma-4-31b-it": {
+      "skipped": "مش محتاجينه — اللي قبله رد فعلًا",
+      "listed": true
+    },
+    "gemini-flash-latest": {
+      "skipped": "مش محتاجينه — اللي قبله رد فعلًا",
+      "listed": true
+    },
+    "gemini-flash-lite-latest": {
+      "skipped": "مش محتاجينه — اللي قبله رد فعلًا",
+      "listed": true
+    },
+    "gemini-pro-latest": {
+      "skipped": "مش محتاجينه — اللي قبله رد فعلًا",
+      "listed": true
+    },
+    "gemini-2.5-pro": {
+      "skipped": "مش محتاجينه — اللي قبله رد فعلًا",
+      "listed": true
+    },
+    "gemini-2.5-flash": {
+      "skipped": "مش محتاجينه — اللي قبله رد فعلًا",
+      "listed": true
+    },
+    "gemini-2.5-flash-lite": {
+      "skipped": "مش محتاجينه — اللي قبله رد فعلًا",
+      "listed": true
+    }
+  },
+  "media": {
+    "image:gemini-2.5-flash-image": {
+      "ok": false,
+      "http": 429,
+      "status": "RESOURCE_EXHAUSTED",
+      "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h",
+      "listed": false
+    },
+    "video:gemini-omni-1.2-flash": {
+      "ok": false,
+      "http": 429,
+      "status": "RESOURCE_EXHAUSTED",
+      "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h",
+      "listed": true
+    }
+  },
+  "winner": "gemini-3-flash-preview",
+  "list_error": null
+}

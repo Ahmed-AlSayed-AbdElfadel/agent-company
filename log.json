@@ -1,6 +1,20 @@
 {
   "steps": [
     {
+      "id": "step-0f2e139592",
+      "run_id": "run-20261229-075837-5f7c",
+      "seat_id": "orchestrator",
+      "seat_name": "مدير المشاريع",
+      "role": "يستلم الطلب ويقسّمه",
+      "task": "بيقسّم الطلب لخطة",
+      "tokens": 0,
+      "mode": "live",
+      "model": "",
+      "status": "failed",
+      "started_at": "2026-12-29T07:58:37+00:00",
+      "ended_at": "2026-12-29T07:59:47+00:00"
+    },
+    {
       "id": "step-e48a258b42",
       "run_id": "run-20261229-074205-45af",
       "seat_id": "writer",
@@ -2785,20 +2799,6 @@
       "status": "done",
       "started_at": "2026-12-29T03:04:22+00:00",
       "ended_at": "2026-12-29T03:04:26+00:00"
-    },
-    {
-      "id": "step-f3706c401f",
-      "run_id": "run-20261229-030400-d103",
-      "seat_id": "code_review",
-      "seat_name": "مراجع كود",
-      "role": "مراجعة الكود",
-      "task": "تقييم: معالجة ملفات الـ CSV وتحويل البيانات",
-      "tokens": 1566,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-29T03:04:20+00:00",
-      "ended_at": "2026-12-29T03:04:21+00:00"
     }
   ],
   "candidates": [
