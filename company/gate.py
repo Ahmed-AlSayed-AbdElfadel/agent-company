@@ -231,7 +231,7 @@ def gui_opens_on_import(code: str) -> bool:
     return False
 
 
-TEST_MARK = re.compile(r"^(class Test|def test_|import unittest|from unittest|if __name__ == ['\"]__main__['\"]:\s*$)")
+TEST_MARK = re.compile(r"^(class Test|def test_|import unittest|from unittest)")
 
 
 def strip_tests(code: str) -> str:
