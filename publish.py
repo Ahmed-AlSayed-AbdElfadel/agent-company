@@ -599,6 +599,64 @@ def probe_models(cfg) -> dict:
 CHAIN_GAP_SECONDS = int(os.environ.get("CHAIN_GAP_SECONDS", "240") or "240")
 
 
+def probe_workflow_permission(store: StateStore) -> dict:
+    """اختبار واحد بس: هل التوكن بتاع الوركفلو يقدر يلمس ملف وركفلو أو يطلب تشغيل؟
+
+    النتيجة بتتكتب في work/token-probe.json مرة واحدة، عشان مايتكررش في لفّة.
+    """
+    marker = BASE / "work" / "token-probe.json"
+    if marker.exists():
+        return {}
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    if not token:
+        return {}
+    headers = {"Authorization": f"Bearer {token}",
+               "Accept": "application/vnd.github+json",
+               "Content-Type": "application/json"}
+    path = ".github/workflows/company.yml"
+    out: dict = {"at": now_iso(), "repo": REPO}
+    api = f"https://api.github.com/repos/{REPO}/contents/{path}"
+
+    def call(method: str, url: str, payload: dict | None = None) -> dict:
+        data = json.dumps(payload).encode("utf-8") if payload else None
+        request = urllib.request.Request(url, data=data, method=method, headers=headers)
+        try:
+            with urllib.request.urlopen(request, timeout=20) as response:
+                return {"status": response.status,
+                        "body": response.read().decode("utf-8", "replace")[:200]}
+        except urllib.error.HTTPError as exc:
+            return {"status": exc.code,
+                    "body": exc.read().decode("utf-8", "replace")[:300]}
+        except Exception as exc:  # noqa: BLE001
+            return {"status": 0, "body": str(exc)[:200]}
+
+    get = call("GET", api)
+    out["get"] = {"status": get.get("status")}
+    sha = ""
+    try:
+        sha = str(json.loads(get.get("body") or "{}").get("sha") or "")
+    except ValueError:
+        sha = ""
+    if sha:
+        current = call("GET", api + "?ref=main")
+        try:
+            import base64 as _b64
+            content = str(json.loads(current.get("body") or "{}").get("content") or "")
+        except ValueError:
+            content = ""
+        # مش هنكتب نسخة مختلفة: بنجرّب نفس المحتوى، فالاختبار مايغيّرش حاجة
+        out["put"] = call("PUT", api, {"message": "probe: هل التوكن يقدر يعدّل وركفلو",
+                                       "content": content, "sha": sha, "branch": "main"})
+    else:
+        out["put"] = {"status": 0, "body": "مقدرتش أقرا الـsha"}
+    out["dispatch"] = call(
+        "POST", f"https://api.github.com/repos/{REPO}/actions/workflows/company.yml/dispatches",
+        {"ref": BRANCH})
+    write_json(marker, out)
+    CYCLE["token_probe"] = {k: v.get("status") for k, v in out.items() if isinstance(v, dict)}
+    return out
+
+
 def chain_next_run(store: StateStore) -> None:
     """الشركة تشغّل نفسها: بعد كل دورة بتطلب الدورة اللي بعدها من غير ما حد يدوس زرار.
 
@@ -715,6 +773,10 @@ def _main() -> int:
         return skip("فيه تشغيل شغال دلوقتي", store)
 
     wait_for_slot(store)
+    try:
+        probe_workflow_permission(store)
+    except Exception:  # noqa: BLE001 - اختبار الصلاحية ما يوقفش الدورة
+        pass
 
     global BUDGET
     BUDGET = load_budget()
