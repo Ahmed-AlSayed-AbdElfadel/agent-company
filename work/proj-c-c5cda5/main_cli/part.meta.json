@@ -1,11 +1,11 @@
 {
-  "seat": "mobile",
+  "seat": "software_eng",
   "verdict": "rejected",
   "attempts": 3,
   "score": 0,
   "reasons": [
-    "اختبارات الكود فشلت:   File \"/tmp/tmpx3ven4d1/test_part.py\", line 18, in test_main_cli /     assert result.returncode == 0 /            ^^^^^^^^^^^^^^^^^^^^^^ / AssertionError"
+    "اختبارات الكود فشلت:     ^^^^^^^^^^^^^^^^^^ /   File \"/tmp/tmpsh9jy2tf/part.py\", line 48, in <module> /     from main import process_data / ModuleNotFoundError: No module named 'main'"
   ],
   "kind": "code",
-  "updated_at": "2026-12-29T05:11:51+00:00"
+  "updated_at": "2026-12-29T05:36:37+00:00"
 }

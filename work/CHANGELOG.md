@@ -49,3 +49,7 @@
 | 2026-12-29T05:14:48+00:00 | proj-c-c5cda5 | part_2 | part.md، part.spec.json، part.meta.json | اتكتب (محاولات 3) | عدّى كل البوابات |
 | 2026-12-29T05:14:48+00:00 | proj-c-c5cda5 | part_3 | part.md، part.spec.json، part.meta.json | اتكتب واترفض (محاولات 3) | المخرج غير مكتمل حيث تم تقديم دالة واحدة فقط بدلاً من تطبيق سطح مكتب كامل كما هو مطلوب في الطلب الأصلي. |
 | 2026-12-29T05:14:48+00:00 | proj-c-c5cda5 | part_4 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب واترفض (محاولات 3) | المعيار اللي فشل: جميع الاختبارات تمر بنجاح تام |
+| 2026-12-29T05:36:37+00:00 | proj-c-c5cda5 | main_cli | part.md، part.spec.json، part.meta.json | اتكتب واترفض (محاولات 3) | اختبارات الكود فشلت:     ^^^^^^^^^^^^^^^^^^ /   File "/tmp/tmpsh9jy2tf/part.py", line 48, in <module> /     from main import process_data / ModuleNotFoundError: |
+| 2026-12-29T05:36:37+00:00 | proj-c-c5cda5 | csv_processor | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
+| 2026-12-29T05:36:37+00:00 | proj-c-c5cda5 | telegram_formatter | part.md، part.spec.json، part.meta.json | اتكتب واترفض (محاولات 3) | The provided code is commented out in the main execution block, making it non-functional upon running. |
+| 2026-12-29T05:36:37+00:00 | proj-c-c5cda5 | ui_logic | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب واترفض (محاولات 0) | LLMError: الموديل رجّع JSON غير صالح. جرّب تاني. |
