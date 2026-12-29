@@ -356,6 +356,18 @@ def report_body(record: dict, label: str) -> str:
     return "\n".join(line for line in lines if line is not None)
 
 
+def run_providers() -> int:
+    """بنجرّب كل مزوّد مجاني نداء حقيقي، والنتيجة بتتكتب في الريبو كدليل."""
+    from company import fallbacks
+    cfg = Config()
+    results = fallbacks.probe(cfg.github_token, cfg.github_model)
+    write_json(BASE / "data" / "providers.json", {"at": now_iso(), "results": results})
+    for item in results:
+        say(f"{item['provider']}: " + ("شغال — " + item.get("sample", "")
+                                      if item["ok"] else "فشل — " + item.get("error", "")))
+    return 0 if any(item["ok"] for item in results) else 1
+
+
 def main() -> int:
     if "--selfcheck" in sys.argv or os.environ.get("MODE") == "selfcheck":
         return run_selfcheck()
@@ -383,6 +395,9 @@ def main() -> int:
 
     if mode == "review":
         return run_review(cfg)
+
+    if mode == "providers":
+        return run_providers()
 
     # الحد اليومي
     usage = usage_today(store)
