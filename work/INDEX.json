@@ -140,6 +140,66 @@
           },
           "test": "proj-c-c5cda5/integration_tests/test_part.py",
           "updated_at": "2026-12-29T02:11:08+00:00"
+        },
+        "part-1-csv-parser": {
+          "title": "مُحلل ملفات أسعار الموردين CSV",
+          "agent": "frontend",
+          "dept": "engineering",
+          "kind": "code",
+          "status": "approved",
+          "files": {
+            "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
+            "part.spec.json": "مواصفة الجزء: معايير القبول والنوع واللغة",
+            "part.meta.json": "حالة الجزء: مين عمله، المحاولات، نتيجة المراجعة",
+            "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
+          },
+          "test": "proj-c-c5cda5/part-1-csv-parser/test_part.py",
+          "updated_at": "2026-12-29T02:14:15+00:00"
+        },
+        "part-2-telegram-generator": {
+          "title": "مولد منشورات تليجرام التلقائي",
+          "agent": "data_eng",
+          "dept": "engineering",
+          "kind": "code",
+          "status": "approved",
+          "files": {
+            "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
+            "part.spec.json": "مواصفة الجزء: معايير القبول والنوع واللغة",
+            "part.meta.json": "حالة الجزء: مين عمله، المحاولات، نتيجة المراجعة",
+            "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
+          },
+          "test": "proj-c-c5cda5/part-2-telegram-generator/test_part.py",
+          "updated_at": "2026-12-29T02:14:15+00:00"
+        },
+        "part-3-desktop-ui-upload": {
+          "title": "برمجة واجهة رفع الملف والحالات",
+          "agent": "devops",
+          "dept": "engineering",
+          "kind": "code",
+          "status": "rejected",
+          "files": {
+            "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
+            "part.spec.json": "مواصفة الجزء: معايير القبول والنوع واللغة",
+            "part.meta.json": "حالة الجزء: مين عمله، المحاولات، نتيجة المراجعة",
+            "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
+          },
+          "test": "proj-c-c5cda5/part-3-desktop-ui-upload/test_part.py",
+          "updated_at": "2026-12-29T02:14:15+00:00"
+        },
+        "part-4-desktop-ui-review": {
+          "title": "برمجة واجهة مراجعة واعتماد البوستات",
+          "agent": "backend",
+          "dept": "engineering",
+          "kind": "code",
+          "status": "rejected",
+          "files": {
+            "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
+            "part.spec.json": "مواصفة الجزء: معايير القبول والنوع واللغة",
+            "part.meta.json": "حالة الجزء: مين عمله، المحاولات، نتيجة المراجعة",
+            "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
+          },
+          "test": "proj-c-c5cda5/part-4-desktop-ui-review/test_part.py",
+          "updated_at": "2026-12-29T02:14:15+00:00"
         }
       },
       "design": {
@@ -225,5 +285,5 @@
       }
     }
   },
-  "updated_at": "2026-12-29T02:11:08+00:00"
+  "updated_at": "2026-12-29T02:14:15+00:00"
 }

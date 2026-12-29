@@ -12,6 +12,10 @@
 |-------|---------|--------|--------|-------|--------|
 | معالج ملفات الأسعار CSV | proj-c-c5cda5/csv_parser | windows | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/csv_parser/test_part.py |
 | اختبارات التكامل الشاملة | proj-c-c5cda5/integration_tests | cyber | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/integration_tests/test_part.py |
+| مُحلل ملفات أسعار الموردين CSV | proj-c-c5cda5/part-1-csv-parser | frontend | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part-1-csv-parser/test_part.py |
+| مولد منشورات تليجرام التلقائي | proj-c-c5cda5/part-2-telegram-generator | data_eng | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part-2-telegram-generator/test_part.py |
+| برمجة واجهة رفع الملف والحالات | proj-c-c5cda5/part-3-desktop-ui-upload | devops | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part-3-desktop-ui-upload/test_part.py |
+| برمجة واجهة مراجعة واعتماد البوستات | proj-c-c5cda5/part-4-desktop-ui-review | backend | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part-4-desktop-ui-review/test_part.py |
 | تصميم الشاشة الرئيسية ورفع الملف | proj-c-c5cda5/part_1 | motion | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part_1/test_part.py |
 | تصميم شاشة مراجعة وتعديل البوستات | proj-c-c5cda5/part_2 | graphic | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part_2/test_part.py |
 | وحدة قراءة ومعالجة ملفات الـ CSV | proj-c-c5cda5/part_csv_parser | backend | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part_csv_parser/test_part.py |
