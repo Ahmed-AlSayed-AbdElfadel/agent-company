@@ -291,6 +291,8 @@ def report_body(record: dict, label: str) -> str:
              "", "| الجزء | الحالة | المحاولات |", "|---|---|---|"]
     for part in parts:
         lines.append(f"| {part.get('title')} | {part.get('verdict')} | {part.get('attempts')} |")
+    if record.get("queued"):
+        lines += ["", "**اتأجل لدورة جاية (السقف):** " + "، ".join(record["queued"])]
     if record.get("missing"):
         lines += ["", "**ناقص:** " + "، ".join(str(m) for m in record["missing"])]
     if record.get("error"):
@@ -374,7 +376,7 @@ def main() -> int:
                       "finished_at": now_iso()})
     else:
         task = pending[0]
-        if record.get("status") == "blocked":
+        if record.get("status") == "blocked" or record.get("queued"):
             task.update({"status": "pending", "note": (record.get("error") or "")[:200]})
         else:
             task.update({"status": "done" if record.get("status") == "done" else "failed",
