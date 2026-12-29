@@ -371,21 +371,23 @@ MODEL_LIMITS = {
     "gemini-4-hydrogen": {"rpm": 5, "tpm": 250_000, "rpd": 20},
     "gemini-helium": {"rpm": 5, "tpm": 250_000, "rpd": 20},
     "gemma-4-26b-a4b-it": {"rpm": 30, "tpm": 16_000, "rpd": 14_400},
-    "gemma-4-31b-it": {"rpm": 1, "tpm": 16_000, "rpd": 14_400},
+    "gemma-4-31b-it": {"rpm": 30, "tpm": 16_000, "rpd": 14_400},
     "gemini-2.5-flash-lite": {"rpm": 10, "tpm": 250_000, "rpd": 20},
 }
 
 # كل دور بياخد الموديل اللي يناسبه: الشغل الكثير على اللي عنده رصيد كبير،
 # والجودة (الخطة والمراجعة) على gemini-3-flash-preview بس بميزانية محددة.
 ROLE_MODELS = {
-    "orchestrator": "gemini-3-flash-preview",
-    "reviewer": "gemini-3-flash-preview",
+    "orchestrator": "gemini-3.5-flash-lite",
+    "reviewer": "gemini-3.5-flash-lite",
     "writer": "gemini-3.5-flash-lite",
-    "product": "gemini-3.5-flash-lite",
+    "product": "gemini-3.1-flash-lite",
     "updater": "gemma-4-26b-a4b-it",
 }
-QUALITY_MODELS = ("gemini-3-flash-preview",)
-QUALITY_DAILY_CAP = 50          # من ٧٠، الباقي هامش
+# gemini-3-flash-preview اتشال من الأدوار: بيرد نص عادي بس مش JSON منظم،
+# والمراجع اللي بيسلّم شغله لموديل تاني مش مراجع. سقفه 70 RPD مش يستاهل المخاطرة.
+QUALITY_MODELS: tuple = ()
+QUALITY_DAILY_CAP = 0
 BULK_FALLBACK = "gemini-3.5-flash-lite"
 BUDGET_PATH = BASE / "work" / "budget.json"
 BUDGET: dict = {}
@@ -453,6 +455,8 @@ def instrument_budget(budget: dict) -> None:
         name = str((result or {}).get("model") or "")
         if name and name in MODEL_LIMITS:
             used[name] = int(used.get(name, 0)) + 1
+        if name:
+            CYCLE.setdefault("models_served", {})[agent_key] = name
         return result
 
     counted._budget_wrapped = True  # type: ignore[attr-defined]
@@ -599,9 +603,11 @@ def main() -> int:
     try:
         code = _main()
         CYCLE["code"] = code
+        CYCLE["status"] = "green" if code == 0 else "failed"
         return code
     except BaseException as exc:  # noqa: BLE001 - نسجّل العطل وبعدين نرميه
         CYCLE["code"] = "error"
+        CYCLE["status"] = "failed"
         CYCLE["reason"] = CYCLE.get("reason") or f"{type(exc).__name__}: {exc}"[:300]
         raise
     finally:
