@@ -40,6 +40,7 @@ from company import settings as settings_mod  # noqa: E402
 STATE = BASE / "state.json"
 LOG = BASE / "log.json"
 TASKS = BASE / "tasks.json"
+BACKLOG = BASE / "backlog.json"
 SETTINGS = BASE / "settings.json"
 DB_PATH = BASE / "data" / "company.db"
 OUTPUTS = BASE / "outputs"
@@ -395,11 +396,22 @@ def main() -> int:
     requests = open_requests()
     issue_task = requests[0] if requests else None
     pending = [t for t in tasks if isinstance(t, dict) and t.get("status") == "pending"]
-    if not issue_task and not pending:
+    backlog = load_json(BACKLOG, [])
+    if not isinstance(backlog, list):
+        backlog = []
+    backlog_pending = [b for b in backlog
+                       if isinstance(b, dict) and b.get("status") == "pending"]
+    if not issue_task and not pending and not backlog_pending:
         return skip("مفيش طلبات مستنية", store)
 
     db = DB(DB_PATH)
     approval = False
+    backlog_item = None
+    if not issue_task and not pending and backlog_pending:
+        backlog_item = backlog_pending[0]
+        label = (f"من قايمة الشركة {backlog_item.get('id')}: "
+                 f"{str(backlog_item.get('request'))[:50]}")
+        request = str(backlog_item.get("request") or "")
     if issue_task:
         label = f"issue #{issue_task['number']}: {issue_task['title']}"
         request = issue_task["request"]
@@ -433,6 +445,15 @@ def main() -> int:
                       "status": record.get("status"), "run_id": record.get("id"),
                       "deliverable": record.get("deliverable", ""),
                       "finished_at": now_iso()})
+    elif backlog_item is not None:
+        backlog_item.update({"status": "done" if record.get("status") == "done" else
+                             ("in_progress" if record.get("status") == "blocked"
+                              else "failed"),
+                             "run_id": record.get("id"),
+                             "deliverable": record.get("deliverable", ""),
+                             "finished_at": now_iso(),
+                             "note": (record.get("error") or "")[:200]})
+        write_json(BACKLOG, backlog)
     else:
         task = pending[0]
         if record.get("status") == "blocked" or record.get("queued"):
