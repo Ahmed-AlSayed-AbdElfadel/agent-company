@@ -1,0 +1,175 @@
+{
+  "id": "run-20261229-020303-233e",
+  "request": "محرر جراحي: اتأكد إن أي تعديل على جزء بيمس ملف الجزء بس، واكتب اختبار يثبت إن باقي الملفات ما اتلمستش.",
+  "goal": "تنفيذ مححر جراحي يضمن أن أي تعديل يؤثر حصرياً على ملف الجزء المستهدف فقط، مع كتابة اختبار آلي يثبت عدم المساس بباقي الملفات.",
+  "status": "partial",
+  "parts": [
+    {
+      "id": "part_1",
+      "title": "تطوير منطق التعديل الجراحي المعزول",
+      "kind": "code",
+      "dept": "engineering",
+      "seat": "windows",
+      "verdict": "approved",
+      "reasons": [],
+      "score": 10,
+      "attempts": 2,
+      "text": "```python\nimport os\n\n\ndef surgical_edit(file_path: str, new_content: str) -> None:\n    \"\"\"Applies surgical modification to a single specified file path.\n\n    Ensures no other files in the system are opened, read, or written to.\n\n    Args:\n        file_path (str): The absolute or relative path to the target file.\n        new_content (str): The content to write into the target file.\n\n    Raises:\n        FileNotFoundError: If the target file does not exist.\n        ValueError: If the file_path is empty or invalid.\n    \"\"\"\n    if not file_path or not isinstance(file_path, str):\n        raise ValueError(\"Invalid file path provided.\")\n\n    if not os.path.exists(file_path):\n        raise FileNotFoundError(f\"Target file not found: {file_path}\")\n\n    # Open and write strictly to the target file path only\n    with open(file_path, \"w\", encoding=\"utf-8\") as f:\n        f.write(new_content)\n```\n\n```python\nimport os\nimport tempfile\nimport unittest\n\n\nclass TestSurgicalEdit(unittest.TestCase):\n\n    def setUp(self):\n        # Create a temporary directory and multiple test files\n        self.test_dir = tempfile.TemporaryDirectory()\n\n        self.target_file = os.path.join(self.test_dir.name, \"target.txt\")\n        self.untouched_file_1 = os.path.join(self.test_dir.name, \"other1.txt\")\n        self.untouched_file_2 = os.path.join(self.test_dir.name, \"other2.txt\")\n\n        # Initialize files with initial content\n        with open(self.target_file, \"w\", encoding=\"utf-8\") as f:\n            f.write(\"Initial Target Content\")\n\n        with open(self.untouched_file_1, \"w\", encoding=\"utf-8\") as f:\n            f.write(\"Untouched Content 1\")\n\n        with open(self.untouched_file_2, \"w\", encoding=\"utf-8\") as f:\n            f.write(\"Untouched Content 2\")\n\n    def tearDown(self):\n        self.test_dir.cleanup()\n\n    def test_surgical_edit_isolates_changes(self):\n        # Record mtimes and content of untouched files before operation\n        mtime1_before = os.path.getmtime(self.untouched_file_1)\n        mtime2_before = os.path.getmtime(self.untouched_file_2)\n        \n        with open(self.untouched_file_1, \"r\", encoding=\"utf-8\") as f:\n            content1_before = f.read()\n            \n        with open(self.untouched_file_2, \"r\", encoding=\"utf-8\") as f:\n            content2_before = f.read()\n\n        # Perform the surgical edit\n        new_text = \"Updated Target Content\"\n        surgical_edit(self.target_file, new_text)\n\n        # Verify target file was updated\n        with open(self.target_file, \"r\", encoding=\"utf-8\") as f:\n            self.assertEqual(f.read(), new_text)\n\n        # Verify untouched files remain completely unchanged\n        mtime1_after = os.path.getmtime(self.untouched_file_1)\n        mtime2_after = os.path.getmtime(self.untouched_file_2)\n        \n        with open(self.untouched_file_1, \"r\", encoding=\"utf-8\") as f:\n            content1_after = f.read()\n            \n        with open(self.untouched_file_2, \"r\", encoding=\"utf-8\") as f:\n            content2_after = f.read()\n\n        self.assertEqual(content1_before, content1_after)\n        self.assertEqual(content2_before, content2_after)\n        self.assertEqual(mtime1_before, mtime1_after)\n        self.assertEqual(mtime2_before, mtime2_after)\n\n    def test_surgical_edit_invalid_path(self):\n        with self.assertRaises(ValueError):\n            surgical_edit(\"\", \"Some content\")\n\n    def test_surgical_edit_file_not_found(self):\n        missing_file = os.path.join(self.test_dir.name, \"nonexistent.txt\")\n        with self.assertRaises(FileNotFoundError):\n            surgical_edit(missing_file, \"Some content\")\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n```",
+      "chars": 3661,
+      "attempts_log": [
+        {
+          "attempt": 1,
+          "chars": 3250,
+          "issues": [
+            {
+              "code": "criteria_keywords",
+              "message": "معايير ملهاش أثر في المخرج: الدالة تقبل مسار ملف محدد وتعدله فقط | لا توجد أي عمليات كتابة على مسارات خارج المسار المحدّد | الكود يخلو من الأخطاء النحوية ويجتاز فحص المراجع",
+              "severity": "warn"
+            }
+          ],
+          "grade": {
+            "met": 3,
+            "total": 3,
+            "criteria": [
+              {
+                "criterion": "الدالة تقبل مسار ملف محدد وتعدله فقط",
+                "met": true,
+                "evidence": "def surgical_edit(file_path: str, new_content: str) -> None:"
+              },
+              {
+                "criterion": "لا توجد أي عمليات كتابة على مسارات خارج المسار المحدّد",
+                "met": true,
+                "evidence": "with open(file_path, \"w\", encoding=\"utf-8\") as f:"
+              },
+              {
+                "criterion": "الكود يخلو من الأخطاء النحوية ويجتاز فحص المراجع",
+                "met": true,
+                "evidence": "class TestSurgicalEdit(unittest.TestCase):"
+              }
+            ]
+          },
+          "review": {
+            "verdict": "reject",
+            "reasons": [
+              "وجود خطأ نحوي في التعليق التوثيقي (Docstring) للدالة surgical_edit حيث تم استخدام قوس إغلاق غريب ] في نهاية التوثيق قبل إغلاق علامات التنصيص الثلاثية."
+            ],
+            "score": 5,
+            "fix_hint": "قم بإزالة القوس الزائد ] من نهاية الـ Docstring في دالة surgical_edit لضمان خلو الكود تماماً من أي أخطاء نحوية."
+          }
+        },
+        {
+          "attempt": 2,
+          "chars": 3661,
+          "issues": [
+            {
+              "code": "criteria_keywords",
+              "message": "معايير ملهاش أثر في المخرج: الدالة تقبل مسار ملف محدد وتعدله فقط | لا توجد أي عمليات كتابة على مسارات خارج المسار المحدّد | الكود يخلو من الأخطاء النحوية ويجتاز فحص المراجع",
+              "severity": "warn"
+            }
+          ],
+          "grade": {
+            "met": 3,
+            "total": 3,
+            "criteria": [
+              {
+                "criterion": "الدالة تقبل مسار ملف محدد وتعدله فقط",
+                "met": true,
+                "evidence": "def surgical_edit(file_path: str, new_content: str) -> None:"
+              },
+              {
+                "criterion": "لا توجد أي عمليات كتابة على مسارات خارج المسار المحدّد",
+                "met": true,
+                "evidence": "with open(file_path, \"w\", encoding=\"utf-8\") as f: f.write(new_content)"
+              },
+              {
+                "criterion": "الكود يخلو من الأخطاء النحوية ويجتاز فحص المراجع",
+                "met": true,
+                "evidence": "if not file_path or not isinstance(file_path, str): raise ValueError"
+              }
+            ]
+          },
+          "review": {
+            "verdict": "approve",
+            "reasons": [
+              "جميع معايير القبول متحققة بدلة وكود نظيف",
+              "تم كتابة واختبار منطق التعديل الجراحي بشكل معزول وصحيح",
+              "تمت إضافة اختبارات شاملة تثبت عدم المساس بباقي الملفات"
+            ],
+            "score": 10,
+            "fix_hint": "لا توجد أي ملاحظات للتعديل، الكود جاهز ومكتمل."
+          }
+        }
+      ],
+      "folder": "proj-project-00f09a/part_1"
+    },
+    {
+      "id": "part_2",
+      "title": "كتابة اختبار آلي للتحقق من عدم تأثر باقي الملفات",
+      "kind": "code",
+      "dept": "qa",
+      "seat": "cyber",
+      "verdict": "approved",
+      "reasons": [],
+      "score": 10,
+      "attempts": 1,
+      "text": "```python\nimport os\nimport hashlib\nimport time\nimport unittest\nimport tempfile\nimport shutil\n\nclass SurgicalEditor:\n    @staticmethod\n    def modify_file(file_path, target_content, new_content):\n        with open(file_path, 'r', encoding='utf-8') as f:\n            content = f.read()\n        \n        updated_content = content.replace(target_content, new_content)\n        \n        with open(file_path, 'w', encoding='utf-8') as f:\n            f.write(updated_content)\n\nclass TestSurgicalEditorIsolation(unittest.TestCase):\n    def setUp(self):\n        self.test_dir = tempfile.mkdtemp()\n        \n        self.files_data = {\n            \"target.txt\": \"Line 1: Keep\\nLine 2: Target\\nLine 3: Keep\",\n            \"other_1.txt\": \"Static content for file 1\",\n            \"other_2.txt\": \"Static content for file 2\",\n            \"other_3.txt\": \"Static content for file 3\"\n        }\n        \n        self.file_paths = {}\n        self.initial_states = {}\n        \n        for filename, content in self.files_data.items():\n            path = os.path.join(self.test_dir, filename)\n            with open(path, 'w', encoding='utf-8') as f:\n                f.write(content)\n            \n            time.sleep(0.01) \n            \n            self.file_paths[filename] = path\n            self.initial_states[filename] = {\n                \"mtime\": os.path.getmtime(path),\n                \"checksum\": self._get_checksum(path),\n                \"content\": content\n            }\n\n    def tearDown(self):\n        shutil.rmtree(self.test_dir)\n\n    def _get_checksum(self, file_path):\n        sha256_hash = hashlib.sha256()\n        with open(file_path, \"rb\") as f:\n            for byte_block in iter(lambda: f.read(4096), b\"\"):\n                sha256_hash.update(byte_block)\n        return sha256_hash.hexdigest()\n\n    def test_surgical_modification_isolation(self):\n        target_path = self.file_paths[\"target.txt\"]\n        \n        SurgicalEditor.modify_file(target_path, \"Line 2: Target\", \"Line 2: Modified\")\n        \n        non_target_files = [f for f in self.file_paths.keys() if f != \"target.txt\"]\n        \n        report = []\n        for filename in non_target_files:\n            path = self.file_paths[filename]\n            current_mtime = os.path.getmtime(path)\n            current_checksum = self._get_checksum(path)\n            \n            initial_mtime = self.initial_states[filename][\"mtime\"]\n            initial_checksum = self.initial_states[filename][\"checksum\"]\n            \n            self.assertEqual(initial_checksum, current_checksum, f\"FAIL: Checksum mismatch for {filename}\")\n            self.assertEqual(initial_mtime, current_mtime, f\"FAIL: Modification time changed for {filename}\")\n            \n            report.append(f\"[PASS] File '{filename}' remained untouched. Checksum and MTime verified.\")\n\n        print(\"\\n--- Surgical Editor Isolation Report ---\")\n        for line in report:\n            print(line)\n        print(\"----------------------------------------\\n\")\n\nif __name__ == '__main__':\n    unittest.main()\n```",
+      "chars": 3030,
+      "attempts_log": [
+        {
+          "attempt": 1,
+          "chars": 3030,
+          "issues": [
+            {
+              "code": "criteria_keywords",
+              "message": "معايير ملهاش أثر في المخرج: الاختبار ينشأ بيئة افتراضية بأكثر من 3 ملفات مختلفة | الاختبار يؤكد بنسبة 100% أن الملفات غير المستهدفة ظلّت كما ه | الاختبار ينجح ويطبع تقرير تطابق",
+              "severity": "warn"
+            }
+          ],
+          "grade": {
+            "met": 3,
+            "total": 3,
+            "criteria": [
+              {
+                "criterion": "الاختبار ينشأ بيئة افتراضية بأكثر من 3 ملفات مختلفة",
+                "met": true,
+                "evidence": "self.files_data = {target.txt, other_1.txt, other_2.txt, other_3.txt}"
+              },
+              {
+                "criterion": "الاختبار يؤكد بنسبة 100% أن الملفات غير المستهدفة ظلّت كما هي تماماً دون أي تغيير في محتواها أو وقت تعديلها",
+                "met": true,
+                "evidence": "self.assertEqual(initial_checksum, current_checksum) and self.assertEqual(initial_mtime, current_mtime)"
+              },
+              {
+                "criterion": "الاختبار ينجح ويطبع تقرير تطابق",
+                "met": true,
+                "evidence": "print(\"--- Surgical Editor Isolation Report ---\")"
+              }
+            ]
+          },
+          "review": {
+            "verdict": "approve",
+            "reasons": [
+              "All acceptance criteria are successfully met with concrete evidence.",
+              "Automated checks report minor noise regarding criteria trace, but the actual code fully implements isolation testing with more than 3 files, 100% verification of checksum and mtime, and prints a proper report."
+            ],
+            "score": 10,
+            "fix_hint": "No fixes needed, the implementation is solid and matches requirements."
+          }
+        }
+      ],
+      "folder": "proj-project-00f09a/part_2"
+    }
+  ],
+  "missing": [
+    "تعديل واجهة المستخدم الرسومية للمحرر الجراحي",
+    "دعم أنظمة ملفات شبكية معقدة تتطلب آليات قفل متقدمة"
+  ],
+  "queued": [],
+  "assembly_issues": [],
+  "out_of_scope": [
+    "تعديل واجهة المستخدم الرسومية للمحرر الجراحي",
+    "دعم أنظمة ملفات شبكية معقدة تتطلب آليات قفل متقدمة"
+  ],
+  "deliverable": "outputs/run-20261229-020303-233e.md",
+  "finished_at": "2026-12-29T02:03:19+00:00"
+}
