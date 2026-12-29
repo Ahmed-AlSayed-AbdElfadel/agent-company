@@ -276,15 +276,16 @@ class DesignFirst(Base):
         from company import render
         self.render = render
         self._real_render = render.render_screens
-        render.render_screens = lambda spec, out_dir: (
-            [{"screen": "شاشة 1", "file": "screen-1.png", "bytes": 9000}], [])
+        render.render_screens = lambda spec, out_dir, app_name="": (
+            [{"screen": "شاشة 1", "file": "screen-1.png", "bytes": 9000, "ink": 0.4}], [])
 
     def tearDown(self) -> None:
         self.render.render_screens = self._real_render
         super().tearDown()
 
     def test_design_without_images_fails(self):
-        self.render.render_screens = lambda spec, out_dir: ([], ["مفيش كروم على الجهاز"])
+        self.render.render_screens = lambda spec, out_dir, app_name="": (
+            [], ["مفيش كروم على الجهاز"])
         self.company.llm = FakeLLM(plan=plan_two_parts())
         record = self.company.run_sync("اعمل برنامج صغير يحول سطر منتج لبوست")
         self.assertEqual(record["status"], "failed")
@@ -331,6 +332,36 @@ class QueuedPart(Base):
         self.assertIn("نقاط التنفيذ", record["queued"])
         text = (self.root / "outputs" / record["deliverable"]).read_text(encoding="utf-8")
         self.assertIn("اتأجلت", text)
+
+
+class EmptyScreenGate(unittest.TestCase):
+    """الشاشة اللي معظمها فاضي بتترفض: بنقيس اللي اترسم فعلًا."""
+
+    def test_blank_page_is_measured_as_empty(self):
+        from company import render
+        with tempfile.TemporaryDirectory() as tmp:
+            page = Path(tmp) / "p.html"
+            page.write_text("<html><body style='background:#eef1f8'></body></html>",
+                            encoding="utf-8")
+            png = Path(tmp) / "p.png"
+            ok, why = render.render_page(page, png, 390, 844)
+            if not ok:
+                self.skipTest("مفيش كروم هنا: " + why)
+            self.assertLess(render.ink_ratio(png), render.MIN_INK)
+
+    def test_full_page_passes_the_ink_threshold(self):
+        from company import render
+        with tempfile.TemporaryDirectory() as tmp:
+            page = Path(tmp) / "p.html"
+            page.write_text(render.screen_html(
+                {"name": "شاشة", "purpose": "اختبار", "states": ["عادي"],
+                 "elements": ["جدول المنتجات", "زر اعتماد ونشر", "منطقة سحب وإفلات"]},
+                "عادي", ["شاشة"], "برنامج"), encoding="utf-8")
+            png = Path(tmp) / "p.png"
+            ok, why = render.render_page(page, png, 390, 844)
+            if not ok:
+                self.skipTest("مفيش كروم هنا: " + why)
+            self.assertGreaterEqual(render.ink_ratio(png), render.MIN_INK)
 
 
 class BadPlan(Base):
