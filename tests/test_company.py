@@ -1,0 +1,342 @@
+#!/usr/bin/env python3
+"""اختبارات الشركة على نفسها — من غير مفتاح ومن غير إنترنت.
+
+دي اللي بتثبت إن الماكينة شغالة فعلًا:
+- المسار السعيد: خطة → أجزاء → فحص → تقييم → مراجعة → تسليم → فولدرات وفهرس.
+- الفشل المتعمّد: عامل بيرجع شغل بايظ، والمراجعة لازم ترفضه (مش تعتمده).
+- الخطة الغلط: بتترفض ومفيش تسليم وهمي.
+- السقف: بيوقف الشغل بدل ما يتعداه.
+- بوست المتجر: من غير سعر أو كود = مرفوض.
+
+    python3 tests/test_company.py
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from company import gate  # noqa: E402
+from company.db import DB  # noqa: E402
+from company.pipeline import Company  # noqa: E402
+from company.state import StateStore  # noqa: E402
+from company.workspace import WorkSpace  # noqa: E402
+
+
+# ------------------------------------------------------------------ موديل مزيّف
+
+GOOD_TABLE = """## خطة الأسبوع
+
+| اليوم | الفكرة | نوع الميديا |
+|-------|--------|-------------|
+| السبت | عرض المنتج الجديد على القناة | صورة |
+| الأحد | مقارنة بين المقاسين | فيديو قصير |
+| الاثنين | رأي عميل حقيقي | صورة |
+| الثلاثاء | سؤال للجمهور عن اللون | ستوري |
+
+الجدول بيغطي أربع أيام عمل، وكل يوم له فكرة مستقلة ونوع ميديا واضح، والفكرة مكتوبة
+بجملة واحدة يعرف ينفّذها أي حد في الفريق من غير تفسير زيادة."""
+
+GOOD_LIST = """## نقاط التنفيذ
+
+- نجهّز صور المنتج الخمسة على خلفية بيضا قبل السبت.
+- نكتب كابشن كل يوم من الجدول ونراجعه قبل النشر بساعة.
+- نقيس التفاعل بعد ٢٤ ساعة ونكتب الرقم في ملف المتابعة.
+- نكرر الفكرة اللي جابت أعلى تفاعل في الأسبوع اللي بعده.
+
+النقاط دي مرتبة بالترتيب الزمني، وكل نقطة فيها فعل واضح ومسؤول واحد."""
+
+LAZY = "حاضر، هعمل كده."
+
+
+def default_work(prompt: str) -> str:
+    """شغل مزيّف كويس، حسب نوع التسليم المطلوب في المهمة."""
+    if "نوع التسليم: list" in prompt:
+        return GOOD_LIST
+    if "نوع التسليم: steps" in prompt:
+        return GOOD_LIST
+    return GOOD_TABLE
+
+
+class FakeLLM:
+    """موديل مزيّف بيمشي على سيناريو محدد، عشان نختبر الماكينة نفسها."""
+
+    def __init__(self, plan: dict | None = None, work=None, grade=None, review=None,
+                 summary: str = "خلصنا جزء كبير، والباقي مكتوب في التسليم."):
+        self._plan = plan
+        self._work = work or default_work
+        self._grade = grade
+        self._review = review
+        self._summary = summary
+        self.calls: list[str] = []
+
+    # النداء الوحيد اللي المشرف بيستخدمه
+    def complete(self, agent_key: str, system: str, prompt: str, dry_fn=None,
+                 temperature: float = 0.6, max_output_tokens=None, schema=None) -> dict:
+        parsed = None
+        text = ""
+        if "مدير مشاريع" in system:
+            self.calls.append("plan")
+            parsed = self._plan_for(prompt)
+            text = json.dumps(parsed, ensure_ascii=False)
+        elif "موظف في شركة وكلاء" in system:
+            self.calls.append("work")
+            text = self._work(prompt)
+        elif "مفتش جودة" in system:
+            self.calls.append("grade")
+            parsed = self._grade_for(prompt)
+            text = json.dumps(parsed, ensure_ascii=False)
+        elif "بوابة الجودة النهائية" in system:
+            self.calls.append("review")
+            parsed = self._review_for(prompt)
+            text = json.dumps(parsed, ensure_ascii=False)
+        elif "بتكتب لأحمد" in system:
+            self.calls.append("summary")
+            text = self._summary
+        else:
+            self.calls.append("other")
+            text = "نص"
+        return {"text": text, "json": parsed, "in": 10, "out": 10, "mode": "fake",
+                "model": "fake"}
+
+    # السيناريوهات
+    def _plan_for(self, prompt: str) -> dict:
+        if callable(self._plan):
+            return self._plan(prompt)
+        return self._plan
+
+    def _grade_for(self, prompt: str) -> dict:
+        if callable(self._grade):
+            return self._grade(prompt)
+        criteria = []
+        for line in prompt.splitlines():
+            if line.strip().startswith("- "):
+                criteria.append({"criterion": line.strip()[2:], "met": True,
+                                 "evidence": "موجود في المخرج"})
+        return {"criteria": criteria, "notes": "كل المعايير متحققة"}
+
+    def _review_for(self, prompt: str) -> dict:
+        if callable(self._review):
+            return self._review(prompt)
+        return {"verdict": "approve", "reasons": [], "score": 8}
+
+
+def plan_two_parts() -> dict:
+    return {
+        "goal": "خطة محتوى أسبوع",
+        "parts": [
+            {"id": "p1", "title": "جدول الأسبوع", "dept": "marketing", "kind": "table",
+             "brief": "اعمل جدول أربع أيام فيه اليوم والفكرة ونوع الميديا لكل يوم.",
+             "acceptance": ["الجدول فيه ٤ صفوف", "كل صف فيه نوع ميديا"], "min_items": 3,
+             "lang": "ar"},
+            {"id": "p2", "title": "نقاط التنفيذ", "dept": "marketing", "kind": "list",
+             "brief": "اكتب نقاط تنفيذ مرتبة زمنيًا يقدر الفريق يمشي عليها.",
+             "acceptance": ["٤ نقاط على الأقل", "كل نقطة فيها فعل"], "min_items": 3,
+             "lang": "ar"},
+        ],
+        "risks": ["مفيش"],
+        "out_of_scope": [],
+    }
+
+
+class Base(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.store = StateStore(self.root / "state.json", "fake", "fake")
+        self.db = DB(self.root / "data" / "company.db")
+        self.company = Company(_Cfg(), self.store, self.db, FakeLLM(),
+                               self.root / "outputs", self.root / "work")
+
+    def tearDown(self) -> None:
+        self.tmp.cleanup()
+
+
+class _Cfg:
+    mode = "fake"
+    model = "fake"
+    dry_run = False
+    max_output_tokens = 1200
+    per_day_cap = 0
+    per_agent_cap = 0
+    candidates = 1
+
+    def model_for(self, key: str) -> str:
+        return "fake"
+
+
+# ------------------------------------------------------------------ الاختبارات
+
+class HappyPath(Base):
+    def test_full_run_produces_real_files(self):
+        self.company.llm = FakeLLM(plan=plan_two_parts())
+        record = self.company.run_sync("اعمل خطة محتوى أسبوع لمتجر ملابس")
+        self.assertEqual(record["status"], "done", record)
+        self.assertEqual(len(record["parts"]), 2)
+        for part in record["parts"]:
+            self.assertEqual(part["verdict"], "approved")
+
+        deliverable = self.root / "outputs" / record["deliverable"]
+        text = deliverable.read_text(encoding="utf-8")
+        self.assertIn("جدول الأسبوع", text)
+        self.assertIn("نقاط التنفيذ", text)
+
+        # فولدر لكل جزء + ملفات كل ملف ليه وظيفة
+        folders = [p for p in (self.root / "work").iterdir() if p.is_dir()]
+        self.assertEqual(len(folders), 1)
+        project = folders[0]
+        part_dirs = sorted([p for p in project.iterdir() if p.is_dir()])
+        self.assertEqual(len(part_dirs), 2)
+        for part_dir in part_dirs:
+            names = {p.name for p in part_dir.iterdir()}
+            self.assertEqual(names, {"part.md", "part.spec.json", "part.meta.json",
+                                     "test_part.py"})
+
+        index = json.loads((self.root / "work" / "INDEX.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(index["projects"]), 1)
+        project_entry = next(iter(index["projects"].values()))
+        self.assertEqual(len(project_entry["parts"]), 2)
+        self.assertTrue((self.root / "work" / "CHANGELOG.md").exists())
+
+        # اختبار الملف بيتشغّل لوحده وبيعدّي
+        for part_dir in part_dirs:
+            proc = subprocess.run([sys.executable, str(part_dir / "test_part.py")],
+                                  capture_output=True, text=True,
+                                  env={**os.environ, "AGENT_COMPANY_ROOT": str(ROOT)})
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+
+    def test_rerun_only_touches_its_own_file(self):
+        self.company.llm = FakeLLM(plan=plan_two_parts())
+        first = self.company.run_sync("اعمل خطة محتوى أسبوع لمتجر ملابس")
+        folders = [p for p in (self.root / "work").iterdir() if p.is_dir()]
+        part_one = folders[0] / "p1" / "part.md"
+        before = part_one.read_text(encoding="utf-8")
+        mtime_before = part_one.stat().st_mtime_ns
+
+        # تشغيل تاني بنفس الطلب ونفس المخرج: مفيش ملف اتغيّر
+        self.company.llm = FakeLLM(plan=plan_two_parts())
+        second = self.company.run_sync("اعمل خطة محتوى أسبوع لمتجر ملابس")
+        self.assertEqual(first["status"], "done")
+        self.assertEqual(second["status"], "done")
+        self.assertEqual(part_one.read_text(encoding="utf-8"), before)
+        self.assertEqual(part_one.stat().st_mtime_ns, mtime_before)
+
+
+class DeliberateFailure(Base):
+    """الجزء المهم: عامل بيرجع شغل بايظ — لازم يترفض، ومحدش يعتبره تسليم."""
+
+    def test_lazy_output_is_rejected_not_approved(self):
+        def work(prompt: str) -> str:
+            return LAZY if "جدول الأسبوع" in prompt else GOOD_LIST
+
+        self.company.llm = FakeLLM(plan=plan_two_parts(), work=work)
+        record = self.company.run_sync("اعمل خطة محتوى أسبوع")
+        verdicts = {p["title"]: p["verdict"] for p in record["parts"]}
+        self.assertEqual(verdicts["جدول الأسبوع"], "rejected")
+        self.assertEqual(verdicts["نقاط التنفيذ"], "approved")
+        self.assertEqual(record["status"], "partial")
+        text = (self.root / "outputs" / record["deliverable"]).read_text(encoding="utf-8")
+        self.assertIn("أجزاء مرفوضة", text)
+        self.assertIn("جزئي", text)
+        # المحاولة التانية اتعملت فعلًا
+        self.assertEqual(record["parts"][0]["attempts"], 2)
+
+    def test_reviewer_rejection_blocks_approval(self):
+        def review(prompt: str) -> dict:
+            return {"verdict": "reject", "reasons": ["المحتوى عام مش محدد"], "score": 3}
+
+        self.company.llm = FakeLLM(plan=plan_two_parts(), review=review)
+        record = self.company.run_sync("اعمل خطة محتوى أسبوع")
+        self.assertEqual(record["status"], "partial")
+        self.assertTrue(all(p["verdict"] == "rejected" for p in record["parts"]))
+        self.assertIn("المحتوى عام مش محدد", record["parts"][0]["reasons"])
+
+    def test_unmet_criterion_blocks_approval(self):
+        def grade(prompt: str) -> dict:
+            return {"criteria": [{"criterion": "الجدول فيه ٤ صفوف", "met": False,
+                                  "evidence": ""}], "notes": "ناقص"}
+
+        self.company.llm = FakeLLM(plan=plan_two_parts(), grade=grade)
+        record = self.company.run_sync("اعمل خطة محتوى أسبوع")
+        self.assertEqual(record["status"], "partial")
+
+
+class BadPlan(Base):
+    def test_plan_without_acceptance_fails_loudly(self):
+        bad = {"goal": "خطة", "parts": [
+            {"id": "p1", "title": "جزء", "dept": "marketing", "kind": "text",
+             "brief": "قصير", "acceptance": [], "lang": "ar"}], "risks": []}
+        self.company.llm = FakeLLM(plan=bad)
+        record = self.company.run_sync("اعمل حاجة")
+        self.assertEqual(record["status"], "failed")
+        self.assertIn("الخطة", record["error"])
+
+
+class Budget(Base):
+    def test_daily_cap_stops_instead_of_overspending(self):
+        cfg = _Cfg()
+        cfg.per_day_cap = 1
+        self.company = Company(cfg, self.store, self.db, FakeLLM(plan=plan_two_parts()),
+                               self.root / "outputs", self.root / "work")
+        record = self.company.run_sync("اعمل خطة محتوى أسبوع")
+        self.assertEqual(record["status"], "blocked")
+        self.assertIn("الحد اليومي", record["error"])
+
+
+class ShopPost(unittest.TestCase):
+    def test_post_without_price_or_code_is_blocked(self):
+        part = {"kind": "shop_post", "lang": "ar", "acceptance": ["السعر مكتوب", "الكود موجود"],
+                "title": "بوست", "min_items": 0}
+        bad = "شنطة جلد طبيعي جميلة جدًا ومناسبة لكل المناسبات، متاحة دلوقتي في المتجر."
+        issues = gate.blocking(gate.check_output(part, bad))
+        codes = {i.code for i in issues}
+        self.assertIn("code", codes)
+        self.assertIn("price", codes)
+
+    def test_complete_post_passes(self):
+        part = {"kind": "shop_post", "lang": "ar", "title": "بوست", "min_items": 0,
+                "acceptance": ["فيه كود منتج", "فيه سعر"]}
+        good = ("TS — شنطة كتف جلد طبيعي\n\n"
+                "المقاس: ٣٠×٢٠ سم · اللون: أسود\n"
+                "السعر: 450 ج.م بدل 600 ج.م\n"
+                "الكود: TS-1042\n\n"
+                "متاحة للطلب دلوقتي، والتوصيل خلال ٣ أيام لكل المحافظات.")
+        issues = gate.blocking(gate.check_output(part, good))
+        self.assertEqual(issues, [], [i.message for i in issues])
+
+
+class Assembly(unittest.TestCase):
+    def test_missing_part_in_deliverable_is_caught(self):
+        parts = [{"title": "جدول", "verdict": "approved", "chars": 400},
+                 {"title": "نقاط", "verdict": "approved", "chars": 400}]
+        issues = gate.blocking(gate.check_assembly(parts, "# تسليم\n\n## جدول\nمحتوى كفاية"))
+        self.assertTrue(any(i.code == "assembly_missing" for i in issues))
+
+    def test_hidden_rejection_is_caught(self):
+        parts = [{"title": "جدول", "verdict": "approved", "chars": 400},
+                 {"title": "نقاط", "verdict": "rejected", "chars": 400}]
+        text = "# تسليم\n\n## جدول\nمحتوى كافٍ جدًا" + "ا" * 400 + "\n\n## نقاط\nمحتوى"
+        issues = gate.blocking(gate.check_assembly(parts, text))
+        self.assertTrue(any(i.code == "assembly_hidden" for i in issues))
+
+
+class Workspace(unittest.TestCase):
+    def test_same_request_reuses_the_same_folder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ws = WorkSpace(Path(tmp) / "work")
+            first = ws.project("اعمل خطة محتوى", title="خطة")
+            second = ws.project("اعمل خطة محتوى", title="خطة")
+            self.assertEqual(first["slug"], second["slug"])
+            other = ws.project("طلب تاني خالص", title="تاني")
+            self.assertNotEqual(first["slug"], other["slug"])
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
