@@ -231,6 +231,22 @@ def gui_opens_on_import(code: str) -> bool:
     return False
 
 
+TEST_MARK = re.compile(r"^(class Test|def test_|import unittest|from unittest|if __name__ == ['\"]__main__['\"]:\s*$)")
+
+
+def strip_tests(code: str) -> str:
+    """بنشيل بلوك الاختبارات من آخر الملف عشان ما يشتغلش مع البرنامج نفسه."""
+    lines = (code or "").splitlines()
+    for index, line in enumerate(lines):
+        if TEST_MARK.match(line.strip()) and index > 0:
+            head = "\n".join(lines[:index]).rstrip()
+            # لو اللي فاضل كود حقيقي، نرجعه من غير الاختبارات
+            if head.strip():
+                return head + "\n"
+            break
+    return code
+
+
 def check_code(part: dict, text: str) -> list[Issue]:
     issues: list[Issue] = []
     code = extract_code(text)
