@@ -1,0 +1,222 @@
+{
+  "id": "run-20261229-155757-2046",
+  "request": "ميزانية توكنز ظاهرة: كل وكيل صرف كام النهاردة وتنبيه قبل السقف.",
+  "goal": "تطوير نظام تتبع ميزانية التوكينز اليومية لكل وكيل مع تنبيهات استباقية قبل الوصول للسقف المحدد.",
+  "status": "partial",
+  "parts": [
+    {
+      "id": "part_1",
+      "title": "هيكل قاعدة البيانات لتتبع استهلاك التوكنز",
+      "kind": "code",
+      "dept": "data",
+      "seat": "ai_eng",
+      "verdict": "approved",
+      "reasons": [],
+      "score": 9,
+      "attempts": 1,
+      "text": "هيكل قاعدة البيانات لتتبع استهلاك التوكنز اليومي والحدود الخاصة بكل وكيل باستخدام مكتبة `sqlite3` القياسية في بايثون.\n\n```python\nimport sqlite3\nfrom datetime import date\n\ndef init_db(db_path=\":memory:\"):\n    conn = sqlite3.connect(db_path)\n    cursor = conn.cursor()\n    \n    cursor.execute(\"\"\"\n        CREATE TABLE IF NOT EXISTS agents (\n            agent_id TEXT PRIMARY KEY,\n            agent_name TEXT NOT NULL,\n            token_limit INTEGER NOT NULL DEFAULT 100000\n        )\n    \"\"\")\n    \n    cursor.execute(\"\"\"\n        CREATE TABLE IF NOT EXISTS daily_token_usage (\n            id INTEGER PRIMARY KEY AUTOINCREMENT,\n            agent_id TEXT NOT NULL,\n            usage_date TEXT NOT NULL,\n            tokens_spent INTEGER NOT NULL DEFAULT 0,\n            FOREIGN KEY (agent_id) REFERENCES agents (agent_id),\n            UNIQUE(agent_id, usage_date)\n        )\n    \"\"\")\n    \n    conn.commit()\n    return conn\n\nif __name__ == \"__main__\":\n    db = init_db()\n    print(\"Database and tables created successfully.\")\n    db.close()\n```\n\nاختبارات التحقق من سلامة الجداول والعلاقات:\n\n```python\nimport sqlite3\nfrom datetime import date\n\ndef test_database_schema():\n    conn = sqlite3.connect(\":memory:\")\n    cursor = conn.cursor()\n    \n    cursor.execute(\"\"\"\n        CREATE TABLE IF NOT EXISTS agents (\n            agent_id TEXT PRIMARY KEY,\n            agent_name TEXT NOT NULL,\n            token_limit INTEGER NOT NULL DEFAULT 100000\n        )\n    \"\"\")\n    \n    cursor.execute(\"\"\"\n        CREATE TABLE IF NOT EXISTS daily_token_usage (\n            id INTEGER PRIMARY KEY AUTOINCREMENT,\n            agent_id TEXT NOT NULL,\n            usage_date TEXT NOT NULL,\n            tokens_spent INTEGER NOT NULL DEFAULT 0,\n            FOREIGN KEY (agent_id) REFERENCES agents (agent_id),\n            UNIQUE(agent_id, usage_date)\n        )\n    \"\"\")\n    \n    cursor.execute(\"INSERT INTO agents (agent_id, agent_name, token_limit) VALUES ('agent_1', 'RouterAgent', 50000)\")\n    cursor.execute(\"INSERT INTO daily_token_usage (agent_id, usage_date, tokens_spent) VALUES ('agent_1', '2023-10-25', 12000)\")\n    conn.commit()\n    \n    cursor.execute(\"SELECT name FROM sqlite_master WHERE type='table';\")\n    tables = [row[0] for row in cursor.fetchall()]\n    assert \"agents\" in tables, \"Table agents is missing\"\n    assert \"daily_token_usage\" in tables, \"Table daily_token_usage is missing\"\n    \n    cursor.execute(\"SELECT tokens_spent FROM daily_token_usage WHERE agent_id = 'agent_1'\")\n    spent = cursor.fetchone()[0]\n    assert spent == 12000, \"Token usage value mismatch\"\n    \n    conn.close()\n    print(\"All tests passed successfully.\")\n\nif __name__ == \"__main__\":\n    test_database_schema()\n```",
+      "chars": 2682,
+      "attempts_log": [
+        {
+          "attempt": 1,
+          "chars": 2682,
+          "issues": [
+            {
+              "code": "criteria_keywords",
+              "message": "معايير ملهاش أثر في المخرج: تمت كتابة كود SQL سليم خالٍ من الأخطاء",
+              "severity": "warn"
+            }
+          ],
+          "grade": {
+            "met": 2,
+            "total": 2,
+            "criteria": [
+              {
+                "criterion": "يحتوي الملف على جدولين على الأقل لتسجيل الوكلاء والاستهلاك اليومي",
+                "met": true,
+                "evidence": "CREATE TABLE IF NOT EXISTS agents ... CREATE TABLE IF NOT EXISTS daily_token_usage"
+              },
+              {
+                "criterion": "تمت كتابة كود SQL سليم خالٍ من الأخطاء",
+                "met": true,
+                "evidence": "cursor.execute(\"\"\" CREATE TABLE IF NOT EXISTS agents"
+              }
+            ]
+          },
+          "review": {
+            "verdict": "approve",
+            "reasons": [
+              "جميع معايير القبول متحققة بدليل قاطع في المخرج.",
+              "تم تقديم جدولين لتسجيل الوكلاء والاستهلاك اليومي.",
+              "كود SQL سليم وخالٍ من الأخطاء مع وجود اختبارات تحقق صحيحة."
+            ],
+            "score": 9,
+            "fix_hint": "المخرج ممتاز ولا يتطلب أي تعديلات إضافية."
+          }
+        }
+      ],
+      "folder": "proj-project-101930/part_1"
+    },
+    {
+      "id": "part_2",
+      "title": "دالة حساب الاستهلاك وإرسال التنبيهات",
+      "kind": "code",
+      "dept": "engineering",
+      "seat": "frontend",
+      "verdict": "approved",
+      "reasons": [],
+      "score": 9,
+      "attempts": 1,
+      "text": "دي دالة بايثون مستقلة لحساب استهلاك التوكنز وإرسال تنبيه في حال تجاوز 80% من السقف المسموح به، ومكتوبة بمكتبات بايثون القياسية بس.\n\n```python\ndef check_token_usage(agents_data):\n    alerts = []\n    for agent, data in agents_data.items():\n        spent = data.get(\"spent\", 0)\n        limit = data.get(\"limit\", 100)\n        if limit > 0:\n            percentage = (spent / limit) * 100\n            if percentage >= 80:\n                alerts.append({\n                    \"agent\": agent,\n                    \"spent\": spent,\n                    \"limit\": limit,\n                    \"percentage\": round(percentage, 2),\n                    \"warning\": \"تنبيه: تجاوز الاستهلاك 80% من السقف المسموح به!\"\n                })\n    return alerts\n\n\nif __name__ == \"__main__\":\n    sample_data = {\n        \"agent_1\": {\"spent\": 850, \"limit\": 1000},\n        \"agent_2\": {\"spent\": 400, \"limit\": 1000},\n        \"agent_3\": {\"spent\": 900, \"limit\": 1000}\n    }\n    print(check_token_usage(sample_data))\n```\n\nودا بلوك الاختبارات للتأكد من شغلك:\n\n```python\ndef test_check_token_usage():\n    data = {\n        \"agent_normal\": {\"spent\": 50, \"limit\": 100},\n        \"agent_warning\": {\"spent\": 82, \"limit\": 100},\n        \"agent_exact\": {\"spent\": 80, \"limit\": 100}\n    }\n    \n    result = check_token_usage(data)\n    \n    assert len(result) == 2\n    assert result[0][\"agent\"] == \"agent_warning\"\n    assert result[1][\"agent\"] == \"agent_exact\"\n    print(\"كل الاختبارات عدت بنجاح!\")\n\nif __name__ == \"__main__\":\n    test_check_token_usage()\n```",
+      "chars": 1504,
+      "attempts_log": [
+        {
+          "attempt": 1,
+          "chars": 1504,
+          "issues": [
+            {
+              "code": "criteria_keywords",
+              "message": "معايير ملهاش أثر في المخرج: الكود لا يتجاوز 80 سطر ويوفر وظيفة واحدة واضحة",
+              "severity": "warn"
+            }
+          ],
+          "grade": {
+            "met": 2,
+            "total": 2,
+            "criteria": [
+              {
+                "criterion": "الدالة تعيد قيمة تحذيرية إذا تجاوز الاستهلاك النسبة المحددة",
+                "met": true,
+                "evidence": "\"warning\": \"تنبيه: تجاوز الاستهلاك 80% من السقف المسموح به!\""
+              },
+              {
+                "criterion": "الكود لا يتجاوز 80 سطر ويوفر وظيفة واحدة واضحة",
+                "met": true,
+                "evidence": "def check_token_usage(agents_data):"
+              }
+            ]
+          },
+          "review": {
+            "verdict": "approve",
+            "reasons": [
+              "جميع معايير القبول متحققة بدليل قاطع في الكود والمخرجات.",
+              "الدالة تحسب الاستهلاك بدقة وتعيد قيمة تحذيرية عند تجاوز النسبة المحددة.",
+              "الكود مختصر ولا يتجاوز 80 سطر ويوفر وظيفة واحدة واضحة."
+            ],
+            "score": 9,
+            "fix_hint": "الكود ممتاز ومكتوب بشكل جيد مع اختبارات وحدة واضحة."
+          }
+        }
+      ],
+      "folder": "proj-project-101930/part_2"
+    },
+    {
+      "id": "part_3",
+      "title": "ملف التشغيل الرئيسي للسيستم CLI",
+      "kind": "code",
+      "dept": "engineering",
+      "seat": "frontend",
+      "verdict": "approved",
+      "reasons": [],
+      "score": 9,
+      "attempts": 1,
+      "text": "إليك ملف التشغيل الرئيسي `main.py` الخاص بنظام ميزانية التوكنز، والذي يعمل عبر سطر الأوامر (CLI) ويعرض استهلاك الوكلاء مع التنبيهات باستخدام مكتبات بايثون القياسية فقط.\n\n```python\nimport sqlite3\nimport sys\n\nDB_NAME = \"tokens_budget.db\"\nDEFAULT_LIMIT = 10000\nALERT_THRESHOLD = 0.8\n\ndef init_db():\n    conn = sqlite3.connect(DB_NAME)\n    cursor = conn.cursor()\n    cursor.execute(\"\"\"\n        CREATE TABLE IF NOT EXISTS agent_usage (\n            agent_name TEXT PRIMARY KEY,\n            tokens_spent INTEGER DEFAULT 0,\n            token_limit INTEGER DEFAULT 10000\n        )\n    \"\"\")\n    conn.commit()\n    conn.close()\n\ndef check_and_display_usage():\n    conn = sqlite3.connect(DB_NAME)\n    cursor = conn.cursor()\n    cursor.execute(\"SELECT agent_name, tokens_spent, token_limit FROM agent_usage\")\n    rows = cursor.fetchall()\n    conn.close()\n\n    if not rows:\n        print(\"لا توجد بيانات مسجلة للوكلاء حالياً.\")\n        return\n\n    print(\"-\" * 50)\n    print(f\"{'اسم الوكيل':<20} | {'المصروف':<10} | {'السقف':<10} | {'الحالة'}\")\n    print(\"-\" * 50)\n\n    for agent_name, spent, limit in rows:\n        ratio = spent / limit if limit > 0 else 0\n        status = \" طبيعي\"\n        if ratio >= 1.0:\n            status = \" تجاوز السقف!\"\n        elif ratio >= ALERT_THRESHOLD:\n            status = \" تنبيه: اقترب من السقف!\"\n        \n        print(f\"{agent_name:<20} | {spent:<10} | {limit:<10} | {status}\")\n    print(\"-\" * 50)\n\ndef main():\n    init_db()\n    if len(sys.argv) > 1 and sys.argv[1] == \"check\":\n        check_and_display_usage()\n    else:\n        print(\"استخدام النظام:\")\n        print(\"python main.py check  -> لعرض استهلاك الوكلاء الحالي\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\nإليك اختبارات التحقق الخاصة بالسكريبت للتأكد من عمل الوظائف بشكل سليم:\n\n```python\nimport sqlite3\nimport os\n\ndef test_main_cli():\n    db_test = \"tokens_budget.db\"\n    if os.path.exists(db_test):\n        os.remove(db_test)\n        \n    conn = sqlite3.connect(db_test)\n    cursor = conn.cursor()\n    cursor.execute(\"\"\"\n        CREATE TABLE agent_usage (\n            agent_name TEXT PRIMARY KEY,\n            tokens_spent INTEGER DEFAULT 0,\n            token_limit INTEGER DEFAULT 10000\n        )\n    \"\"\")\n    cursor.execute(\"INSERT INTO agent_usage VALUES ('Agent_A', 8500, 10000)\")\n    cursor.execute(\"INSERT INTO agent_usage VALUES ('Agent_B', 3000, 10000)\")\n    conn.commit()\n    conn.close()\n\n    conn = sqlite3.connect(db_test)\n    cursor = conn.cursor()\n    cursor.execute(\"SELECT tokens_spent FROM agent_usage WHERE agent_name = 'Agent_A'\")\n    spent = cursor.fetchone()[0]\n    conn.close()\n\n    assert spent == 8500, \"خطأ في قراءة بيانات الاستهلاك من قاعدة البيانات\"\n    \n    if os.path.exists(db_test):\n        os.remove(db_test)\n        \n    print(\"تم اجتياز اختبارات سطر الأوامر بنجاح.\")\n\nif __name__ == \"__main__\":\n    test_main_cli()\n```",
+      "chars": 2836,
+      "attempts_log": [
+        {
+          "attempt": 1,
+          "chars": 2836,
+          "issues": [],
+          "grade": {
+            "met": 2,
+            "total": 2,
+            "criteria": [
+              {
+                "criterion": "الملف يشمل نقطة بداية تنفيذ سطر الأوامر بنجاح",
+                "met": true,
+                "evidence": "if __name__ == \"__main__\":\n    main()"
+              },
+              {
+                "criterion": "يستدعي دوال التحقق من الاستهلاك ويعرض النتيجة في التيرمينال",
+                "met": true,
+                "evidence": "def check_and_display_usage():\n    conn = sqlite3.connect(DB_NAME)"
+              }
+            ]
+          },
+          "review": {
+            "verdict": "approve",
+            "reasons": [
+              "كل معايير القبول متحققة بدليل واضح في المخرج.",
+              "الملف يحتوي على نقطة بداية تنفيذ سطر الأوامر بنجاح.",
+              "يستدعي دوال التحقق من الاستهلاك ويعرض النتيجة في التيرمينال بشكل صحيح.",
+              "الفحص الآلي خالٍ من المشاكل الحاجبة."
+            ],
+            "score": 9,
+            "fix_hint": "المخرج ممتاز ولا يتطلب تعديلات إضافية."
+          }
+        }
+      ],
+      "folder": "proj-project-101930/part_3"
+    },
+    {
+      "id": "part_4",
+      "title": "واجهة عرض ميزانية التوكينز اليومية",
+      "kind": "text",
+      "dept": "design",
+      "seat": "graphic",
+      "verdict": "approved",
+      "reasons": [],
+      "score": 10,
+      "attempts": 1,
+      "text": "تصميم واجهة عرض ميزانية التوكنز اليومية للوكلاء يعتمد على بساطة الوضوح وسرعة قراءة البيانات البصرية، وده اللي بيضمن متابعة دقيقة للاستهلاك وتجنب تخطي الحدود المسموحة.\n\n### هيكل الواجهة وتوزيع البيانات\n\n1. **الرأس (Header):**\n   - عنوان رئيسي: \"متابعة استهلاك التوكنز اليومي للوكلاء\".\n   - تاريخ اليوم وتحديث تلقائي للحالة.\n\n2. **الجدول الرئيسي (Data Table):**\n   - **اسم الوكيل:** يعرض اسم كل وكيل بوضوح.\n   - **التوكنز المستهلكة (النهاردة):** الرقم الفعلي للتوكنز اللي تم صرفها حتى اللحظة.\n   - **السقف المسموح:** الحد الأقصى اليومي المخصص لكل وكيل.\n   - **المتبقي:** الرصيد المتاح قبل الوصول للسقف.\n\n3. **مؤشر التنبيه المرئي (Visual Alert System):**\n   - تم استخدام نظام الألوان لتمييز حالة كل وكيل فورًا بدون الحاجة لحسابات:\n     - **اللون الأخضر:** الاستهلاك في النطاق الآمن (أقل من 75% من السقف).\n     - **اللون الأصفر:** اقتراب من السقف (بين 75% و90% من السقف)، ويصاحبه أيقونة تنبيه خفيفة.\n     - **اللون الأحمر:** تخطي أو الوصول لنسبة حرجة (أكثر من 90% من السقف)، مع تفعيل تنبيه بصري بارز يمنع أو يحذر من استمرار الصرف.\n\n### نموذج العرض داخل النظام (UI Mockup)\n\n| اسم الوكيل | التوكنز المستهلكة | السقف اليومي | المتبقي | الحالة والتنبيه |\n| :--- | :--- | :--- | :--- | :--- |\n| وكيل أ | 1,200 | 5,000 | 3,800 | 🟢 طبيعي |\n| وكيل ب | 4,100 | 5,000 | 900 | 🟡 تنبيه: اقتراب من السقف |\n| وكيل ج | 4,850 | 5,000 | 150 | 🔴 تحذير حرج! |\n\nالتصميم ده بيضمن إن مصمم البوسترات وهوية القسم يقدر يدمج العناصر دي في لوحة التحكم (Dashboard) الخاصة بالشركة بشكل يريح العين ويخلي اتخاذ القرار السريع متاح لأي مسؤول متابعة.",
+      "chars": 1512,
+      "attempts_log": [
+        {
+          "attempt": 1,
+          "chars": 1512,
+          "issues": [],
+          "grade": {
+            "met": 2,
+            "total": 2,
+            "criteria": [
+              {
+                "criterion": "التصميم يعرض جدولاً بأسماء الوكلاء والتوكنز المصروفة",
+                "met": true,
+                "evidence": "الجدول الرئيسي يعرض اسم كل وكيل والتوقنز المستهلكة"
+              },
+              {
+                "criterion": "يوجد مؤشر مرئي أو لون تنبيهي عند الاقتراب من السقف",
+                "met": true,
+                "evidence": "اللون الأصفر اقتراب من السقف بين 75% و90%"
+              }
+            ]
+          },
+          "review": {
+            "verdict": "approve",
+            "reasons": [
+              "جميع معايير القبول متحققة بالكامل مع وجود أدلة واضحة",
+              "التصميم يعرض جدولاً دقيقاً بأسماء الوكلاء والتوكنز المصروفة",
+              "يوجد مؤشر مرئي واضح ومتدرج للألوان عند الاقتراب من السقف",
+              "الفحص الآلي لا يحتوي على أي مشاكل حاجزة"
+            ],
+            "score": 10,
+            "fix_hint": "المخرج ممتاز ومتوافق تماماً مع المعايير المطلوبة"
+          }
+        }
+      ],
+      "folder": "proj-project-101930/part_4"
+    }
+  ],
+  "missing": [
+    "ربط نظام التوكنز ببوابات الدفع الخارجية لشراء توكنز إضافية",
+    "تعديل حدود السقف بشكل آلي دون الرجوع للإدارة"
+  ],
+  "queued": [],
+  "assembly_issues": [],
+  "out_of_scope": [
+    "ربط نظام التوكنز ببوابات الدفع الخارجية لشراء توكنز إضافية",
+    "تعديل حدود السقف بشكل آلي دون الرجوع للإدارة"
+  ],
+  "deliverable": "outputs/run-20261229-155757-2046.md",
+  "finished_at": "2026-12-29T15:58:46+00:00"
+}

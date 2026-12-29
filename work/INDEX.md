@@ -62,6 +62,17 @@
 | تطوير منطق التعديل الجراحي المعزول | proj-project-00f09a/part_1 | windows | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-00f09a/part_1/test_part.py |
 | كتابة اختبار آلي للتحقق من عدم تأثر باقي الملفات | proj-project-00f09a/part_2 | cyber | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-00f09a/part_2/test_part.py |
 
+## proj-project-101930 — ميزانية توكنز ظاهرة: كل وكيل صرف كام النهاردة وتنبيه قبل الس
+
+الطلب: ميزانية توكنز ظاهرة: كل وكيل صرف كام النهاردة وتنبيه قبل السقف.
+
+| الجزء | الفولدر | الوكيل | الحالة | ملفات | اختبار |
+|-------|---------|--------|--------|-------|--------|
+| هيكل قاعدة البيانات لتتبع استهلاك التوكنز | proj-project-101930/part_1 | ai_eng | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-101930/part_1/test_part.py |
+| دالة حساب الاستهلاك وإرسال التنبيهات | proj-project-101930/part_2 | frontend | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-101930/part_2/test_part.py |
+| ملف التشغيل الرئيسي للسيستم CLI | proj-project-101930/part_3 | frontend | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-101930/part_3/test_part.py |
+| واجهة عرض ميزانية التوكينز اليومية | proj-project-101930/part_4 | graphic | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-101930/part_4/test_part.py |
+
 ## proj-project-29df27 — ذاكرة المشاريع: كل طلب جديد يقرا شغل نفس المشروع القديم ويكم
 
 الطلب: ذاكرة المشاريع: كل طلب جديد يقرا شغل نفس المشروع القديم ويكمّل عليه بدل ما يبدأ من الصفر.
