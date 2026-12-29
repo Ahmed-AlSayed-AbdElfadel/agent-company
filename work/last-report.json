@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-29T01:38:57+00:00",
+  "at": "2026-12-29T01:40:59+00:00",
   "sent": true,
-  "message_id": 7,
+  "message_id": 8,
   "why": "",
-  "run_id": "run-20261229-013839-ace2",
-  "status": "design_ready",
-  "text": "شركة الوكلاء — تصميم جاهز 🎨\nالطلب: issue #5: تصميم: برنامج بوستات من ملف الموردين\nالتسليم: https://github.com/Ahmed-AlSayed-AbdElfadel/agent-company/blob/main/work/proj-c-c5cda5/design/design.md\nصور التصميم: 12 صورة في الريبو\nمستني أحمد:\n• تصميم مستني موافقة: عايز برنامج صغير على اللاب بتاعي: أخده ملف أسعار الموردين (C"
+  "run_id": "run-20261229-014041-25bb",
+  "status": "partial",
+  "text": "شركة الوكلاء — جزئي ⚠️\nالطلب: issue #5: تصميم: برنامج بوستات من ملف الموردين\nالأجزاء: 2 مقبول · 0 مرفوض · 0 مؤجل\n• تصميم الشاشة الرئيسية ورفع الملف — 9/10\n• تصميم شاشة مراجعة وتعديل البوستات — 9/10\nالتسليم: https://github.com/Ahmed-AlSayed-AbdElfadel/agent-company/blob/main/outputs/run-20261229-014041-25bb.md"
 }
