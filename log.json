@@ -1,6 +1,20 @@
 {
   "steps": [
     {
+      "id": "step-40e2179d7e",
+      "run_id": "run-20261229-081815-c4f3",
+      "seat_id": "orchestrator",
+      "seat_name": "مدير المشاريع",
+      "role": "يستلم الطلب ويقسّمه",
+      "task": "بيقسّم الطلب لخطة",
+      "tokens": 0,
+      "mode": "live",
+      "model": "",
+      "status": "failed",
+      "started_at": "2026-12-29T08:18:15+00:00",
+      "ended_at": "2026-12-29T08:18:41+00:00"
+    },
+    {
       "id": "step-c57aa2f51b",
       "run_id": "run-20261229-080121-c337",
       "seat_id": "writer",
@@ -2785,20 +2799,6 @@
       "status": "done",
       "started_at": "2026-12-29T03:11:00+00:00",
       "ended_at": "2026-12-29T03:11:12+00:00"
-    },
-    {
-      "id": "step-b8fef71879",
-      "run_id": "run-20261229-030400-d103",
-      "seat_id": "writer",
-      "seat_name": "كاتب المحتوى",
-      "role": "يكتب التسليم",
-      "task": "بيكتب ملخص بسيط",
-      "tokens": 610,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-29T03:04:40+00:00",
-      "ended_at": "2026-12-29T03:04:44+00:00"
     }
   ],
   "candidates": [

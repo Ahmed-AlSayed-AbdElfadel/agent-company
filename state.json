@@ -4,12 +4,12 @@
     "owner": "أحمد",
     "version": "1.0.0",
     "mode": "live",
-    "model": "gemini-3-flash-preview",
+    "model": "gemini-3.5-flash-lite",
     "created_at": "2026-12-27T23:53:25+02:00",
-    "updated_at": "2026-12-29T08:02:42+00:00",
+    "updated_at": "2026-12-29T08:18:41+00:00",
     "usage": {
       "date": "2026-12-29",
-      "runs": 32
+      "runs": 33
     },
     "last_skip": {
       "at": "2026-12-29T04:25:27+00:00",
@@ -60,9 +60,9 @@
   ],
   "totals": {
     "tasks_done": 30,
-    "tasks_failed": 5,
+    "tasks_failed": 6,
     "running": false,
-    "tokens_today": 23922
+    "tokens_today": 0
   },
   "seats": [
     {
@@ -124,10 +124,10 @@
       "status": "idle",
       "task": "",
       "tokens": 49690,
-      "last_summary": "خطة 4 أجزاء: تطوير أداة لتصميم واجهات تفاعلية HTML/CSS/JS جاهزة للاستخدام مع تطبيق بوابات التصريح والاختبارات",
-      "updated_at": "2026-12-29T08:02:42+00:00",
-      "tokens_today": 1685,
-      "model": "gemini-3.5-flash-lite"
+      "last_summary": "وقف: الموديل رجّع JSON غير صالح. جرّب تاني.",
+      "updated_at": "2026-12-29T08:18:41+00:00",
+      "tokens_today": 0,
+      "model": "gemini-3-flash-preview"
     },
     {
       "id": "product",
@@ -141,9 +141,9 @@
       "task": "",
       "tokens": 469,
       "last_summary": "مراجعة 2026-12-27: نقلل توكن المراجعة نفسها",
-      "updated_at": "2026-12-29T08:02:42+00:00",
+      "updated_at": "2026-12-29T08:18:41+00:00",
       "tokens_today": 0,
-      "model": "gemini-3-flash-preview"
+      "model": "gemini-3.5-flash-lite"
     },
     {
       "id": "ui",
@@ -157,8 +157,8 @@
       "task": "",
       "tokens": 2288,
       "last_summary": "هيكلة الواجهة الرئيسية HTML: اتقبل",
-      "updated_at": "2026-12-29T08:02:42+00:00",
-      "tokens_today": 1607,
+      "updated_at": "2026-12-29T08:18:41+00:00",
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -173,9 +173,9 @@
       "task": "",
       "tokens": 4307,
       "last_summary": "وقف: سقف gemini-3.5-flash-lite اليومي خلص. الشركة هتشتغل تاني بكرة.",
-      "updated_at": "2026-12-29T08:02:42+00:00",
+      "updated_at": "2026-12-29T08:18:41+00:00",
       "tokens_today": 0,
-      "model": "gemini-3-flash-preview"
+      "model": "gemini-3.5-flash-lite"
     },
     {
       "id": "graphic",
@@ -189,9 +189,9 @@
       "task": "",
       "tokens": 693,
       "last_summary": "تصميم شاشة مراجعة وتعديل البوستات: اتقبل",
-      "updated_at": "2026-12-29T08:02:42+00:00",
+      "updated_at": "2026-12-29T08:18:41+00:00",
       "tokens_today": 0,
-      "model": "gemini-3-flash-preview"
+      "model": "gemini-3.5-flash-lite"
     },
     {
       "id": "motion",
@@ -205,8 +205,8 @@
       "task": "",
       "tokens": 2334,
       "last_summary": "تنسيق الواجهة CSS: اتقبل",
-      "updated_at": "2026-12-29T08:02:42+00:00",
-      "tokens_today": 1524,
+      "updated_at": "2026-12-29T08:18:41+00:00",
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -221,9 +221,9 @@
       "task": "",
       "tokens": 67095,
       "last_summary": "مولد نصوص تليجرام: اتقبل",
-      "updated_at": "2026-12-29T08:02:42+00:00",
+      "updated_at": "2026-12-29T08:18:41+00:00",
       "tokens_today": 0,
-      "model": "gemini-3-flash-preview"
+      "model": "gemini-3.5-flash-lite"
     },
     {
       "id": "frontend",
@@ -237,9 +237,9 @@
       "task": "",
       "tokens": 31700,
       "last_summary": "شاشة رفع الملف واختيار الـ CSV: اتقبل",
-      "updated_at": "2026-12-29T08:02:42+00:00",
+      "updated_at": "2026-12-29T08:18:41+00:00",
       "tokens_today": 0,
-      "model": "gemini-3-flash-preview"
+      "model": "gemini-3.5-flash-lite"
     },
     {
       "id": "mobile",
@@ -253,9 +253,9 @@
       "task": "",
       "tokens": 10426,
       "last_summary": "شاشة مراجعة المنشورات والتعديل: اتقبل",
-      "updated_at": "2026-12-29T08:02:42+00:00",
+      "updated_at": "2026-12-29T08:18:41+00:00",
       "tokens_today": 0,
-      "model": "gemini-3-flash-preview"
+      "model": "gemini-3.5-flash-lite"
     },
     {
       "id": "devops",
@@ -269,9 +269,9 @@
       "task": "",
       "tokens": 65039,
       "last_summary": "ملف التشغيل الرئيسي سطر الأوامر: اترفض",
-      "updated_at": "2026-12-29T08:02:42+00:00",
+      "updated_at": "2026-12-29T08:18:41+00:00",
       "tokens_today": 0,
-      "model": "gemini-3-flash-preview"
+      "model": "gemini-3.5-flash-lite"
     },
     {
       "id": "data_eng",
@@ -285,9 +285,9 @@
       "task": "",
       "tokens": 28397,
       "last_summary": "نقطة الدخول الرئيسية: اتقبل",
-      "updated_at": "2026-12-29T08:02:42+00:00",
+      "updated_at": "2026-12-29T08:18:41+00:00",
       "tokens_today": 0,
-      "model": "gemini-3-flash-preview"
+      "model": "gemini-3.5-flash-lite"
     },
     {
       "id": "code_review",
@@ -301,8 +301,8 @@
       "task": "",
       "tokens": 101170,
       "last_summary": "2/3 معيار",
-      "updated_at": "2026-12-29T08:02:42+00:00",
-      "tokens_today": 5572,
+      "updated_at": "2026-12-29T08:18:41+00:00",
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -317,9 +317,9 @@
       "task": "",
       "tokens": 141020,
       "last_summary": "reject — 5/10",
-      "updated_at": "2026-12-29T08:02:42+00:00",
-      "tokens_today": 6764,
-      "model": "gemini-3.5-flash-lite"
+      "updated_at": "2026-12-29T08:18:41+00:00",
+      "tokens_today": 0,
+      "model": "gemini-3-flash-preview"
     },
     {
       "id": "qa_tester",
@@ -333,9 +333,9 @@
       "task": "",
       "tokens": 8355,
       "last_summary": "3/3 معيار",
-      "updated_at": "2026-12-29T08:02:42+00:00",
+      "updated_at": "2026-12-29T08:18:41+00:00",
       "tokens_today": 0,
-      "model": "gemini-3-flash-preview"
+      "model": "gemini-3.5-flash-lite"
     },
     {
       "id": "security",
@@ -349,9 +349,9 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T08:02:42+00:00",
+      "updated_at": "2026-12-29T08:18:41+00:00",
       "tokens_today": 0,
-      "model": "gemini-3-flash-preview"
+      "model": "gemini-3.5-flash-lite"
     },
     {
       "id": "pentest",
@@ -365,9 +365,9 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T08:02:42+00:00",
+      "updated_at": "2026-12-29T08:18:41+00:00",
       "tokens_today": 0,
-      "model": "gemini-3-flash-preview"
+      "model": "gemini-3.5-flash-lite"
     },
     {
       "id": "writer",
@@ -381,8 +381,8 @@
       "task": "",
       "tokens": 11434,
       "last_summary": "ملخص",
-      "updated_at": "2026-12-29T08:02:42+00:00",
-      "tokens_today": 452,
+      "updated_at": "2026-12-29T08:18:41+00:00",
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -397,9 +397,9 @@
       "task": "",
       "tokens": 2080,
       "last_summary": "دليل الاستخدام: اتقبل",
-      "updated_at": "2026-12-29T08:02:42+00:00",
+      "updated_at": "2026-12-29T08:18:41+00:00",
       "tokens_today": 0,
-      "model": "gemini-3-flash-preview"
+      "model": "gemini-3.5-flash-lite"
     },
     {
       "id": "ads",
@@ -413,9 +413,9 @@
       "task": "",
       "tokens": 2175,
       "last_summary": "مواصفات الأداة (محاولة 1)",
-      "updated_at": "2026-12-29T08:02:42+00:00",
+      "updated_at": "2026-12-29T08:18:41+00:00",
       "tokens_today": 0,
-      "model": "gemini-3-flash-preview"
+      "model": "gemini-3.5-flash-lite"
     },
     {
       "id": "growth",
@@ -429,9 +429,9 @@
       "task": "",
       "tokens": 1272,
       "last_summary": "محلل نمو: لخّص نفس الطلب في نقاط قصيرة قابلة للتنفيذ: اقترح ٣ مهام أول",
-      "updated_at": "2026-12-29T08:02:42+00:00",
+      "updated_at": "2026-12-29T08:18:41+00:00",
       "tokens_today": 0,
-      "model": "gemini-3-flash-preview"
+      "model": "gemini-3.5-flash-lite"
     },
     {
       "id": "video",
@@ -445,9 +445,9 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T08:02:42+00:00",
+      "updated_at": "2026-12-29T08:18:41+00:00",
       "tokens_today": 0,
-      "model": "gemini-3-flash-preview"
+      "model": "gemini-3.5-flash-lite"
     },
     {
       "id": "audio",
@@ -461,9 +461,9 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T08:02:42+00:00",
+      "updated_at": "2026-12-29T08:18:41+00:00",
       "tokens_today": 0,
-      "model": "gemini-3-flash-preview"
+      "model": "gemini-3.5-flash-lite"
     },
     {
       "id": "photo",
@@ -477,9 +477,9 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T08:02:42+00:00",
+      "updated_at": "2026-12-29T08:18:41+00:00",
       "tokens_today": 0,
-      "model": "gemini-3-flash-preview"
+      "model": "gemini-3.5-flash-lite"
     },
     {
       "id": "ai_eng",
@@ -493,9 +493,9 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T08:02:42+00:00",
+      "updated_at": "2026-12-29T08:18:41+00:00",
       "tokens_today": 0,
-      "model": "gemini-3-flash-preview"
+      "model": "gemini-3.5-flash-lite"
     },
     {
       "id": "analyst",
@@ -509,9 +509,9 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T08:02:42+00:00",
+      "updated_at": "2026-12-29T08:18:41+00:00",
       "tokens_today": 0,
-      "model": "gemini-3-flash-preview"
+      "model": "gemini-3.5-flash-lite"
     },
     {
       "id": "prompt_eng",
@@ -525,9 +525,9 @@
       "task": "",
       "tokens": 3823,
       "last_summary": "مواصفة الأداة (محاولة 2)",
-      "updated_at": "2026-12-29T08:02:42+00:00",
+      "updated_at": "2026-12-29T08:18:41+00:00",
       "tokens_today": 0,
-      "model": "gemini-3-flash-preview"
+      "model": "gemini-3.5-flash-lite"
     },
     {
       "id": "updater",
@@ -541,9 +541,9 @@
       "task": "",
       "tokens": 861,
       "last_summary": "اقترح 3 حاجات (معتمد للمراجعة)",
-      "updated_at": "2026-12-29T08:02:42+00:00",
+      "updated_at": "2026-12-29T08:18:41+00:00",
       "tokens_today": 0,
-      "model": "gemini-3-flash-preview"
+      "model": "gemma-4-26b-a4b-it"
     },
     {
       "id": "researcher",
@@ -557,9 +557,9 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T08:02:42+00:00",
+      "updated_at": "2026-12-29T08:18:41+00:00",
       "tokens_today": 0,
-      "model": "gemini-3-flash-preview"
+      "model": "gemini-3.5-flash-lite"
     },
     {
       "id": "software_eng",
@@ -573,8 +573,8 @@
       "task": "",
       "tokens": 48314,
       "last_summary": "ملف التشغيل الرئيسي من سطر الأوامر: اترفض",
-      "updated_at": "2026-12-29T08:02:42+00:00",
-      "tokens_today": 5054,
+      "updated_at": "2026-12-29T08:18:41+00:00",
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -589,9 +589,9 @@
       "task": "",
       "tokens": 41910,
       "last_summary": "معالج ملفات CSV (محاولة 2)",
-      "updated_at": "2026-12-29T08:02:42+00:00",
+      "updated_at": "2026-12-29T08:18:41+00:00",
       "tokens_today": 0,
-      "model": "gemini-3-flash-preview"
+      "model": "gemini-3.5-flash-lite"
     },
     {
       "id": "android",
@@ -605,8 +605,8 @@
       "task": "",
       "tokens": 45406,
       "last_summary": "منطق التشغيل والتفاعل JS: اتقبل",
-      "updated_at": "2026-12-29T08:02:42+00:00",
-      "tokens_today": 1264,
+      "updated_at": "2026-12-29T08:18:41+00:00",
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -621,9 +621,9 @@
       "task": "",
       "tokens": 19796,
       "last_summary": "محرك صياغة منشورات تليجرام: اترفض",
-      "updated_at": "2026-12-29T08:02:42+00:00",
+      "updated_at": "2026-12-29T08:18:41+00:00",
       "tokens_today": 0,
-      "model": "gemini-3-flash-preview"
+      "model": "gemini-3.5-flash-lite"
     },
     {
       "id": "cyber",
@@ -637,9 +637,9 @@
       "task": "",
       "tokens": 14903,
       "last_summary": "اختبارات الوحدة للتطبيق: اترفض",
-      "updated_at": "2026-12-29T08:02:42+00:00",
+      "updated_at": "2026-12-29T08:18:41+00:00",
       "tokens_today": 0,
-      "model": "gemini-3-flash-preview"
+      "model": "gemini-3.5-flash-lite"
     }
   ],
   "proposals": [
@@ -1056,57 +1056,20 @@
     }
   ],
   "last_run": {
-    "id": "run-20261229-080121-c337",
-    "request": "وكيل تصميم واجهات: يطلع HTML/CSS/JS شغال للشاشات بدل الوصف، ويتراجع بنفس البوابات.",
-    "goal": "تطوير أداة لتصميم واجهات تفاعلية HTML/CSS/JS جاهزة للاستخدام مع تطبيق بوابات التصريح والاختبارات",
-    "status": "partial",
-    "at": "2026-12-29T08:02:42+00:00",
-    "deliverable": "outputs/run-20261229-080121-c337.md",
+    "id": "run-20261229-081815-c4f3",
+    "request": "وكيل أمن: يفحص أي كود قبل النشر من ناحية الأسرار والصلاحيات والمدخلات.",
+    "goal": "",
+    "status": "failed",
+    "at": "2026-12-29T08:18:41+00:00",
+    "deliverable": "",
     "tokens": 0,
-    "error": "",
-    "missing": [
-      "ملف التشغيل الرئيسي من سطر الأوامر",
-      "تطوير لوحة تحكم سحابية كاملة",
-      "ربط الأداة بقواعد بيانات خارجية معقدة دون تأكيد الموردين"
-    ],
-    "parts": [
-      {
-        "title": "هيكلة الواجهة الرئيسية HTML",
-        "verdict": "approved",
-        "score": 10,
-        "attempts": 1,
-        "seat": "ui",
-        "kind": "code"
-      },
-      {
-        "title": "تنسيق الواجهة CSS",
-        "verdict": "approved",
-        "score": 10,
-        "attempts": 1,
-        "seat": "motion",
-        "kind": "code"
-      },
-      {
-        "title": "منطق التشغيل والتفاعل JS",
-        "verdict": "approved",
-        "score": 10,
-        "attempts": 1,
-        "seat": "android",
-        "kind": "code"
-      },
-      {
-        "title": "ملف التشغيل الرئيسي من سطر الأوامر",
-        "verdict": "rejected",
-        "score": 5,
-        "attempts": 3,
-        "seat": "software_eng",
-        "kind": "code"
-      }
-    ]
+    "error": "LLMError: الموديل رجّع JSON غير صالح. جرّب تاني.",
+    "missing": [],
+    "parts": []
   },
-  "server_time": "2026-12-29T08:02:42+00:00",
+  "server_time": "2026-12-29T08:18:41+00:00",
   "settings": {
-    "model": "gemini-3-flash-preview",
+    "model": "gemini-3.5-flash-lite",
     "candidates": 1,
     "caps": {
       "per_request": 6000,
@@ -1115,12 +1078,16 @@
     },
     "daily_review": true,
     "dry_run": false,
-    "updated_at": "2026-12-29T09:46:00+02:00",
-    "updated_by": "إنستنكت (تبديل الموديل بعد نداء حقيقي)",
-    "model_previous": "gemini-3.5-flash-lite"
+    "updated_at": "2026-12-29T10:10:00+02:00",
+    "updated_by": "إنستنكت (رجوع مؤقت: الموديل الجديد وقع الدورة)",
+    "model_previous": "gemini-3-flash-preview"
   },
   "candidates": 1,
   "recent_requests": [
+    {
+      "at": "2026-12-29T08:18:41+00:00",
+      "request": "وكيل أمن: يفحص أي كود قبل النشر من ناحية الأسرار والصلاحيات والمدخلات."
+    },
     {
       "at": "2026-12-29T08:02:42+00:00",
       "request": "وكيل تصميم واجهات: يطلع HTML/CSS/JS شغال للشاشات بدل الوصف، ويتراجع بنفس البوابات."
@@ -1135,10 +1102,6 @@
     },
     {
       "at": "2026-12-29T06:08:09+00:00",
-      "request": "عايز برنامج صغير على اللاب بتاعي: أخده ملف أسعار الموردين (CSV) ويطلع لي بوستات تليجرام جاهزة لكل منتج، وأنا أراجعها قبل النشر.\n\nالمطلوب في الطلب ده دلوقتي: التصميم بس — كل شاشة وكل حالة، عشان أوافق ق"
-    },
-    {
-      "at": "2026-12-29T05:52:45+00:00",
       "request": "عايز برنامج صغير على اللاب بتاعي: أخده ملف أسعار الموردين (CSV) ويطلع لي بوستات تليجرام جاهزة لكل منتج، وأنا أراجعها قبل النشر.\n\nالمطلوب في الطلب ده دلوقتي: التصميم بس — كل شاشة وكل حالة، عشان أوافق ق"
     }
   ]
