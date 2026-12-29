@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
-from . import agents, design as design_mod, gate
+from . import agents, design as design_mod, gate, render as render_mod
 from .seats import DEPARTMENTS, SEAT_BY_ID, SEATS
 from .workspace import WorkSpace
 
@@ -149,8 +149,28 @@ class Company:
         if state.get("status") == "approved":
             return None
         if state.get("status") == "waiting":
+            if state.get("images"):
+                return {"status": "design_ready", "deliverable": state.get("file", ""),
+                        "images": state["images"],
+                        "goal": "بانتظار موافقة أحمد على التصميم",
+                        "missing": ["موافقة أحمد على التصميم قبل البناء"]}
+            # تصميم قديم من غير صور: بنرسمه من المواصفة المحفوظة من غير أي نداء موديل
+            spec_path = self.workspace.root / slug / "design" / "design.spec.json"
+            try:
+                spec = json.loads(spec_path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                spec = {}
+            images, problems = render_mod.render_screens(
+                spec, self.workspace.root / slug / "design" / "screens")
+            if not images or problems:
+                return {"status": "failed",
+                        "error": "التصميم من غير صور: " + " | ".join(problems[:3]),
+                        "missing": problems or ["صور التصميم"]}
+            paths = [f"work/{slug}/design/screens/{img['file']}" for img in images]
+            self.workspace.set_design(slug, {"status": "waiting", "file": state.get("file", ""),
+                                             "screens": len(images), "images": paths})
             return {"status": "design_ready", "deliverable": state.get("file", ""),
-                    "goal": "بانتظار موافقة أحمد على التصميم",
+                    "images": paths, "goal": "بانتظار موافقة أحمد على التصميم",
                     "missing": ["موافقة أحمد على التصميم قبل البناء"]}
         made = self._step(run_id, "ux", "بيصمم الشاشات والحالات",
                           lambda: design_mod.design(self.llm, request))
@@ -162,9 +182,18 @@ class Company:
                     "missing": problems}
         markdown = design_mod.render_markdown(data, request)
         path = self.workspace.write_design(slug, markdown, data)
+        # التصميم لازم يبقى صور حقيقية يشوفها أحمد، مش نص بس
+        images, problems = render_mod.render_screens(
+            data, self.workspace.root / slug / "design" / "screens")
+        if not images or problems:
+            reason = ("التصميم من غير صور: " + " | ".join(problems[:3])) if problems \
+                else "التصميم من غير صور: مفيش ولا صورة اتولدت."
+            return {"status": "failed", "error": reason,
+                    "missing": problems or ["صور التصميم"]}
+        paths = [f"work/{slug}/design/screens/{img['file']}" for img in images]
         self.workspace.set_design(slug, {"status": "waiting", "file": path,
-                                         "screens": len(data.get("screens") or [])})
-        return {"status": "design_ready", "deliverable": path,
+                                         "screens": len(images), "images": paths})
+        return {"status": "design_ready", "deliverable": path, "images": paths,
                 "goal": "التصميم جاهز — مستني موافقة أحمد",
                 "missing": ["موافقة أحمد على التصميم قبل البناء"]}
 
