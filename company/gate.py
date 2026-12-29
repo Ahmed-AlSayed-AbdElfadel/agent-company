@@ -170,6 +170,22 @@ def extract_code(text: str) -> str:
     return "\n\n".join(block for block in blocks if block.strip())
 
 
+GUI_AT_IMPORT = re.compile(
+    r"\bTk\(\)|\bQApplication\(|\.mainloop\(\)|\.exec_\(\)|\bmainloop\(\)")
+
+
+def gui_opens_on_import(code: str) -> bool:
+    """الواجهة بتتفتح وقت الاستيراد؟ (سطر على المستوى الأول بينشئ نافذة أو بيشغّل الحلقة)."""
+    for line in code.splitlines():
+        if not line.strip() or line[:1] in (" ", "\t", "#"):
+            continue
+        if line.strip().startswith(("if ", "def ", "class ", "import ", "from ")):
+            continue
+        if GUI_AT_IMPORT.search(line):
+            return True
+    return False
+
+
 def check_code(part: dict, text: str) -> list[Issue]:
     issues: list[Issue] = []
     code = extract_code(text)
@@ -188,6 +204,13 @@ def check_code(part: dict, text: str) -> list[Issue]:
             tail = (proc.stderr or "").strip().splitlines()[-3:]
             issues.append(Issue("code_syntax", "الكود مش بيكومپايل: " + " / ".join(tail)))
             return issues
+        if gui_opens_on_import(code):
+            issues.append(Issue(
+                "gui_at_import",
+                "الواجهة بتتفتح وقت الاستيراد: نافذة Tk/QApplication أو mainloop على مستوى "
+                "الملف. حطها جوه دالة أو تحت if __name__ == \"__main__\" عشان الكود يبقى "
+                "قابل للاختبار (بيئة الفحص من غير شاشة)."))
+            return issues
         # لو الجزء طالب تشغيل اختبار، بنشغّله فعليًا
         if part.get("run_tests"):
             tests = extract_tests(text)
@@ -198,11 +221,15 @@ def check_code(part: dict, text: str) -> list[Issue]:
             test_path.write_text(
                 "import sys\nsys.path.insert(0, r'%s')\nfrom part import *  # noqa\n%s\n" % (tmp, tests),
                 encoding="utf-8")
+            env = {k: v for k, v in os.environ.items() if k != "DISPLAY"}
+            env["MPLBACKEND"] = "Agg"
             run = subprocess.run([sys.executable, "-m", "pytest", "-q", str(test_path)],
-                                 capture_output=True, text=True, timeout=120, cwd=tmp)
+                                 capture_output=True, text=True, timeout=120, cwd=tmp,
+                                 env=env)
             if run.returncode == 5 or "No module named pytest" in (run.stderr or ""):
                 run = subprocess.run([sys.executable, str(test_path)],
-                                     capture_output=True, text=True, timeout=120, cwd=tmp)
+                                     capture_output=True, text=True, timeout=120, cwd=tmp,
+                                     env=env)
             if run.returncode != 0:
                 tail = ((run.stdout or "") + (run.stderr or "")).strip().splitlines()[-4:]
                 issues.append(Issue("tests_failed", "اختبارات الكود فشلت: " + " / ".join(tail)))
