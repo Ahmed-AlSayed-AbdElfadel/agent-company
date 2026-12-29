@@ -1,6 +1,20 @@
 {
   "steps": [
     {
+      "id": "step-eb21f17171",
+      "run_id": "run-20261229-002521-32fa",
+      "seat_id": "ux",
+      "seat_name": "مصمم تجربة",
+      "role": "رحلة المستخدم",
+      "task": "بيصمم الشاشات والحالات",
+      "tokens": 1044,
+      "mode": "live",
+      "model": "gemini-3.5-flash-lite",
+      "status": "done",
+      "started_at": "2026-12-29T00:25:21+00:00",
+      "ended_at": "2026-12-29T00:25:24+00:00"
+    },
+    {
       "id": "step-01200ccafc",
       "run_id": "run-20261229-001741-7575",
       "seat_id": "reviewer",
