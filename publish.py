@@ -448,11 +448,15 @@ def main() -> int:
                       "deliverable": record.get("deliverable", ""),
                       "finished_at": now_iso()})
     elif backlog_item is not None:
+        # الرفض بسبب سقف الموديل مش فشل بند: يفضل مستني لحد ما الرصيد يرجع
+        why = str(record.get("error") or "")
+        quota_hit = ("سقف" in why) or ("RateLimited" in why) or ("مشغولة" in why)
         # partial = جزء اتقبل وجزء اترفض: البند مش فاشل، بس لسه محتاج شغل
-        backlog_item.update({"status": {"done": "done", "blocked": "in_progress",
-                                        "partial": "in_progress",
-                                        "design_ready": "in_progress"}.get(
-                                            record.get("status"), "failed"),
+        backlog_item.update({"status": ("pending" if quota_hit else
+                                        {"done": "done", "blocked": "in_progress",
+                                         "partial": "in_progress",
+                                         "design_ready": "in_progress"}.get(
+                                             record.get("status"), "failed")),
                              "run_id": record.get("id"),
                              "deliverable": record.get("deliverable", ""),
                              "finished_at": now_iso(),
