@@ -309,6 +309,30 @@ class DesignFirst(Base):
         self.assertTrue(second.get("parts"))
 
 
+class QueuedPart(Base):
+    """السقف خلص لجزء: يتأجل ويتقال، مش يفشّل الشركة ولا يعدّي كإنه تم."""
+
+    def test_quota_queues_one_part_instead_of_failing_the_run(self):
+        from company.pipeline import BudgetHold
+
+        class HalfBlocked(Company):
+            def _run_part_inner(self, run_id, index, part, request, title):
+                if index == 1:
+                    raise BudgetHold("سقف الموظف اليومي خلص")
+                return super()._run_part_inner(run_id, index, part, request, title)
+
+        company = HalfBlocked(_Cfg(), self.store, self.db, FakeLLM(plan=plan_two_parts()),
+                              self.root / "outputs", self.root / "work")
+        record = company.run_sync("اعمل خطة محتوى أسبوع")
+        verdicts = {p["title"]: p["verdict"] for p in record["parts"]}
+        self.assertEqual(verdicts["نقاط التنفيذ"], "queued")
+        self.assertEqual(verdicts["جدول الأسبوع"], "approved")
+        self.assertEqual(record["status"], "partial")
+        self.assertIn("نقاط التنفيذ", record["queued"])
+        text = (self.root / "outputs" / record["deliverable"]).read_text(encoding="utf-8")
+        self.assertIn("اتأجلت", text)
+
+
 class BadPlan(Base):
     def test_plan_without_acceptance_fails_loudly(self):
         bad = {"goal": "خطة", "parts": [
