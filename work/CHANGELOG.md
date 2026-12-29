@@ -66,7 +66,7 @@
 | 2026-12-29T06:30:54+00:00 | proj-c-c5cda5 | post_generator | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
 | 2026-12-29T06:30:54+00:00 | proj-c-c5cda5 | ui_logic | part.md، part.spec.json، part.meta.json | اتكتب (محاولات 1) | عدّى كل البوابات |
 | 2026-12-29T06:30:54+00:00 | proj-c-c5cda5 | main_cli | part.md، part.spec.json، part.meta.json | اتكتب (محاولات 1) | عدّى كل البوابات |
-| 2026-12-29T07:43:58+00:00 | proj-html-css-js-6dbc42 | part_1 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
-| 2026-12-29T07:43:58+00:00 | proj-html-css-js-6dbc42 | part_2 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب واترفض (محاولات 0) | مستني رد وابي |
-| 2026-12-29T07:43:58+00:00 | proj-html-css-js-6dbc42 | part_3 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
-| 2026-12-29T07:43:58+00:00 | proj-html-css-js-6dbc42 | part_4 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
+| 2026-12-29T08:02:41+00:00 | proj-html-css-js-6dbc42 | ui_html | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
+| 2026-12-29T08:02:41+00:00 | proj-html-css-js-6dbc42 | ui_css | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
+| 2026-12-29T08:02:41+00:00 | proj-html-css-js-6dbc42 | ui_js | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
+| 2026-12-29T08:02:41+00:00 | proj-html-css-js-6dbc42 | main_cli | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب واترفض (محاولات 3) | اختبارات الكود فشلت:     ^^^^^^^^^^^^^^^^^^ /   File "/tmp/tmp3p4zw965/part.py", line 2, in <module> /     from processing import process_suppliers / ModuleNotF |
