@@ -52,6 +52,21 @@ SEATS = [
      "kind": "agent", "hired": True, "duty": "يجهّز التشغيل والنشر والمتابعة."},
     {"id": "data_eng", "name": "مهندس بيانات", "role": "خطوط البيانات", "dept": "engineering",
      "kind": "agent", "hired": True, "duty": "ينقل البيانات ويجهّزها للتحليل."},
+    {"id": "software_eng", "name": "مهندس سوفتوير", "role": "تصميم وبناء البرامج",
+     "dept": "engineering", "kind": "agent", "hired": True,
+     "duty": "يصمم ويبني البرامج من الصفر، ويقسّمها لملفات صغيرة كل ملف ليه وظيفة."},
+    {"id": "app_eng", "name": "مهندس تطبيقات", "role": "تطبيقات سطح المكتب",
+     "dept": "engineering", "kind": "agent", "hired": True,
+     "duty": "يبني تطبيقات ويندوز وسطح المكتب اللي بتشتغل على جهاز أحمد."},
+    {"id": "android", "name": "مهندس أندرويد", "role": "تطبيقات أندرويد",
+     "dept": "engineering", "kind": "agent", "hired": True,
+     "duty": "يبني تطبيقات أندرويد وملفات APK."},
+    {"id": "windows", "name": "مهندس ويندوز", "role": "برامج ويندوز",
+     "dept": "engineering", "kind": "agent", "hired": True,
+     "duty": "يجهّز برامج ويندوز: التشغيل، الحزم، والتعامل مع الجهاز."},
+    {"id": "cyber", "name": "محلل أمن سيبراني", "role": "حماية الأنظمة",
+     "dept": "qa", "kind": "agent", "hired": True,
+     "duty": "يراجع أي كود أو نشر من ناحية الأسرار والصلاحيات والثغرات قبل ما يطلع."},
     {"id": "code_review", "name": "مراجع كود", "role": "مراجعة الكود", "dept": "engineering",
      "kind": "agent", "hired": True, "duty": "يراجع الكود قبل ما يدخل الشركة."},
 
@@ -103,4 +118,4 @@ SEATS = [
 
 SEAT_BY_ID = {s["id"]: s for s in SEATS}
 ACTIVE_SEATS = [s["id"] for s in SEATS if s.get("hired") and s["kind"] == "agent"]
-assert len(SEATS) == 31, len(SEATS)
+assert len(SEATS) == 36, len(SEATS)
