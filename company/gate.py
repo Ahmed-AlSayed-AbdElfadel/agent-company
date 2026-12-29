@@ -105,6 +105,8 @@ def check_generic(part: dict, text: str) -> list[Issue]:
         issues.append(Issue("language", "الجزء مطلوب بالعربي والمخرج مش عربي."))
     if lang == "en" and _arabic_ratio(body) > 0.35:
         issues.append(Issue("language", "الجزء مطلوب بالإنجليزي والمخرج عربي."))
+    for name in find_secrets(body):
+        issues.append(Issue("secret", f"فيه سر ظاهر في المخرج ({name}) — ممنوع يتحفظ في الريبو."))
     # نفس السطر متكرر كتير = حشو
     lines = _lines(body)
     if len(lines) >= 8:
@@ -234,6 +236,37 @@ def check_shop_post(part: dict, text: str) -> list[Issue]:
     if len(_lines(body)) > 14:
         issues.append(Issue("too_long", "البوست طويل عن اللازم — خليه يتركب في شاشة واحدة."))
     return issues
+
+
+# ------------------------------------------------------------------ أسرار ومفاتيح
+
+SECRETS = (
+    ("github_token", re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}")),
+    ("github_pat", re.compile(r"\bgithub_pat_[A-Za-z0-9_]{20,}")),
+    ("google_key", re.compile(r"\bAIza[0-9A-Za-z_\-]{30,}")),
+    ("openai_key", re.compile(r"\bsk-[A-Za-z0-9]{20,}")),
+    ("slack_token", re.compile(r"\bxox[baprs]-[A-Za-z0-9-]{10,}")),
+    ("private_key", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
+    ("bearer", re.compile(r"\bBearer\s+[A-Za-z0-9._\-]{25,}")),
+    ("api_key", re.compile(r"(?i)\b(api[_-]?key|secret|token|password)\s*[:=]\s*[\"']?[A-Za-z0-9_\-]{16,}")),
+    ("eg_phone", re.compile(r"(?:\+?20)?01[0125][0-9]{8}\b")),
+)
+
+
+def find_secrets(text: str) -> list[str]:
+    """أسماء أي أسرار ظاهرة في النص — عشان محدش يرفع مفتاح على الريبو."""
+    found = []
+    for name, pattern in SECRETS:
+        if pattern.search(text or ""):
+            found.append(name)
+    return found
+
+
+def redact(text: str) -> str:
+    out = text or ""
+    for name, pattern in SECRETS:
+        out = pattern.sub("«محذوف: " + name + "»", out)
+    return out
 
 
 CHECKERS = {
