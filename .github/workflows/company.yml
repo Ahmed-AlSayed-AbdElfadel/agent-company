@@ -126,7 +126,7 @@ jobs:
           ISSUE=$(python3 -c 'import json;print(json.load(open("data/run-summary.json")).get("issue") or "")')
           if [ -z "$DELIV" ]; then echo "مفيش تسليم في الدورة دي"; exit 0; fi
           git fetch origin main --depth=1 || true
-          if git cat-file -e "origin/main:$DELIV" 2>/dev/null; then
+          if git cat-file -e "FETCH_HEAD:$DELIV" 2>/dev/null || git cat-file -e "origin/main:$DELIV" 2>/dev/null; then
             echo "التسليم مرفوع على main: $DELIV"
             exit 0
           fi
