@@ -41,3 +41,7 @@
 | 2026-12-29T03:46:16+00:00 | proj-c-c5cda5 | part_parser | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 2) | عدّى كل البوابات |
 | 2026-12-29T03:46:16+00:00 | proj-c-c5cda5 | part_generator | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب واترفض (محاولات 3) | الجزء مطلوب بالإنجليزي والمخرج عربي. |
 | 2026-12-29T03:46:16+00:00 | proj-c-c5cda5 | part_ui | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب واترفض (محاولات 3) | المعيار اللي فشل: يحتوي على أزرار التخطي والاعتماد والنشر |
+| 2026-12-29T04:29:46+00:00 | proj-c-c5cda5 | main_cli | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب واترفض (محاولات 3) | الجزء مطلوب بالعربي والمخرج مش عربي. |
+| 2026-12-29T04:29:46+00:00 | proj-c-c5cda5 | csv_parser | part.md، part.spec.json، part.meta.json | اتكتب واترفض (محاولات 3) | الجزء مطلوب بالعربي والمخرج مش عربي. |
+| 2026-12-29T04:29:46+00:00 | proj-c-c5cda5 | telegram_formatter | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
+| 2026-12-29T04:29:46+00:00 | proj-c-c5cda5 | review_logic | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب واترفض (محاولات 3) | الجزء مطلوب بالعربي والمخرج مش عربي. |

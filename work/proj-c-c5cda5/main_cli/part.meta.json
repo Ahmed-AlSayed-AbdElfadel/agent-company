@@ -1,0 +1,12 @@
+{
+  "seat": "devops",
+  "verdict": "rejected",
+  "attempts": 3,
+  "score": 0,
+  "reasons": [
+    "الجزء مطلوب بالعربي والمخرج مش عربي.",
+    "اختبارات الكود فشلت:     ^^^^^^^^^^^^^^^^^^ /   File \"/tmp/tmp59n9rd_y/part.py\", line 61, in <module> /     import main / ModuleNotFoundError: No module named 'main'"
+  ],
+  "kind": "code",
+  "updated_at": "2026-12-29T04:29:46+00:00"
+}
