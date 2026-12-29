@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import html
+import re
 import shutil
 import struct
 import subprocess
@@ -23,7 +24,7 @@ BROWSERS = (
     ("chromium-browser", ["--headless", "--disable-gpu", "--no-sandbox", "--hide-scrollbars"]),
 )
 
-VERSION = 2
+VERSION = 3
 
 PHONE = (390, 844)
 DESKTOP = (1280, 860)
@@ -101,13 +102,37 @@ th{color:#6b7290;font-size:12px;background:#fafbff}
 .dot{width:22px;height:22px;border-radius:50%;flex:0 0 auto}
 .dot.err{background:#e05a5a}.dot.ok{background:#25a97a}.dot.load{background:#8f9bd6}
 .ghostbox{width:64px;height:64px;border-radius:18px;border:2px dashed #c3c9e6;background:#f7f9ff}
+.split{display:flex;gap:12px;align-items:flex-start}
+.col-side{flex:0 0 220px}
+.col-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 11px;
+    border-radius:9px;font-size:13px;color:#2a3050}
+.li.on{background:#eef0ff;font-weight:600;color:#3b2f6b}
+.li .p{color:#6b7290;font-size:12px}
+.ed{border:1px solid #d7dcf0;border-radius:10px;padding:12px;font-size:13px;line-height:1.95;
+    background:#fff;white-space:pre-line}
+.prev{background:#eaf6ff;border:1px solid #cfe8ff;border-radius:12px;padding:12px;
+      font-size:13px;line-height:1.9;white-space:pre-line}
+.col-main .card{flex:0 0 auto}
+@media (min-width:641px){.col-main .row .btn{width:auto;min-width:140px}}
+.tgname{font-size:12px;color:#2b6ca3;font-weight:700;margin-bottom:6px}
 @media (max-width:640px){
   .side{display:none}
   .main{padding:12px;gap:10px}
   .head{flex-direction:column;align-items:stretch}
   .head h1{font-size:17px}
   .head .sub{font-size:11px}
-  .head .row .btn{width:100%}
+  .head .row{flex-direction:row;gap:8px}
+  .head .row .btn{width:auto;flex:1}
+  .ed{max-height:100px;overflow:hidden;
+      -webkit-mask-image:linear-gradient(#000 78%,transparent);
+      mask-image:linear-gradient(#000 78%,transparent)}
+  .prev{max-height:124px;overflow:hidden;
+      -webkit-mask-image:linear-gradient(#000 80%,transparent);
+      mask-image:linear-gradient(#000 80%,transparent)}
+  .col-side .card{max-height:206px;overflow:hidden}
+  .row .btn{width:auto;flex:1}
+  .main{gap:8px}
   .btn{width:100%;padding:12px 14px}
   .row{gap:8px}
   .drop{min-height:150px;padding:14px}
@@ -116,6 +141,8 @@ th{color:#6b7290;font-size:12px;background:#fafbff}
   .top{padding:12px 14px}
   .brand{font-size:14px}
   .crumb{display:none}
+  .split{flex-direction:column}
+  .col-side{flex:1 1 auto;width:100%}
 }
 """
 
@@ -128,77 +155,180 @@ def _state_key(state: str) -> str:
     return "normal"
 
 
+def _clean(text: str) -> str:
+    """نشيل الأقواس الإنجليزية اللي بتيجي من المواصفة عشان الشاشة تبقى عربي."""
+    out = re.sub(r"\s*[\(\（][^\)\）]*[\)\）]", "", str(text))
+    out = re.sub(r"\s{2,}", " ", out).strip(" -—·")
+    return out or str(text)
+
+
+def _kind(element: str) -> str:
+    low = str(element).strip()
+    if low.startswith(("زر", "زرار", "button")):
+        return "button"
+    if any(w in low for w in ("شريط", "تقدم", "progress")):
+        return "progress"
+    if any(w in low for w in ("رسالة خطأ", "خطأ", "فشل", "error")):
+        return "error"
+    if any(w in low for w in ("رسالة نجاح", "نجاح", "اكتمال", "success")):
+        return "success"
+    if any(w in low for w in ("سحب", "إفلات", "drop")):
+        return "drop"
+    if any(w in low for w in ("منطقة نص", "محرر", "تحرير", "كتابة", "نص بوست", "textarea")):
+        return "editor"
+    if any(w in low for w in ("معاينة", "preview")):
+        return "preview"
+    if any(w in low for w in ("قائمة", "قايمة", "جدول", "منتجات", "list", "table")):
+        return "list"
+    if any(w in low for w in ("خانة", "إدخال", "بحث", "input")):
+        return "input"
+    return "text"
+
+
+POST_TEXT = ("TS — شنطة كتف جلد طبيعي\n"
+             "المقاس: ٣٠×٢٠ سم · اللون: أسود\n"
+             "السعر: 450 ج.م\n"
+             "الكود: TS-1042\n"
+             "متاحة للطلب — التوصيل خلال ٣ أيام.")
+
+
 def _control(element: str) -> str:
-    text = html.escape(str(element))
-    low = str(element)
-    if any(w in low for w in ("منطقة", "سحب", "إفلات", "drop")):
+    text = html.escape(_clean(element))
+    kind = _kind(element)
+    if kind == "editor":
+        return (f'<div class="card"><div style="font-size:12px;color:#6b7290;'
+                f'margin-bottom:8px">{text}</div>'
+                f'<div class="ed">{html.escape(POST_TEXT)}</div>'
+                f'<div style="font-size:11px;color:#8b93b0;margin-top:8px">'
+                f'عدّل النص قبل النشر — الحفظ تلقائي</div></div>')
+    if kind == "preview":
+        return ('<div class="card" style="padding:0;overflow:hidden">'
+                '<div class="prev" style="border:0;border-radius:0">'
+                '<div class="tgname">تليجرام · قناة الشركة</div>'
+                f'{html.escape(POST_TEXT)}</div></div>')
+    if kind == "drop":
         return (f'<div class="drop"><div class="doc"></div>'
                 f'<div style="font-size:14px;font-weight:600">{text}</div>'
                 f'<div class="hint">اسحب الملف هنا أو اضغط للاختيار · CSV حتى ٥ ميجا</div>'
                 f'<button class="btn">اختر ملف</button></div>')
-    if any(w in low for w in ("شريط", "تقدم", "progress")):
-        return f'<div class="card"><div style="font-size:12px;color:#6b7290;margin-bottom:8px">{text} — 62%</div><div class="bar"><i></i></div></div>'
-    if any(w in low for w in ("رسالة خطأ", "خطأ")):
+    if kind == "progress":
+        return (f'<div class="card"><div style="font-size:12px;color:#6b7290;'
+                f'margin-bottom:8px">{text} — 62% · ٤٨٠ من ٧٧٤ سطر</div>'
+                f'<div class="bar"><i></i></div></div>')
+    if kind == "error":
         return f'<div class="alert err"><span class="dot err"></span><span>{text}</span></div>'
-    if any(w in low for w in ("رسالة نجاح", "نجاح")):
+    if kind == "success":
         return f'<div class="alert ok"><span class="dot ok"></span><span>{text}</span></div>'
-    if any(w in low for w in ("جدول", "قائمة", "قايمة", "منتجات", "table")):
+    if kind == "list":
         rows = "".join(
-            f"<tr><td>{name}</td><td>{code}</td><td>{price}</td>"
-            f"<td><span class='pill{' warn' if status != 'جاهز' else ''}'>{status}</span></td></tr>"
-            for name, code, price, status in SAMPLE_ROWS)
-        return ("<div class='card'><table><thead><tr><th>المنتج</th><th>الكود</th>"
-                f"<th>السعر</th><th>الحالة</th></tr></thead><tbody>{rows}</tbody></table></div>")
-    if any(w in low for w in ("معاينة", "preview", "بوست", "نص")):
-        return ("<div class='card' style='background:#f7f9ff'>"
-                "<div style='font-size:12px;color:#6b7290;margin-bottom:6px'>معاينة البوست</div>"
-                "<div style='font-size:13px;line-height:1.9'>TS — شنطة كتف جلد طبيعي<br>"
-                "المقاس: ٣٠×٢٠ سم · اللون: أسود<br>السعر: 450 ج.م<br>الكود: TS-1042<br>"
-                "متاحة للطلب، والتوصيل خلال ٣ أيام.</div></div>")
-    if any(w in low for w in ("خانة", "إدخال", "بحث", "input")):
-        return f'<input placeholder="{text}" style="border:1px solid #d7dcf0;border-radius:10px;padding:11px 14px;font-size:14px;font-family:inherit;width:100%" />'
-    if any(w in low for w in ("زر", "زرار", "button", "اعتماد", "تعديل", "تخطي", "نشر")):
-        ghost = " ghost" if any(w in low for w in ("تخطي", "إلغاء", "رجوع", "تعديل")) else ""
+            f'<div class="li{" on" if i == 0 else ""}"><span>{html.escape(name)}</span>'
+            f'<span class="p">{html.escape(price)}</span></div>'
+            for i, (name, _code, price, _st) in enumerate(SAMPLE_ROWS))
+        return (f'<div class="card"><div style="font-size:12px;color:#6b7290;'
+                f'margin-bottom:6px">{text} · ٤</div>{rows}</div>')
+    if kind == "input":
+        return (f'<input placeholder="{text}" style="border:1px solid #d7dcf0;'
+                f'border-radius:10px;padding:11px 14px;font-size:14px;'
+                f'font-family:inherit;width:100%" />')
+    if kind == "button":
+        ghost = " ghost" if any(w in str(element) for w in
+                                ("تخطي", "إلغاء", "رجوع", "تعديل", "اختيار")) else ""
         return f'<button class="btn{ghost}">{text}</button>'
-    if any(w in low for w in ("قايمة", "جانب", "side")):
-        return ""
     return f'<div class="mini"><b>{text}</b><span style="color:#6b7290">جاهز للاستخدام</span></div>'
 
 
+def _stack(elements: list) -> str:
+    """الأزرار اللي ورا بعض تتحط في صف واحد، والباقي عناصر عادية."""
+    out, buttons = [], []
+    for element in elements:
+        if _kind(element) == "button":
+            buttons.append(element)
+            continue
+        if buttons:
+            out.append('<div class="row">' + "".join(_control(b) for b in buttons) + '</div>')
+            buttons = []
+        out.append(_control(element))
+    if buttons:
+        out.append('<div class="row">' + "".join(_control(b) for b in buttons) + '</div>')
+    return "".join(out)
+
+
+def _layout(elements: list, kinds: list) -> str:
+    """العناصر الجانبية (قايمة) تبقى عمود، والباقي المحتوى الأساسي."""
+    sides = [e for e in elements if _kind(e) == "list"]
+    rest = [e for e in elements if _kind(e) != "list"]
+    if sides and rest:
+        return ('<div class="split">'
+                f'<div class="col-side">{"".join(_control(e) for e in sides)}</div>'
+                f'<div class="col-main">{_stack(rest)}</div></div>')
+    return _stack(elements)
+
+
 def _body(state_key: str, screen: dict) -> str:
-    elements = screen.get("elements") or []
-    controls = "".join(_control(item) for item in elements)
-    if state_key == "empty":
-        return ('<div class="empty"><div class="ghostbox"></div>'
-                '<div style="font-size:16px;font-weight:700">مفيش حاجة هنا لسه</div>'
-                '<div style="font-size:13px">ابدأ بإضافة أول عنصر، وكل اللي تضيفه هيظهر هنا.</div>'
-                '<button class="btn">أضف أول عنصر</button></div>')
+    elements = list(screen.get("elements") or [])
+    kinds = [(e, _kind(e)) for e in elements]
+
+    def pick(allow):
+        return [e for e, k in kinds if k in allow]
+
     if state_key == "loading":
-        skeletons = "".join(
-            f'<div class="card"><div class="sk" style="width:{w}%"></div>'
-            f'<div class="sk" style="width:40%;margin-top:8px;height:10px"></div></div>'
-            for w in (70, 85, 60))
         return ('<div class="card" style="display:flex;align-items:center;gap:10px">'
-                '<span class="dot load"></span><span style="font-size:13px">بنجهّز البيانات…</span></div>'
-                + skeletons)
+                '<span class="dot load"></span>'
+                '<span style="font-size:13px">بنجهّز البيانات…</span></div>'
+                '<div class="card"><div class="sk" style="width:78%"></div>'
+                '<div class="sk" style="width:92%;margin-top:9px"></div>'
+                '<div class="sk" style="width:64%;margin-top:9px"></div>'
+                '<div class="sk" style="width:86%;margin-top:9px"></div></div>')
+
+    if state_key == "empty":
+        keep = pick({"drop", "input", "editor", "button"})
+        if any(k == "drop" for _e, k in kinds):
+            keep = [e for e in keep if _kind(e) != "button"]
+        body = "".join(_control(e) for e in keep)
+        if any(k == "list" for _e, k in kinds):
+            body += ('<div class="empty"><div class="ghostbox"></div>'
+                     '<div style="font-size:16px;font-weight:700">مفيش حاجة هنا لسه</div>'
+                     '<div style="font-size:13px">ارفع ملف الموردين الأول وكل اللي '
+                     'هيظهر هنا على طول.</div></div>')
+        return body
+
     if state_key == "error":
-        return ('<div class="alert err"><span class="dot err"></span>'
-                '<span>حصلت مشكلة وإحنا بنجيب البيانات. اتأكد من الاتصال وجرّب تاني.</span>'
-                '<button class="btn ghost" style="margin-inline-start:auto">جرّب تاني</button></div>'
-                + controls)
+        alert = ('<div class="alert err"><span class="dot err"></span>'
+                 '<span>الملف فيه ٣ سطور مش مفهومة. صلّحهم وجرّب تاني.</span>'
+                 '<button class="btn ghost" style="margin-inline-start:auto">'
+                 'جرّب تاني</button></div>')
+        return alert + "".join(_control(e) for e in pick({"drop", "input", "editor"}))
+
     if state_key == "success":
-        return ('<div class="alert ok"><span class="dot ok"></span>'
-                '<span>تم بنجاح. كل حاجة اتحدثت وهيظهر هنا على طول.</span></div>' + controls)
-    return controls
+        alert = ('<div class="alert ok"><span class="dot ok"></span>'
+                 '<span>تم — اتقرأ ٧٧٤ سطر و٤ منتجات جديدة اتضافت.</span></div>')
+        return alert + _layout(pick({"list", "preview", "editor", "button"}), kinds)
+
+    keep = [e for e, k in kinds if k not in ("error", "success", "progress")]
+    if any(k == "drop" for _e, k in kinds):
+        keep = [e for e in keep if _kind(e) != "button"]
+    return _layout(keep, kinds)
+
+
+def _actions(state_key: str) -> str:
+    if state_key == "normal":
+        return ('<div style="margin-inline-start:auto" class="row">'
+                '<button class="btn ghost">إعدادات</button><button class="btn">حفظ</button></div>')
+    if state_key == "success":
+        return ('<div style="margin-inline-start:auto" class="row">'
+                '<button class="btn">التالي</button></div>')
+    if state_key == "error":
+        return '<div style="margin-inline-start:auto" class="row"></div>' 
+    return '<div style="margin-inline-start:auto" class="row"></div>'
 
 
 def screen_html(screen: dict, state: str, siblings: list[str], app_name: str) -> str:
-    name = html.escape(str(screen.get("name") or "شاشة"))
-    purpose = html.escape(str(screen.get("purpose") or ""))
+    name = html.escape(_clean(str(screen.get("name") or "شاشة")))
+    purpose = html.escape(_clean(str(screen.get("purpose") or "")))
     key = _state_key(state)
     nav = "".join(
         f'<div class="item{" on" if item == str(screen.get("name")) else ""}">{html.escape(item)}</div>'
-        for item in siblings)
+        for item in (_clean(x) for x in siblings))
     return f"""<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <title>{name} — {html.escape(state)}</title><style>{STYLE}</style></head><body>
 <div class="app">
@@ -208,8 +338,7 @@ def screen_html(screen: dict, state: str, siblings: list[str], app_name: str) ->
     <div class="side">{nav}</div>
     <div class="main">
       <div class="head"><div><h1>{name}</h1><div class="sub">{purpose}</div></div>
-        <div style="margin-inline-start:auto" class="row">
-          <button class="btn ghost">إعدادات</button><button class="btn">حفظ</button></div></div>
+        {_actions(key)}</div>
       {_body(key, screen)}
       <div class="foot">تصميم قبل البناء — {html.escape(state)}</div>
     </div>
