@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""تشغيل الشركة مرة واحدة — ده اللي جيت هب أكشنز بينده عليه كل ٥ دقايق.
+"""تشغيل الشركة مرة واحدة — ده اللي جيت هب أكشنز بينده عليه.
 
-بياخد أول مهمة حالتها pending من tasks.json، بيشغّل الشركة عليها، وبعدين بيكتب
-state.json وlog.json اللي صفحة المكتب بتقراهم. لو مفيش مفتاح، أو مفيش مهمة،
-أو الكوتة اليومية خلصت، بيقفل من غير ما يغيّر حاجة.
+    python3 publish.py              # تشغيل عادي
+    python3 publish.py --selfcheck  # اختبارات الشركة على نفسها (من غير مفتاح)
+    MODE=review python3 publish.py  # المراجعة اليومية
 
-    python3 publish.py            # اللي الأكشنز بتعمله
-    DEMO=1 python3 publish.py     # تجربة من غير مفتاح (بتعمل حالة عرض)
+الطلب بييجي من مكانين:
+1) Issue مفتوح في الريبو من صاحب الريبو (ده اللي بيخلي أحمد أو إنستنكت يبعتوا طلب
+   من غير ما حد يعدّل ملفات بإيده).
+2) tasks.json لو فيه مهمة pending.
+
+القاعدة: مفيش تشغيل بيرجع «نجاح» وهو معملش حاجة. أي حالة مش متوقعة بترجع كود خطأ.
 """
 from __future__ import annotations
 
@@ -15,7 +19,9 @@ import os
 import sys
 import time
 import traceback
-from datetime import datetime
+import urllib.error
+import urllib.request
+from datetime import datetime, timedelta
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
@@ -32,25 +38,21 @@ from company import settings as settings_mod  # noqa: E402
 STATE = BASE / "state.json"
 LOG = BASE / "log.json"
 TASKS = BASE / "tasks.json"
+SETTINGS = BASE / "settings.json"
 DB_PATH = BASE / "data" / "company.db"
 OUTPUTS = BASE / "outputs"
+WORK = BASE / "work"
 
-RUNS_PER_DAY = int(os.environ.get("RUNS_PER_DAY", "48") or "48")
+RUNS_PER_DAY = int(os.environ.get("RUNS_PER_DAY", "24") or "24")
 RUN_TIMEOUT = int(os.environ.get("RUN_TIMEOUT", "240") or "240")
+STALE_MINUTES = 20
 LOG_KEEP = 200
-SETTINGS = BASE / "settings.json"
+TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
+REPO = os.environ.get("GITHUB_REPOSITORY", "Ahmed-AlSayed-AbdElfadel/agent-company").strip()
+BRANCH = os.environ.get("GITHUB_REF_NAME", "main").strip() or "main"
 
-def load_settings() -> dict:
-    """الإعدادات اللي لوحة التحكم بتكتبها. أي قيمة ناقصة بترجع للافتراضي."""
-    return settings_mod.load(SETTINGS)
 
-def settings_caps(data: dict) -> dict:
-    return settings_mod.caps(data)
-
-def apply_settings(cfg: Config, data: dict) -> None:
-    """الموديل والحدود وعدد المرشحين بيتطبقوا على الإعدادات قبل أي شغل."""
-    settings_mod.apply(cfg, data)
-
+# ------------------------------------------------------------------ أدوات صغيرة
 
 def now_iso() -> str:
     return datetime.now().astimezone().replace(microsecond=0).isoformat()
@@ -58,6 +60,10 @@ def now_iso() -> str:
 
 def today() -> str:
     return datetime.now().astimezone().date().isoformat()
+
+
+def say(message: str) -> None:
+    print(f"[{datetime.now().strftime('%H:%M:%S')}] {message}", flush=True)
 
 
 def load_json(path: Path, default):
@@ -68,13 +74,79 @@ def load_json(path: Path, default):
 
 
 def write_json(path: Path, data) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     tmp.replace(path)
 
 
+# ------------------------------------------------------------------ جيت هب
+
+def gh(path: str, method: str = "GET", payload: dict | None = None):
+    if not TOKEN:
+        return None
+    url = f"https://api.github.com/repos/{REPO}{path}"
+    data = json.dumps(payload).encode("utf-8") if payload is not None else None
+    request = urllib.request.Request(url, data=data, method=method, headers={
+        "Authorization": f"Bearer {TOKEN}",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "Content-Type": "application/json",
+        "User-Agent": "agent-company",
+    })
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            body = response.read().decode("utf-8")
+            return json.loads(body) if body.strip() else {}
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", "replace")[:300]
+        say(f"جيت هب رجّع {exc.code} على {method} {path}: {detail}")
+        return None
+    except (urllib.error.URLError, TimeoutError) as exc:
+        say(f"مفيش اتصال بجيت هب: {exc}")
+        return None
+
+
+ALLOWED = {"OWNER", "MEMBER", "COLLABORATOR"}
+
+
+def open_requests() -> list[dict]:
+    """الطلبات المفتوحة اللي ليها حق تتنفّذ: من صاحب الريبو أو متعاون بس."""
+    issues = gh("/issues?state=open&per_page=30&sort=created&direction=asc")
+    if not isinstance(issues, list):
+        return []
+    out = []
+    for issue in issues:
+        if "pull_request" in issue:
+            continue
+        if (issue.get("author_association") or "") not in ALLOWED:
+            say(f"issue #{issue.get('number')} مش من صاحب الريبو — مش هتنفّذ.")
+            continue
+        body = (issue.get("body") or "").strip()
+        if not body:
+            continue
+        out.append({"number": issue["number"], "title": (issue.get("title") or "")[:120],
+                    "request": body[:6000], "author": (issue.get("user") or {}).get("login", "")})
+    return out
+
+
+def comment_issue(number: int, body: str) -> None:
+    gh(f"/issues/{number}/comments", "POST", {"body": body[:60000]})
+
+
+def close_issue(number: int, note: str = "") -> None:
+    gh(f"/issues/{number}", "PATCH", {"state": "closed", "state_reason": "completed"})
+    if note:
+        say(f"issue #{number} اتقفل: {note}")
+
+
+def blob_url(name: str) -> str:
+    return f"https://github.com/{REPO}/blob/{BRANCH}/outputs/{name}"
+
+
+# ------------------------------------------------------------------ حالة الشركة
+
 def payload(cfg: Config, store: StateStore, db: DB) -> dict:
-    """نفس الشكل اللي السيرفر المحلي بيبعته، عشان الصفحة تبقى واحدة في الحالتين."""
     state = store.snapshot()
     by_seat = db.tokens_by_seat_today()
     for seat in state.get("seats", []):
@@ -84,131 +156,189 @@ def payload(cfg: Config, store: StateStore, db: DB) -> dict:
     totals["tokens_today"] = db.tokens_today()
     totals["running"] = False
     state["server_time"] = now_iso()
-    state["settings"] = load_settings()
-    state["candidates"] = int(getattr(cfg, "candidates", 3) or 3)
+    state["settings"] = settings_mod.load(SETTINGS)
+    state["candidates"] = 1
     return state
 
 
-CANDIDATE_KEEP = 60
-CANDIDATE_TEXT = 4000
-
-
-def trim_candidates(items: list[dict]) -> list[dict]:
-    out = []
-    for item in items:
-        row = dict(item)
-        row["output"] = (row.get("output") or "")[:CANDIDATE_TEXT]
-        out.append(row)
-    return out
-
-
 def merged_log(state: dict, db: DB) -> dict:
-    """السجل بيكمل من تشغيل للتشغيل، لأن قاعدة البيانات نفسها مش بترفع مع الريبو."""
     fresh = db.recent_steps(LOG_KEEP)
     known = {step.get("id") for step in fresh}
     old = load_json(LOG, {}) or {}
     steps = fresh + [s for s in (old.get("steps") or []) if s.get("id") not in known]
-    fresh_cands = db.recent_candidates(CANDIDATE_KEEP)
+    fresh_cands = db.recent_candidates(60)
     known_cands = {c.get("id") for c in fresh_cands}
     old_cands = [c for c in (old.get("candidates") or []) if c.get("id") not in known_cands]
-    return {
-        "steps": steps[:LOG_KEEP],
-        "candidates": trim_candidates(fresh_cands + old_cands)[:CANDIDATE_KEEP],
-        "proposals": (state.get("proposals") or [])[:20],
-        "reviews": (state.get("reviews") or [])[:10],
-    }
+    return {"steps": steps[:LOG_KEEP], "candidates": (fresh_cands + old_cands)[:60],
+            "proposals": (state.get("proposals") or [])[:20],
+            "reviews": (state.get("reviews") or [])[:10]}
 
 
-def run_one(cfg: Config, store: StateStore, db: DB, request: str,
-            candidates: int | None = None) -> dict:
-    company = Company(cfg, store, db, LLM(cfg), OUTPUTS)
-    company.start(request, candidates)
-    deadline = time.time() + RUN_TIMEOUT
-    while company.busy() and time.time() < deadline:
-        time.sleep(1)
-    return store.data.get("last_run") or {}
+def usage_today(store: StateStore) -> dict:
+    usage = (store.data.get("company") or {}).get("usage") or {}
+    if usage.get("date") != today():
+        return {"date": today(), "runs": 0}
+    return usage
+
+
+def skip(reason: str, store: StateStore | None = None) -> int:
+    say(f"مفيش شغل: {reason}")
+    if store is not None:
+        store.update(lambda state: state["company"].__setitem__("last_skip", {
+            "at": now_iso(), "reason": reason}))
+    return 0
+
+
+def stale_running(store: StateStore) -> bool:
+    last = (store.data.get("last_run") or {})
+    if last.get("status") != "running":
+        return False
+    try:
+        started = datetime.fromisoformat(last.get("at") or "")
+    except ValueError:
+        return False
+    age = datetime.now().astimezone() - started
+    return age > timedelta(minutes=STALE_MINUTES)
+
+
+# ------------------------------------------------------------------ الأوضاع
+
+def run_selfcheck() -> int:
+    import unittest
+    say("بشغّل اختبارات الشركة على نفسها")
+    suite = unittest.defaultTestLoader.discover(str(BASE / "tests"), pattern="test_*.py")
+    result = unittest.TextTestRunner(verbosity=2).run(suite)
+    return 0 if result.wasSuccessful() else 1
+
+
+def run_review(cfg: Config) -> int:
+    store = StateStore(STATE, cfg.mode, cfg.model)
+    db = DB(DB_PATH)
+    reviewer = DailyReview(cfg, store, db, LLM(cfg), BASE / "data")
+    result = reviewer.run(manual=True)
+    state = payload(cfg, store, db)
+    write_json(STATE, state)
+    write_json(LOG, merged_log(state, db))
+    say(f"مراجعة: {result.get('status')} — {result.get('message', '')}")
+    return 0
+
+
+def run_task(cfg: Config, store: StateStore, db: DB, request: str, label: str) -> dict:
+    company = Company(cfg, store, db, LLM(cfg), OUTPUTS, WORK)
+    recent = [r.get("request", "")[:80] for r in (store.data.get("recent_requests") or [])][:3]
+    started = time.time()
+    record = company.run_sync(request, recent=recent)
+    record["seconds"] = int(time.time() - started)
+    say(f"خلص: {record.get('status')} — {label} ({record['seconds']} ثانية)")
+    return record
+
+
+def report_body(record: dict, label: str) -> str:
+    parts = record.get("parts") or []
+    lines = [f"**الحالة:** {record.get('status')}",
+             f"**التسليم:** {blob_url(record['deliverable'])}" if record.get("deliverable") else "",
+             "", "| الجزء | الحالة | المحاولات |", "|---|---|---|"]
+    for part in parts:
+        lines.append(f"| {part.get('title')} | {part.get('verdict')} | {part.get('attempts')} |")
+    if record.get("missing"):
+        lines += ["", "**ناقص:** " + "، ".join(str(m) for m in record["missing"])]
+    if record.get("error"):
+        lines += ["", f"**السبب:** {record['error']}"]
+    return "\n".join(line for line in lines if line is not None)
 
 
 def main() -> int:
+    if "--selfcheck" in sys.argv or os.environ.get("MODE") == "selfcheck":
+        return run_selfcheck()
+
     cfg = Config()
-    settings = load_settings()
-    apply_settings(cfg, settings)
+    settings = settings_mod.load(SETTINGS)
+    settings_mod.apply(cfg, settings)
     demo = os.environ.get("DEMO", "").strip() in ("1", "true", "yes")
     mode = os.environ.get("MODE", "").strip().lower() or "run"
 
     if not cfg.api_key and not demo:
-        print("مفيش GEMINI_API_KEY في سيكرتس الريبو، فمفيش شغل حقيقي.")
-        print("الصفحة هتفضل على آخر حالة محفوظة، وده اللي باين فيها.")
+        say("مفيش GEMINI_API_KEY في سيكرتس الريبو — مفيش شغل حقيقي، ومش هعمل حاجة.")
         return 0
-
-    if mode == "review":
-        # زرار «راجع النهاردة» في اللوحة بيوصل هنا: مراجعة بدري بدل تشغيل مهمة.
-        store = StateStore(STATE, cfg.mode, cfg.model)
-        db = DB(DB_PATH)
-        reviewer = DailyReview(cfg, store, db, LLM(cfg), BASE / "data")
-        result = reviewer.run(manual=True)
-        state = payload(cfg, store, db)
-        write_json(STATE, state)
-        write_json(LOG, merged_log(state, db))
-        print(f"مراجعة: {result.get('status')} — {result.get('message', '')}")
-        return 0
-
-    tasks = load_json(TASKS, [])
-    if not isinstance(tasks, list):
-        print("tasks.json مش قايمة. مش هعمل حاجة.")
-        return 0
-    pending = [t for t in tasks if isinstance(t, dict) and t.get("status") == "pending"]
-    if not pending:
-        print("مفيش مهام مستنية في tasks.json.")
-        return 0
-    task = pending[0]
 
     store = StateStore(STATE, cfg.mode, cfg.model)
-    company_state = store.data.setdefault("company", {})
-    usage = company_state.get("usage") or {}
-    if usage.get("date") != today():
-        usage = {"date": today(), "runs": 0}
+
+    if stale_running(store):
+        say("آخر تشغيل كان سايب حالة «شغال» ومكملش — هعتبره انقطع وأكمل.")
+        store.update(lambda state: state.setdefault("company", {}).__setitem__(
+            "last_interrupted", {"at": now_iso(),
+                                 "run": (state.get("last_run") or {}).get("id", "")}))
+        store.set_last_run({"id": "", "request": "", "status": "interrupted", "at": now_iso()})
+    elif (store.data.get("last_run") or {}).get("status") == "running":
+        return skip("فيه تشغيل شغال دلوقتي", store)
+
+    if mode == "review":
+        return run_review(cfg)
+
+    # الحد اليومي
+    usage = usage_today(store)
     if int(usage.get("runs", 0)) >= RUNS_PER_DAY:
-        print(f"الكوتة اليومية خلصت ({usage.get('runs')}/{RUNS_PER_DAY}). الشركة ترجع بكرة.")
-        return 0
+        return skip(f"الحد اليومي خلص ({usage.get('runs')}/{RUNS_PER_DAY})", store)
+
+    # الطلبات: issues الأول، وبعدين tasks.json
+    tasks = load_json(TASKS, [])
+    if not isinstance(tasks, list):
+        tasks = []
+    requests = open_requests()
+    issue_task = requests[0] if requests else None
+    pending = [t for t in tasks if isinstance(t, dict) and t.get("status") == "pending"]
+    if not issue_task and not pending:
+        return skip("مفيش طلبات مستنية", store)
 
     db = DB(DB_PATH)
-    day_cap = settings_caps(settings)["per_day"]
-    if day_cap and db.tokens_today() >= day_cap:
-        print(f"حد التوكن اليومي خلص ({db.tokens_today()}/{day_cap}). الشركة ترجع بكرة.")
-        return 0
-    last = run_one(cfg, store, db, str(task.get("request") or ""), task.get("candidates"))
+    if issue_task:
+        label = f"issue #{issue_task['number']}: {issue_task['title']}"
+        request = issue_task["request"]
+    else:
+        task = pending[0]
+        label = f"task {task.get('id')}: {str(task.get('request'))[:60]}"
+        request = str(task.get("request") or "")
+
+    record = run_task(cfg, store, db, request, label)
+
+    # تسجيل النتيجة
+    if issue_task:
+        comment_issue(issue_task["number"], report_body(record, label))
+        if record.get("status") in ("done", "partial"):
+            close_issue(issue_task["number"], record.get("status", ""))
+        tasks.append({"id": f"issue-{issue_task['number']}", "source": "issue",
+                      "issue": issue_task["number"], "request": request[:500],
+                      "status": record.get("status"), "run_id": record.get("id"),
+                      "deliverable": record.get("deliverable", ""),
+                      "finished_at": now_iso()})
+    else:
+        task = pending[0]
+        if record.get("status") == "blocked":
+            task.update({"status": "pending", "note": (record.get("error") or "")[:200]})
+        else:
+            task.update({"status": "done" if record.get("status") == "done" else "failed",
+                         "run_id": record.get("id"),
+                         "deliverable": record.get("deliverable", ""),
+                         "finished_at": now_iso()})
+            if record.get("status") != "done":
+                task["error"] = (record.get("error") or record.get("status"))[:300]
 
     usage["runs"] = int(usage.get("runs", 0)) + 1
-    store.update(lambda st: st["company"].__setitem__("usage", usage))
-
-    status = last.get("status") or "unknown"
-    if status == "running":
-        # التشغيل لسه مكمّلش في الوقت المسموح: المهمة ترجع مستنية زي ما كانت
-        print("التشغيل لسه شغّال وخلص الوقت المسموح، المهمة رجعت مستنية.")
-        task.update({"status": "pending", "run_id": last.get("id") or ""})
-    elif status == "blocked":
-        # الكوتة اليومية: مش غلطة المهمة، فبترجع مستنية بكرة
-        task.update({"status": "pending", "run_id": last.get("id") or "",
-                     "note": (last.get("error") or "الكوتة خلصت")[:200]})
-    else:
-        task.update({
-            "status": "done" if status == "done" else "failed",
-            "run_id": last.get("id") or "",
-            "deliverable": last.get("deliverable") or "",
-            "finished_at": now_iso(),
-        })
-        if status != "done":
-            task["error"] = (last.get("error") or status)[:300]
+    recent = (store.data.get("recent_requests") or [])[:5]
+    store.update(lambda state: state["company"].__setitem__("usage", usage))
+    store.update(lambda state: state.__setitem__("recent_requests",
+                                                 [{"at": now_iso(), "request": request[:200]}]
+                                                 + recent[:4]))
     write_json(TASKS, tasks)
-
     state = payload(cfg, store, db)
     write_json(STATE, state)
     write_json(LOG, merged_log(state, db))
-    print(f"خلصت: {status} — {task.get('request', '')[:60]}")
-    if task.get("deliverable"):
-        print("التسليم:", task["deliverable"])
-    return 0
+    write_json(BASE / "data" / f"{record.get('id')}.json", record)
+
+    say(f"النتيجة: {record.get('status')} — {label}")
+    if record.get("deliverable"):
+        say(f"التسليم: outputs/{record['deliverable']}")
+    return 0 if record.get("status") in ("done", "partial", "blocked") else 1
 
 
 if __name__ == "__main__":
@@ -216,6 +346,6 @@ if __name__ == "__main__":
         raise SystemExit(main())
     except SystemExit:
         raise
-    except Exception:  # noqa: BLE001 - أي عطل برمجي لازم يبان أحمر في الأكشنز
+    except Exception:  # noqa: BLE001 - أي عطل برمجي لازم يبان أحمر
         traceback.print_exc()
         raise SystemExit(1)
