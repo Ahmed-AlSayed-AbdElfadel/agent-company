@@ -287,6 +287,12 @@ def skip(reason: str, store: StateStore | None = None) -> int:
     if store is not None:
         store.update(lambda state: state["company"].__setitem__("last_skip", {
             "at": now_iso(), "reason": reason}))
+        store.update(lambda state: state.setdefault("company", {}).__setitem__(
+            "last_cycle_end", now_iso()))
+        try:
+            chain_next_run(store)   # حتى الدورة اللي ملهاش شغل بتسلّم للي بعدها
+        except Exception:  # noqa: BLE001
+            pass
     return 0
 
 
