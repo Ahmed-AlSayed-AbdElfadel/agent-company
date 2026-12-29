@@ -53,6 +53,9 @@ def apply(cfg, data: dict | None) -> None:
         cfg.model = model
         for key in list(cfg.models):
             cfg.models[key] = model
+        # السلّم بيتبني في Config قبل الإعدادات، فلازم يتعاد على الموديل الجديد
+        rest = [m for m in getattr(cfg, "model_ladder", []) if m != model]
+        cfg.model_ladder = [model] + rest
     limits = caps(data)
     if limits["per_request"]:
         cfg.max_output_tokens = min(cfg.max_output_tokens, limits["per_request"])
