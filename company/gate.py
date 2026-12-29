@@ -198,6 +198,16 @@ def check_code(part: dict, text: str) -> list[Issue]:
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "part.py"
         path.write_text(code, encoding="utf-8")
+        # ملفات الأجزاء التانية من نفس المشروع لازم تبقى موجودة عشان الاستيراد يشتغل
+        for sibling in (part.get("__siblings__") or []):
+            try:
+                source = Path(sibling)
+                if source.is_file() and source.suffix == ".py":
+                    target = Path(tmp) / source.name
+                    if not target.exists():
+                        target.write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
+            except OSError:
+                continue
         proc = subprocess.run([sys.executable, "-m", "py_compile", str(path)],
                               capture_output=True, text=True, timeout=60)
         if proc.returncode != 0:
