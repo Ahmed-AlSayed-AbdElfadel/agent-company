@@ -360,6 +360,92 @@ def report_body(record: dict, label: str) -> str:
     return "\n".join(line for line in lines if line is not None)
 
 
+GEMINI_MODELS_URL = "https://generativelanguage.googleapis.com/v1beta/models"
+
+
+def _gemini_get(url: str, timeout: int = 30) -> dict:
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as response:
+            return json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        return {"error": {"code": exc.code,
+                          "message": exc.read().decode("utf-8", "replace")[:300]}}
+    except Exception as exc:  # noqa: BLE001
+        return {"error": {"code": 0, "message": str(exc)[:300]}}
+
+
+def _gemini_call(model: str, key: str, prompt: str = "اكتب: تم") -> dict:
+    body = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
+    request = urllib.request.Request(
+        f"{GEMINI_MODELS_URL}/{model}:generateContent",
+        data=body, method="POST",
+        headers={"Content-Type": "application/json", "x-goog-api-key": key})
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            data = json.loads(response.read().decode("utf-8"))
+        text = ""
+        for part in (data.get("candidates") or [{}])[0].get("content", {}).get("parts", []):
+            text += part.get("text", "")
+        return {"ok": True, "sample": text.strip()[:80]}
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", "replace")
+        try:
+            parsed = json.loads(detail)
+            message = str((parsed.get("error") or {}).get("message") or detail)
+            status = str((parsed.get("error") or {}).get("status") or "")
+        except (ValueError, TypeError):
+            message, status = detail, ""
+        return {"ok": False, "http": exc.code, "status": status,
+                "error": message[:200]}
+    except Exception as exc:  # noqa: BLE001
+        return {"ok": False, "http": 0, "error": str(exc)[:200]}
+
+
+# مرشّحين من الأقوى للأضعف. النداء الحقيقي هو اللي بيحكم، مش القوايم.
+MODEL_CANDIDATES = [
+    "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3-flash-preview",
+    "gemini-3.1-flash-lite", "gemini-4-hydrogen", "gemini-helium",
+    "gemma-4-26b-a4b-it", "gemma-4-31b-it",
+]
+
+
+def probe_models(cfg) -> dict:
+    """قايمة الموديلات اللي المفتاح بيشوفها فعلًا + نداء حقيقي على المرشّحين بالترتيب."""
+    listing = _gemini_get(f"{GEMINI_MODELS_URL}?key={cfg.api_key}")
+    names = []
+    for item in listing.get("models") or []:
+        if "generateContent" not in (item.get("supportedGenerationMethods") or []):
+            continue
+        name = str(item.get("name") or "").replace("models/", "")
+        if not name or "embedding" in name or "tts" in name or "image" in name:
+            continue
+        names.append(name)
+    order = [m for m in MODEL_CANDIDATES]
+    order += [n for n in names if ("flash" in n or "pro" in n) and n not in order]
+    probes: dict = {}
+    for name in order[:14]:
+        result = _gemini_call(name, cfg.api_key)
+        result["listed"] = name in names
+        probes[name] = result
+        if result.get("ok"):
+            # أول واحد بيرد: هو الفايز، والباقي بيتسجل مرفوض بالسبب
+            for rest in order[order.index(name) + 1:14]:
+                if rest in probes:
+                    continue
+                probes[rest] = {"skipped": "مش محتاجينه — اللي قبله رد فعلًا",
+                                "listed": rest in names}
+            break
+    working = [n for n, r in probes.items() if r.get("ok")]
+    result = {"at": now_iso(), "count": len(names), "models": names,
+              "probes": probes, "winner": working[0] if working else "",
+              "list_error": (listing.get("error") or {}).get("message")}
+    write_json(BASE / "data" / "models.json", result)
+    return {"count": len(names), "winner": result["winner"],
+            "working": working,
+            "rejected": {n: (r.get("http") or r.get("skipped") or r.get("error"))
+                         for n, r in probes.items() if not r.get("ok")}}
+
+
 def run_providers() -> int:
     """بنجرّب كل مزوّد مجاني نداء حقيقي، والنتيجة بتتكتب في الريبو كدليل."""
     from company import fallbacks
@@ -428,6 +514,19 @@ def _main() -> int:
 
     if mode == "providers":
         return run_providers()
+
+    models_file = BASE / "data" / "models.json"
+    fresh = False
+    try:
+        old = json.loads(models_file.read_text(encoding="utf-8"))
+        fresh = str(old.get("at", ""))[:10] == now_iso()[:10]
+    except (OSError, ValueError):
+        fresh = False
+    if cfg.api_key and not fresh:
+        try:
+            CYCLE["models"] = probe_models(cfg)
+        except Exception as exc:  # noqa: BLE001 - الاستكشاف ما يوقفش الدورة
+            CYCLE["models"] = {"error": str(exc)[:200]}
 
     # الحد اليومي
     usage = usage_today(store)
