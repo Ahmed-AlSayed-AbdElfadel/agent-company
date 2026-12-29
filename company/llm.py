@@ -115,18 +115,31 @@ class LLM:
             payload["generationConfig"]["responseMimeType"] = "application/json"
             payload["generationConfig"]["responseSchema"] = schema
 
-        try:
-            return self._post(model, payload, system, prompt, schema)
-        except RateLimited as exc:
-            if exc.scope == "day":
-                self.blocked[model] = date.today().isoformat()
-                fallback = self.model_for(agent_key)
-                if fallback and fallback != model:
-                    payload["_model"] = fallback
-                    return self._post(fallback, payload, system, prompt, schema)
-                if self.groq.available():
-                    return self._via_groq(system, prompt, schema, temperature, max_output_tokens)
-            raise
+        # سلّم الموديلات: لو موديل اتزحم (429) أو سقفه اليومي خلص، بنجرّب اللي بعده
+        tried: list[str] = []
+        last_error: RateLimited | None = None
+        for candidate in [model] + [m for m in self.cfg.model_ladder if m != model]:
+            if self.blocked.get(candidate) == date.today().isoformat():
+                continue
+            tried.append(candidate)
+            try:
+                return self._post(candidate, payload, system, prompt, schema)
+            except RateLimited as exc:
+                last_error = exc
+                if exc.scope == "day":
+                    self.blocked[candidate] = date.today().isoformat()
+                continue
+            except LLMError as exc:
+                # موديل مش موجود لحسابك: نجرّب اللي بعده بدل ما الشغل كله يقع
+                if "مش متاح" in str(exc) or "404" in str(exc):
+                    self.blocked[candidate] = date.today().isoformat()
+                    continue
+                raise
+        if self.groq.available():
+            return self._via_groq(system, prompt, schema, temperature, max_output_tokens)
+        if last_error is not None:
+            raise last_error
+        raise RateLimited("كل الموديلات المجانية مشغولة دلوقتي. جرّب تاني بعد شوية.", scope="minute")
 
     def _post(self, model: str, payload: dict, system: str, prompt: str,
               schema: dict | None) -> dict:
@@ -152,10 +165,11 @@ class LLM:
                 if exc.code == 429:
                     scope = "day" if _is_daily_cap(detail) else "minute"
                     wait = _retry_after_seconds(detail)
-                    # الطلب الفاشل بياخد من الكوتة، فبنعيد مرة واحدة بس وبعدها بنرفع العلم
-                    if scope == "minute" and attempt == 0 and (wait or 0) <= 65:
-                        time.sleep(min(wait or 20, 65))
+                    # الطلب الفاشل بياخد من الكوتة، فبنعيد ٣ محاولات بس باستراحة متزايدة
+                    if scope == "minute" and attempt < 3:
                         attempt += 1
+                        pause = min((wait or 20 * attempt), 70)
+                        time.sleep(pause)
                         continue
                     if scope == "day":
                         raise RateLimited(
