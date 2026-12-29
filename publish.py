@@ -478,7 +478,7 @@ def _gemini_get(url: str, timeout: int = 30) -> dict:
 
 
 def _gemini_call(model: str, key: str, prompt: str = "اكتب: تم",
-                 schema: dict | None = None) -> dict:
+                 schema: dict | None = None, timeout: int = 25) -> dict:
     payload: dict = {"contents": [{"parts": [{"text": prompt}]}]}
     if schema:
         # نفس اللي الشركة بتبعته فعلًا: JSON منظم بـschema
@@ -490,7 +490,7 @@ def _gemini_call(model: str, key: str, prompt: str = "اكتب: تم",
         data=body, method="POST",
         headers={"Content-Type": "application/json", "x-goog-api-key": key})
     try:
-        with urllib.request.urlopen(request, timeout=60) as response:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
             data = json.loads(response.read().decode("utf-8"))
         text = ""
         for part in (data.get("candidates") or [{}])[0].get("content", {}).get("parts", []):
@@ -532,13 +532,17 @@ def probe_models(cfg) -> dict:
     order = [m for m in MODEL_CANDIDATES]
     order += [n for n in names if ("flash" in n or "pro" in n) and n not in order]
     probes: dict = {}
-    for name in order[:14]:
-        result = _gemini_call(name, cfg.api_key)
+    started = time.time()
+    for name in order[:6]:
+        if time.time() - started > 45:
+            probes[name] = {"skipped": "خلص وقت الاستكشاف"}
+            break
+        result = _gemini_call(name, cfg.api_key, timeout=20)
         result["listed"] = name in names
         probes[name] = result
         if result.get("ok"):
             # أول واحد بيرد: هو الفايز، والباقي بيتسجل مرفوض بالسبب
-            for rest in order[order.index(name) + 1:14]:
+            for rest in order[order.index(name) + 1:6]:
                 if rest in probes:
                     continue
                 probes[rest] = {"skipped": "مش محتاجينه — اللي قبله رد فعلًا",
@@ -546,12 +550,15 @@ def probe_models(cfg) -> dict:
             break
     # الصور والفيديو: نداء حقيقي على واحد من كل نوع، عشان الحكم يبقى من الرد مش من الدوكس
     media: dict = {}
-    for kind, names_list in (("image", ["gemini-2.5-flash-image", "gemini-3-pro-image-preview",
-                                       "nano-banana-pro-preview"]),
-                             ("video", ["gemini-omni-1.2-flash", "veo-3.1-generate-preview",
-                                       "veo-3.0-fast-generate-001"])):
+    first_time = not (BASE / "work" / "models.json").exists()
+    media_kinds = [("image", ["gemini-2.5-flash-image", "gemini-3-pro-image-preview"]),
+                   ("video", ["gemini-omni-1.2-flash", "veo-3.1-generate-preview"])]
+    if not first_time:
+        media_kinds = []          # أول مرة بس: بعدها مفيش داعي نضيّع وقت الدورة
+    for kind, names_list in media_kinds:
         for name in names_list:
-            res = _gemini_call(name, cfg.api_key, prompt="صورة لمنتج بسيط على خلفية بيضا")
+            res = _gemini_call(name, cfg.api_key, prompt="صورة لمنتج بسيط على خلفية بيضا",
+                               timeout=20)
             res["listed"] = name in names
             media[f"{kind}:{name}"] = res
             if res.get("ok") or res.get("http") not in (404, 400):
@@ -563,7 +570,7 @@ def probe_models(cfg) -> dict:
         winner_name = next((n for n, r in probes.items() if r.get("ok")), "")
         if winner_name:
             structured[winner_name] = _gemini_call(
-                winner_name, cfg.api_key,
+                winner_name, cfg.api_key, timeout=25,
                 prompt="رجّع JSON فيه حقلين: ok بقيمة true، وnote بقيمة تم",
                 schema={"type": "object",
                         "properties": {"ok": {"type": "boolean"},
