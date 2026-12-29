@@ -4,260 +4,240 @@ import os
 import sqlite3
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
+import unittest
 
-DB_NAME = "supplier_prices.db"
 
-def init_db():
-    conn = sqlite3.connect(DB_NAME)
-    cursor = conn.cursor()
-    cursor.execute(
+class SupplierAppModel:
+
+    def __init__(self, db_path=":memory:"):
+        self.conn = sqlite3.connect(db_path)
+        self.create_tables()
+
+    def create_tables(self):
+        cursor = self.conn.cursor()
+        cursor.execute(
+            """
+            CREATE TABLE IF NOT EXISTS products (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                price TEXT NOT NULL,
+                link TEXT NOT NULL,
+                status TEXT DEFAULT 'pending'
+            )
         """
-        CREATE TABLE IF NOT EXISTS products (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            name TEXT,
-            price TEXT,
-            link TEXT,
-            status TEXT DEFAULT 'pending',
-            post_text TEXT
         )
-        """
-    )
-    conn.commit()
-    conn.close()
+        self.conn.commit()
 
-def parse_csv_data(file_path):
-    products = []
-    with open(file_path, mode="r", encoding="utf-8-sig") as f:
-        reader = csv.DictReader(f)
-        for row in reader:
-            name = row.get("name", "Unknown Product")
-            price = row.get("price", "0")
-            link = row.get("link", "https://t.example.com")
-            post_text = f"🔥 {name}\n💰 Price: {price} EGP\n🔗 Link: {link}"
-            products.append((name, price, link, "pending", post_text))
-    return products
+    def parse_and_save_csv(self, file_path):
+        cursor = self.conn.cursor()
+        cursor.execute("DELETE FROM products")
 
-def save_products_to_db(products):
-    conn = sqlite3.connect(DB_NAME)
-    cursor = conn.cursor()
-    cursor.execute("DELETE FROM products")
-    cursor.executemany(
-        """
-        INSERT INTO products (name, price, link, status, post_text)
-        VALUES (?, ?, ?, ?, ?)
-        """,
-        products,
-    )
-    conn.commit()
-    conn.close()
+        try:
+            with open(file_path, mode="r", encoding="utf-8-sig") as f:
+                reader = csv.DictReader(f)
+                required_fields = {"name", "price", "link"}
+                if not reader.fieldnames or not required_fields.issubset(
+                    set(reader.fieldnames)
+                ):
+                    return (
+                        False,
+                        "Invalid CSV headers. Required: name, price, link",
+                    )
 
-class SupplierApp(tk.Tk):
-    def __init__(self):
-        super().__init__()
-        self.title("Supplier Price to Telegram Publisher")
-        self.geometry("750x500")
-        self.minsize(650, 450)
+                count = 0
+                for row in reader:
+                    name = row.get("name", "").strip()
+                    price = row.get("price", "").strip()
+                    link = row.get("link", "").strip()
+                    if name and price and link:
+                        cursor.execute(
+                            "INSERT INTO products (name, price, link, status) VALUES (?, ?, ?, 'pending')",
+                            (name, price, link),
+                        )
+                        count += 1
 
-        init_db()
+                self.conn.commit()
+                if count == 0:
+                    return False, "CSV file is empty or missing valid rows."
+                return True, count
+        except Exception as e:
+            return False, str(e)
 
-        self.container = ttk.Frame(self)
-        self.container.pack(fill="both", expand=True)
-        self.container.rowconfigure(0, weight=1)
-        self.container.columnconfigure(0, weight=1)
 
-        self.frames = {}
-        for F in (UploadScreen, ReviewScreen):
-            frame = F(parent=self.container, controller=self)
-            self.frames[F.__name__] = frame
-            frame.grid(row=0, column=0, sticky="nsew")
+class UploadScreen(tk.Toplevel):
 
-        self.show_frame("UploadScreen")
-
-    def show_frame(self, page_name):
-        frame = self.frames[page_name]
-        if hasattr(frame, "on_show"):
-            frame.on_show()
-        frame.tkraise()
-
-class UploadScreen(ttk.Frame):
-    def __init__(self, parent, controller):
+    def __init__(self, parent=None, model=None, on_success_callback=None):
         super().__init__(parent)
-        self.controller = controller
+        self.title("Upload Supplier Prices")
+        self.geometry("500x400")
+        self.model = model if model else SupplierAppModel()
+        self.on_success_callback = on_success_callback
 
-        title_label = ttk.Label(self, text="Upload Supplier CSV File", font=("Arial", 16, "bold"))
-        title_label.pack(pady=20)
+        self.create_widgets()
+        self.set_state("normal")
 
-        self.drop_frame = ttk.LabelFrame(self, text="Drop Zone / Selection", padding=30)
-        self.drop_frame.pack(padx=20, pady=20, fill="x")
+    def create_widgets(self):
+        self.main_frame = ttk.Frame(self, padding=20)
+        self.main_frame.pack(fill=tk.BOTH, expand=True)
 
-        self.lbl_instruction = ttk.Label(self.drop_frame, text="Select your supplier CSV file to generate posts", font=("Arial", 11))
-        self.lbl_instruction.pack(pady=10)
+        self.title_label = ttk.Label(
+            self.main_frame, text="Upload Supplier CSV", font=("Arial", 16, "bold")
+        )
+        self.title_label.pack(pady=10)
 
-        self.btn_browse = ttk.Button(self.drop_frame, text="Browse File", command=self.browse_file)
-        self.btn_browse.pack(pady=10)
+        self.drop_zone = tk.Label(
+            self.main_frame,
+            text="[ Drag & Drop CSV File Here ]\nor",
+            relief="groove",
+            bg="#f0f0f0",
+            font=("Arial", 11),
+            height=5,
+        )
+        self.drop_zone.pack(fill=tk.X, pady=10)
+        self.drop_zone.bind("<Button-1>", lambda e: self.browse_file())
 
-        self.status_label = ttk.Label(self, text="Status: Waiting for file selection", font=("Arial", 10, "italic"))
-        self.status_label.pack(pady=10)
+        self.browse_btn = ttk.Button(
+            self.main_frame, text="Browse File", command=self.browse_file
+        )
+        self.browse_btn.pack(pady=5)
+
+        self.progress = ttk.Progressbar(
+            self.main_frame, orient="horizontal", length=400, mode="determinate"
+        )
+        self.progress.pack(pady=15)
+
+        self.status_label = ttk.Label(
+            self.main_frame, text="Status: Waiting for file selection", font=("Arial", 10)
+        )
+        self.status_label.pack(pady=5)
+
+    def set_state(self, state_name, message=""):
+        if state_name == "normal":
+            self.status_label.config(
+                text="Status: Waiting for file selection", foreground="black"
+            )
+            self.progress["value"] = 0
+            self.browse_btn.config(state=tk.NORMAL)
+        elif state_name == "empty":
+            self.status_label.config(text=message or "Status: File is empty", foreground="orange")
+            self.progress["value"] = 0
+            self.browse_btn.config(state=tk.NORMAL)
+        elif state_name == "loading":
+            self.status_label.config(text="Status: Processing file...", foreground="blue")
+            self.progress["value"] = 50
+            self.browse_btn.config(state=tk.DISABLED)
+        elif state_name == "error":
+            self.status_label.config(
+                text=f"Error: {message}", foreground="red"
+            )
+            self.progress["value"] = 0
+            self.browse_btn.config(state=tk.NORMAL)
+        elif state_name == "success":
+            self.status_label.config(
+                text=f"Success: {message}", foreground="green"
+            )
+            self.progress["value"] = 100
+            self.browse_btn.config(state=tk.NORMAL)
 
     def browse_file(self):
-        file_path = filedialog.askopenfilename(filetypes=[("CSV Files", "*.csv"), ("All Files", "*.*")])
+        file_path = filedialog.askopenfilename(
+            filetypes=[("CSV Files", "*.csv"), ("All Files", "*.*")]
+        )
         if file_path:
-            try:
-                products = parse_csv_data(file_path)
-                if not products:
-                    messagebox.showerror("Error", "CSV file is empty or formatted incorrectly.")
-                    return
-                save_products_to_db(products)
-                self.status_label.config(text="Status: Success! Loading review screen...")
-                self.controller.show_frame("ReviewScreen")
-            except Exception as e:
-                messagebox.showerror("Error", f"Failed to process file: {str(e)}")
-                self.status_label.config(text="Status: Error processing file")
+            self.process_file(file_path)
 
-class ReviewScreen(ttk.Frame):
-    def __init__(self, parent, controller):
-        super().__init__(parent)
-        self.controller = controller
-        self.products = []
-        self.current_index = 0
-
-        self.top_label = ttk.Label(self, text="Review Posts", font=("Arial", 14, "bold"))
-        self.top_label.pack(pady=10)
-
-        main_layout = ttk.Frame(self)
-        main_layout.pack(fill="both", expand=True, padx=10, pady=10)
-        main_layout.columnconfigure(1, weight=1)
-        main_layout.rowconfigure(0, weight=1)
-
-        self.listbox = tk.Listbox(main_layout, width=25)
-        self.listbox.grid(row=0, column=0, sticky="nsew", padx=(0, 10))
-        self.listbox.bind('<<ListboxSelect>>', self.on_select_product)
-
-        preview_frame = ttk.LabelFrame(main_layout, text="Telegram Post Preview", padding=10)
-        preview_frame.grid(row=0, column=1, sticky="nsew")
-        preview_frame.rowconfigure(0, weight=1)
-        preview_frame.columnconfigure(0, weight=1)
-
-        self.text_preview = tk.Text(preview_frame, wrap="word", font=("Arial", 11))
-        self.text_preview.grid(row=0, column=0, sticky="nsew")
-
-        btn_frame = ttk.Frame(self)
-        btn_frame.pack(fill="x", pady=10)
-
-        self.btn_skip = ttk.Button(btn_frame, text="Skip", command=self.skip_product)
-        self.btn_skip.pack(side="left", padx=5)
-
-        self.btn_approve = ttk.Button(btn_frame, text="Approve & Send", command=self.approve_product)
-        self.btn_approve.pack(side="right", padx=5)
-
-    def on_show(self):
-        self.load_products()
-
-    def load_products(self):
-        conn = sqlite3.connect(DB_NAME)
-        cursor = conn.cursor()
-        cursor.execute("SELECT id, name, price, link, status, post_text FROM products")
-        self.products = cursor.fetchall()
-        conn.close()
-
-        self.listbox.delete(0, tk.END)
-        for prod in self.products:
-            status_mark = "✓" if prod[4] == "approved" else ("-" if prod[4] == "skipped" else "•")
-            self.listbox.insert(tk.END, f"[{status_mark}] {prod[1]}")
-
-        if self.products:
-            self.current_index = 0
-            self.show_product(self.current_index)
-
-    def show_product(self, index):
-        if 0 <= index < len(self.products):
-            self.current_index = index
-            self.listbox.selection_clear(0, tk.END)
-            self.listbox.selection_set(index)
-            self.listbox.see(index)
-            
-            prod = self.products[index]
-            self.top_label.config(text=f"Reviewing Posts ({index + 1} of {len(self.products)})")
-            self.text_preview.delete("1.0", tk.END)
-            self.text_preview.insert("1.0", prod[5])
-
-    def on_select_product(self, event):
-        selection = self.listbox.curselection()
-        if selection:
-            self.show_product(selection[0])
-
-    def update_status(self, new_status):
-        if not self.products:
+    def process_file(self, file_path):
+        if not file_path.endswith(".csv"):
+            self.set_state("error", "Invalid file format. Please select a CSV file.")
             return
-        prod_id = self.products[self.current_index][0]
-        new_text = self.text_preview.get("1.0", "end-1c")
 
-        conn = sqlite3.connect(DB_NAME)
-        cursor = conn.cursor()
-        cursor.execute("UPDATE products SET status = ?, post_text = ? WHERE id = ?", (new_status, new_text, prod_id))
-        conn.commit()
-        conn.close()
+        self.set_state("loading")
+        self.update_idletasks()
 
-        self.load_products()
-        if self.current_index < len(self.products) - 1:
-            self.show_product(self.current_index + 1)
+        success, result = self.model.parse_and_save_csv(file_path)
+        if success:
+            self.set_state("success", f"Imported {result} products successfully.")
+            if self.on_success_callback:
+                self.after(500, self.on_success_callback)
+        else:
+            self.set_state("error", result)
 
-    def approve_product(self):
-        self.update_status("approved")
-
-    def skip_product(self):
-        self.update_status("skipped")
 
 if __name__ == "__main__":
-    app = SupplierApp()
-    app.mainloop()
+    root = tk.Tk()
+    root.withdraw()
+    app = UploadScreen(parent=root, on_success_callback=lambda: print("Transition triggered!"))
+    root.mainloop()
 ```
 
 ```python
 import unittest
-import os
-import csv
 import tkinter as tk
-from app_script import SupplierApp, parse_csv_data, save_products_to_db, DB_NAME, init_db
+import os
+import tempfile
 
-class TestSupplierAppUI(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        init_db()
-        cls.test_csv = "test_suppliers.csv"
-        with open(cls.test_csv, "w", encoding="utf-8", newline="") as f:
-            writer = csv.writer(f)
-            writer.writerow(["name", "price", "link"])
-            writer.writerow(["Test Product A", "150", "http://test.com/a"])
-            writer.writerow(["Test Product B", "250", "http://test.com/b"])
-
-    @classmethod
-    def tearDownClass(cls):
-        if os.path.exists(cls.test_csv):
-            os.remove(cls.test_csv)
-        if os.path.exists(DB_NAME):
-            os.remove(DB_NAME)
+class TestUploadScreenAndModel(unittest.TestCase):
 
     def setUp(self):
-        self.app = SupplierApp()
-        self.app.withdraw()
+        self.root = tk.Tk()
+        self.root.withdraw()
+        self.model = SupplierAppModel(db_path=":memory:")
+        self.transition_called = False
+
+        def mock_callback():
+            self.transition_called = True
+
+        self.screen = UploadScreen(parent=self.root, model=self.model, on_success_callback=mock_callback)
 
     def tearDown(self):
-        self.app.destroy()
+        self.screen.destroy()
+        self.root.destroy()
 
-    def test_csv_parsing_and_db_save(self):
-        products = parse_csv_data(self.test_csv)
-        self.assertEqual(len(products), 2)
-        self.assertEqual(products[0][0], "Test Product A")
-        
-        save_products_to_db(products)
-        
-        upload_screen = self.app.frames["UploadScreen"]
-        review_screen = self.app.frames["ReviewScreen"]
-        
-        upload_screen.controller.show_frame("ReviewScreen")
-        self.assertEqual(len(review_screen.products), 2)
-        self.assertEqual(review_screen.products[0][1], "Test Product A")
+    def test_model_csv_parsing(self):
+        with tempfile.NamedTemporaryFile(mode='w', delete=False, suffix='.csv', encoding='utf-8') as f:
+            f.write("name,price,link\nProduct A,100,http://example.com/a\nProduct B,200,http://example.com/b")
+            temp_path = f.name
+
+        try:
+            success, count = self.model.parse_and_save_csv(temp_path)
+            self.assertTrue(success)
+            self.assertEqual(count, 2)
+        finally:
+            os.remove(temp_path)
+
+    def test_invalid_csv_format(self):
+        with tempfile.NamedTemporaryFile(mode='w', delete=False, suffix='.csv', encoding='utf-8') as f:
+            f.write("wrong,headers\n1,2")
+            temp_path = f.name
+
+        try:
+            success, msg = self.model.parse_and_save_csv(temp_path)
+            self.assertFalse(success)
+            self.assertIn("Invalid CSV headers", msg)
+        finally:
+            os.remove(temp_path)
+
+    def test_screen_states_and_transition(self):
+        self.screen.set_state("normal")
+        self.assertEqual(self.screen.progress["value"], 0)
+
+        self.screen.set_state("loading")
+        self.assertEqual(self.screen.progress["value"], 50)
+
+        self.screen.set_state("error", "Test Error")
+        self.assertEqual(self.screen.progress["value"], 0)
+
+        with tempfile.NamedTemporaryFile(mode='w', delete=False, suffix='.csv', encoding='utf-8') as f:
+            f.write("name,price,link\nItem X,50,http://example.com/x")
+            temp_path = f.name
+
+        try:
+            self.screen.process_file(temp_path)
+            self.assertEqual(self.screen.progress["value"], 100)
+            self.root.update_idletasks()
+            self.assertTrue(self.transition_called)
+        finally:
+            os.remove(temp_path)
 
 if __name__ == "__main__":
     unittest.main()
