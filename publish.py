@@ -397,6 +397,12 @@ def main() -> int:
     write_json(STATE, state)
     write_json(LOG, merged_log(state, db))
     write_json(BASE / "data" / f"{record.get('id')}.json", record)
+    write_json(BASE / "data" / "run-summary.json", {
+        "run_id": record.get("id"), "status": record.get("status"),
+        "deliverable": record.get("deliverable", ""),
+        "issue": (issue_task or {}).get("number"),
+        "images": record.get("images") or [],
+    })
 
     say(f"النتيجة: {record.get('status')} — {label}")
     if record.get("deliverable"):
