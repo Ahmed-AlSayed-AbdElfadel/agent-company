@@ -442,6 +442,20 @@ class TruncatedCode(unittest.TestCase):
         self.assertIn("مقطوع", issues[0].message)
 
 
+class GuiAtImport(unittest.TestCase):
+    def test_module_level_tk_is_rejected_with_a_clear_reason(self):
+        code = "```python\nimport tkinter as tk\nroot = tk.Tk()\nroot.mainloop()\n```\n"
+        issues = gate.check_code({"kind": "code", "lang": "python"}, code)
+        self.assertTrue(issues)
+        self.assertEqual(issues[0].code, "gui_at_import")
+
+    def test_window_under_main_guard_is_fine(self):
+        code = ("```python\nimport tkinter as tk\n\n"
+                "def build():\n    return tk.Tk()\n\n"
+                "if __name__ == \"__main__\":\n    build().mainloop()\n```\n")
+        self.assertFalse(gate.gui_opens_on_import(gate.extract_code(code)))
+
+
 class RenderStates(unittest.TestCase):
     """كل حالة لازم تطلع شاشة مختلفة، والنص يطلع عربي مش مواصفة."""
 
