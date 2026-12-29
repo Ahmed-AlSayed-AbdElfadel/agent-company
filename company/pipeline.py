@@ -112,6 +112,7 @@ class Company:
                         "parts": [], "missing": [], "deliverable": "", "status": "running"}
         try:
             project = self.workspace.project(request, title=request.strip()[:60])
+            self._project = project
             gate_result = self._design_gate(run_id, request, project["slug"], approval)
             if gate_result is not None:
                 record.update(gate_result)
@@ -387,6 +388,13 @@ class Company:
                         title: str) -> dict:
         seat = self._seat_for(part)
         grader_seat = self._grader_for(part)
+        project = getattr(self, "_project", None) or {}
+        slug = str(project.get("slug") or "")
+        code_dir = (self.workspace.root / slug / "code") if slug else None
+        if code_dir is not None and (part.get("kind") or "") == "code":
+            part = dict(part)
+            part["__siblings__"] = [str(p) for p in sorted(code_dir.glob("*.py"))] \
+                if code_dir.exists() else []
         attempts: list[dict] = []
         feedback: list[str] = []
         previous = ""
@@ -438,6 +446,7 @@ class Company:
                               or [f"معايير متحققة: {gdata['met']}/{gdata['total']}"])})
             if approve:
                 final["verdict"] = "approved"
+                self._write_part_code(part, text)
                 break
             failed_criteria = [f"المعيار اللي فشل: {c['criterion']}"
                                for c in gdata["criteria"] if not c.get("met")]
@@ -450,6 +459,22 @@ class Company:
         return final
 
     # ------------------------------------------------------------------ الكراسي
+    def _write_part_code(self, part: dict, text: str) -> None:
+        """كود الجزء اللي اتقبل بيتكتب ملف حقيقي في مجلد المشروع."""
+        if (part.get("kind") or "") != "code":
+            return
+        project = getattr(self, "_project", None) or {}
+        slug = str(project.get("slug") or "")
+        if not slug:
+            return
+        code = gate.extract_code(text)
+        if not code.strip():
+            return
+        folder = self.workspace.root / slug / "code"
+        folder.mkdir(parents=True, exist_ok=True)
+        name = str(part.get("id") or "part").replace("-", "_")
+        (folder / f"{name}.py").write_text(code, encoding="utf-8")
+
     def _seat_for(self, part: dict) -> dict:
         dept = str(part.get("dept") or "marketing")
         pool = [s for s in SEATS if s["kind"] == "agent" and s.get("hired", True)
