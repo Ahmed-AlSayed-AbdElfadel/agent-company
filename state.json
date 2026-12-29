@@ -6,10 +6,10 @@
     "mode": "live",
     "model": "gemini-3.5-flash-lite",
     "created_at": "2026-12-27T23:53:25+02:00",
-    "updated_at": "2026-12-29T00:13:01+00:00",
+    "updated_at": "2026-12-29T00:15:05+00:00",
     "usage": {
       "date": "2026-12-29",
-      "runs": 1
+      "runs": 2
     }
   },
   "departments": [
@@ -56,9 +56,9 @@
   ],
   "totals": {
     "tasks_done": 3,
-    "tasks_failed": 1,
+    "tasks_failed": 2,
     "running": false,
-    "tokens_today": 0
+    "tokens_today": 15834
   },
   "seats": [
     {
@@ -119,10 +119,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 855,
-      "last_summary": "وقف: module 'company.agents' has no attribute 'plan'",
-      "updated_at": "2026-12-29T00:13:00+00:00",
-      "tokens_today": 0,
+      "tokens": 2194,
+      "last_summary": "خطة 3 أجزاء: تطوير أداة صغيرة للمتجر بلغة بايثون مع مواصفات ودليل استخدام لتوليد بوستات المنتجات.",
+      "updated_at": "2026-12-29T00:15:04+00:00",
+      "tokens_today": 1339,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -137,7 +137,7 @@
       "task": "",
       "tokens": 469,
       "last_summary": "مراجعة 2026-12-27: نقلل توكن المراجعة نفسها",
-      "updated_at": "2026-12-29T00:13:00+00:00",
+      "updated_at": "2026-12-29T00:15:04+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -153,7 +153,7 @@
       "task": "",
       "tokens": 681,
       "last_summary": "مصمم واجهات: لخّص نفس الطلب في نقاط قصيرة قابلة للتنفيذ: اقترح ٣ مهام أول",
-      "updated_at": "2026-12-29T00:13:00+00:00",
+      "updated_at": "2026-12-29T00:15:04+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -169,7 +169,7 @@
       "task": "",
       "tokens": 680,
       "last_summary": "مصمم تجربة: لخّص نفس الطلب في نقاط قصيرة قابلة للتنفيذ: اقترح ٣ مهام أول",
-      "updated_at": "2026-12-29T00:13:00+00:00",
+      "updated_at": "2026-12-29T00:15:04+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -185,7 +185,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T00:13:00+00:00",
+      "updated_at": "2026-12-29T00:15:04+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -201,7 +201,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T00:13:00+00:00",
+      "updated_at": "2026-12-29T00:15:04+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -217,7 +217,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T00:13:00+00:00",
+      "updated_at": "2026-12-29T00:15:04+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -233,7 +233,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T00:13:00+00:00",
+      "updated_at": "2026-12-29T00:15:04+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -249,7 +249,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T00:13:00+00:00",
+      "updated_at": "2026-12-29T00:15:04+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -263,10 +263,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 0,
-      "last_summary": "",
-      "updated_at": "2026-12-29T00:13:00+00:00",
-      "tokens_today": 0,
+      "tokens": 1356,
+      "last_summary": "كود الأداة واختباراتها: اتقبل",
+      "updated_at": "2026-12-29T00:15:04+00:00",
+      "tokens_today": 1356,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -281,7 +281,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T00:13:00+00:00",
+      "updated_at": "2026-12-29T00:15:04+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -295,10 +295,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 1757,
-      "last_summary": "pick — مرشح 1",
-      "updated_at": "2026-12-29T00:13:00+00:00",
-      "tokens_today": 0,
+      "tokens": 2849,
+      "last_summary": "3/3 معيار",
+      "updated_at": "2026-12-29T00:15:04+00:00",
+      "tokens_today": 1092,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -311,10 +311,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 2991,
-      "last_summary": "pick — مرشح 1",
-      "updated_at": "2026-12-29T00:13:00+00:00",
-      "tokens_today": 0,
+      "tokens": 6871,
+      "last_summary": "وقف: gemini-3.5-flash-lite مشغول دلوقتي (429). استنى 20 ثانية وجرّب تاني.",
+      "updated_at": "2026-12-29T00:15:04+00:00",
+      "tokens_today": 3880,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -327,10 +327,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 0,
-      "last_summary": "",
-      "updated_at": "2026-12-29T00:13:00+00:00",
-      "tokens_today": 0,
+      "tokens": 3429,
+      "last_summary": "3/3 معيار",
+      "updated_at": "2026-12-29T00:15:04+00:00",
+      "tokens_today": 3429,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -345,7 +345,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T00:13:00+00:00",
+      "updated_at": "2026-12-29T00:15:04+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -361,7 +361,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T00:13:00+00:00",
+      "updated_at": "2026-12-29T00:15:04+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -377,7 +377,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T00:13:00+00:00",
+      "updated_at": "2026-12-29T00:15:04+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -391,10 +391,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 1165,
-      "last_summary": "مسؤول سوشيال: لخّص نفس الطلب في نقاط قصيرة قابلة للتنفيذ: اكتب ٣ أفكار بوس",
-      "updated_at": "2026-12-29T00:13:00+00:00",
-      "tokens_today": 0,
+      "tokens": 2080,
+      "last_summary": "دليل الاستخدام: اتقبل",
+      "updated_at": "2026-12-29T00:15:04+00:00",
+      "tokens_today": 915,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -409,7 +409,7 @@
       "task": "",
       "tokens": 1179,
       "last_summary": "مسؤول إعلانات: لخّص نفس الطلب في نقاط قصيرة قابلة للتنفيذ: اكتب ٣ أفكار بوس",
-      "updated_at": "2026-12-29T00:13:00+00:00",
+      "updated_at": "2026-12-29T00:15:04+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -425,7 +425,7 @@
       "task": "",
       "tokens": 1272,
       "last_summary": "محلل نمو: لخّص نفس الطلب في نقاط قصيرة قابلة للتنفيذ: اقترح ٣ مهام أول",
-      "updated_at": "2026-12-29T00:13:00+00:00",
+      "updated_at": "2026-12-29T00:15:04+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -441,7 +441,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T00:13:00+00:00",
+      "updated_at": "2026-12-29T00:15:04+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -457,7 +457,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T00:13:00+00:00",
+      "updated_at": "2026-12-29T00:15:04+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -473,7 +473,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T00:13:00+00:00",
+      "updated_at": "2026-12-29T00:15:04+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -489,7 +489,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T00:13:00+00:00",
+      "updated_at": "2026-12-29T00:15:04+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -505,7 +505,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T00:13:00+00:00",
+      "updated_at": "2026-12-29T00:15:04+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -519,10 +519,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 0,
-      "last_summary": "",
-      "updated_at": "2026-12-29T00:13:00+00:00",
-      "tokens_today": 0,
+      "tokens": 3823,
+      "last_summary": "مواصفة الأداة (محاولة 2)",
+      "updated_at": "2026-12-29T00:15:04+00:00",
+      "tokens_today": 3823,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -537,7 +537,7 @@
       "task": "",
       "tokens": 861,
       "last_summary": "اقترح 3 حاجات (معتمد للمراجعة)",
-      "updated_at": "2026-12-29T00:13:00+00:00",
+      "updated_at": "2026-12-29T00:15:04+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -553,7 +553,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T00:13:00+00:00",
+      "updated_at": "2026-12-29T00:15:04+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     }
@@ -690,6 +690,34 @@
     }
   ],
   "handoffs": [
+    {
+      "id": "ho-5183831cf6",
+      "from": "orchestrator",
+      "to": "prompt_eng",
+      "label": "مواصفة الأداة",
+      "at": "2026-12-29T00:14:43+00:00"
+    },
+    {
+      "id": "ho-51d8bfe2d0",
+      "from": "orchestrator",
+      "to": "prompt_eng",
+      "label": "مواصفة الأداة",
+      "at": "2026-12-29T00:14:31+00:00"
+    },
+    {
+      "id": "ho-abefa26364",
+      "from": "orchestrator",
+      "to": "social",
+      "label": "دليل الاستخدام",
+      "at": "2026-12-29T00:14:31+00:00"
+    },
+    {
+      "id": "ho-f173472933",
+      "from": "orchestrator",
+      "to": "devops",
+      "label": "كود الأداة واختباراتها",
+      "at": "2026-12-29T00:14:31+00:00"
+    },
     {
       "id": "ho-07cbe6b80d",
       "from": "reviewer",
@@ -930,18 +958,18 @@
     }
   ],
   "last_run": {
-    "id": "run-20261229-001300-1702",
-    "request": "اكتب رسالة قصيرة بالعربي لأحمد تلخّص إيه اللي الشركة قدر تعمله في أول يوم، من غير مبالغة.",
+    "id": "run-20261229-001421-b488",
+    "request": "طلب تجربة للشركة: عايز أداة صغيرة تستخدمها في المتجر.\n\nالمطلوب كله في طلب واحد:\n1) مواصفة قصيرة للأداة: بتعمل إيه بالظبط، المدخلات، المخرجات، وشكل البوست الناتج.\n2) الأداة نفسها بايثون: تقرا سطر منتج بالشكل ده \"اسم المنتج | السعر | الكود\" وترجّعه بوست جاهز للنشر فيه اسم المنتج والسعر والكود ووصف قصير، ومعاها اختبارات تشتغل فعلاً.\n3) دليل استخدام بالعربي في 5 خطوات: من فين يشغل الأداة، إزاي يحط السطر، إزاي ياخد البوست، وإيه اللي يحصل لو السطر ناقص.\n\nملاحظات: مفيش مكتبات خارجية، بايثون ستاندرد بس. الأسعار بالجنيه. متخترعش أسعار أو أكواد من عندك — خدها من السطر زي ما هي.",
     "goal": "",
     "status": "failed",
-    "at": "2026-12-29T00:13:00+00:00",
+    "at": "2026-12-29T00:15:04+00:00",
     "deliverable": "",
     "tokens": 0,
-    "error": "AttributeError: module 'company.agents' has no attribute 'plan'",
+    "error": "RateLimited: gemini-3.5-flash-lite مشغول دلوقتي (429). استنى 20 ثانية وجرّب تاني.",
     "missing": [],
     "parts": []
   },
-  "server_time": "2026-12-29T00:13:01+00:00",
+  "server_time": "2026-12-29T00:15:05+00:00",
   "settings": {
     "model": "gemini-3.5-flash-lite",
     "candidates": 1,
@@ -955,5 +983,11 @@
     "updated_at": "2026-12-29T02:12:00+02:00",
     "updated_by": "إنستنكت (سقوف واقعية)"
   },
-  "candidates": 1
+  "candidates": 1,
+  "recent_requests": [
+    {
+      "at": "2026-12-29T00:15:05+00:00",
+      "request": "طلب تجربة للشركة: عايز أداة صغيرة تستخدمها في المتجر.\n\nالمطلوب كله في طلب واحد:\n1) مواصفة قصيرة للأداة: بتعمل إيه بالظبط، المدخلات، المخرجات، وشكل البوست الناتج.\n2) الأداة نفسها بايثون: تقرا سطر منتج "
+    }
+  ]
 }
