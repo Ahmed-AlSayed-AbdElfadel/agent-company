@@ -534,7 +534,7 @@ class Company:
         slug = str(project.get("slug") or "")
         if not slug:
             return
-        code = gate.extract_code(text)
+        code = gate.strip_tests(gate.extract_code(text))
         if not code.strip():
             return
         folder = self.workspace.root / slug / "code"
