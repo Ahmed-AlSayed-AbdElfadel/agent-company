@@ -170,6 +170,49 @@ def extract_code(text: str) -> str:
     return "\n\n".join(block for block in blocks if block.strip())
 
 
+TK_STUB = '''"""ستَب لtkinter: بيسمح ببناء الواجهة في بيئة من غير شاشة."""
+
+
+class _W:
+    def __init__(self, *a, **k):
+        pass
+
+    def __call__(self, *a, **k):
+        return self
+
+    def __getattr__(self, name):
+        return _W()
+
+    def __getitem__(self, key):
+        return _W()
+
+    def __setitem__(self, key, value):
+        pass
+
+    def __iter__(self):
+        return iter(())
+
+    def __str__(self):
+        return ""
+
+
+def __getattr__(name):
+    if name.isupper():
+        return name
+    return _W
+'''
+
+
+def _install_tk_stub(tmp: Path) -> None:
+    """مفيش شاشة في الفحص: بندي tkinter وهمي عشان كود الواجهة يتبني ويتفحص منطقه."""
+    package = tmp / "tkinter"
+    package.mkdir(parents=True, exist_ok=True)
+    (package / "__init__.py").write_text(TK_STUB, encoding="utf-8")
+    for name in ("ttk", "filedialog", "messagebox", "simpledialog"):
+        (package / f"{name}.py").write_text("from tkinter import _W  # noqa\n",
+                                            encoding="utf-8")
+
+
 GUI_AT_IMPORT = re.compile(
     r"\bTk\(\)|\bQApplication\(|\.mainloop\(\)|\.exec_\(\)|\bmainloop\(\)")
 
@@ -231,6 +274,8 @@ def check_code(part: dict, text: str) -> list[Issue]:
             test_path.write_text(
                 "import sys\nsys.path.insert(0, r'%s')\nfrom part import *  # noqa\n%s\n" % (tmp, tests),
                 encoding="utf-8")
+            if "tkinter" in code:
+                _install_tk_stub(Path(tmp))
             env = {k: v for k, v in os.environ.items() if k != "DISPLAY"}
             env["MPLBACKEND"] = "Agg"
             run = subprocess.run([sys.executable, "-m", "pytest", "-q", str(test_path)],
