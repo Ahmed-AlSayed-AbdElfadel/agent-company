@@ -328,7 +328,15 @@ class Company:
                 return self._review_external(run_id, index, part, request, title, reply)
             if str(part.get("owner") or "company") == "wabi":
                 return self._wabi_handoff(index, part, request, title)
-            return self._run_part_inner(run_id, index, part, request, title)
+            try:
+                return self._run_part_inner(run_id, index, part, request, title)
+            except BudgetHold:
+                raise
+            except Exception as exc:  # noqa: BLE001 - عطل جزء مش يوقّع الدورة
+                return {"id": part.get("id") or f"p{index + 1}", "title": title,
+                        "kind": part.get("kind"), "dept": part.get("dept"),
+                        "verdict": "rejected", "chars": 0, "attempts": 0,
+                        "reasons": [f"{type(exc).__name__}: {exc}"[:300]]}
         except BudgetHold as exc:
             # السقف خلص: الجزء بيتأجل لدورة جاية، مش بيفشّل الشركة كلها
             return {"id": part.get("id") or f"p{index + 1}", "title": title,
@@ -470,8 +478,13 @@ class Company:
             code = gate.extract_code(text)
             if not code.strip():
                 break
-            more = self._step(part.get("id") or "part", "writer", "بيكمّل الكود المقطوع",
-                              lambda: agents.continue_code(self.llm, part, code))["data"]["text"]
+            try:
+                more = self._step(part.get("id") or "part", "writer",
+                                  "بيكمّل الكود المقطوع",
+                                  lambda: agents.continue_code(self.llm, part, code)
+                                  )["data"]["text"]
+            except Exception:  # noqa: BLE001 - التكملة مساعدة، مش شرط للدورة
+                break
             more = more.strip()
             if more.startswith("```"):
                 more = more.strip("`").replace("python", "", 1).strip()
