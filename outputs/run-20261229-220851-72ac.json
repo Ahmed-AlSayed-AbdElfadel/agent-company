@@ -1,0 +1,154 @@
+{
+  "id": "run-20261229-220851-72ac",
+  "request": "استكمال بعد الانقطاع: دورة اتقطعت تكمّل من نفس النقطة مش من الأول.",
+  "goal": "استكمال دورة العمل بعد الانقطاع من نفس النقطة بدون إعادة البداية، مع الاعتماد على الميزات الحالية مثل ميزانية التوكِنز، التقرير اليومي، ولوحة الطلبات.",
+  "status": "partial",
+  "parts": [
+    {
+      "id": "part_1",
+      "title": "حفظ واستعادة حالة تقدم دورة العمل",
+      "kind": "code",
+      "dept": "engineering",
+      "seat": "frontend",
+      "verdict": "approved",
+      "reasons": [],
+      "score": 10,
+      "attempts": 1,
+      "text": "ده كود بايثون كامل وشغال بمكتبات بايثون القياسية بس (`json` و `os`) لحفظ واستعادة حالة تقدم الدورة، بحيث تبدأ من آخر نقطة ناجحة من غير إعادة الأجزاء المكتملة.\n\n```python\nimport json\nimport os\n\nclass CourseProgressManager:\n    def __init__(self, state_file=\"course_state.json\"):\n        self.state_file = state_file\n\n    def save_progress(self, completed_parts):\n        data = {\"completed_parts\": completed_parts}\n        with open(self.state_file, \"w\", encoding=\"utf-8\") as f:\n            json.dump(data, f, ensure_ascii=False, indent=4)\n\n    def load_progress(self):\n        if not os.path.exists(self.state_file):\n            return []\n        try:\n            with open(self.state_file, \"r\", encoding=\"utf-8\") as f:\n                data = json.load(f)\n                return data.get(\"completed_parts\", [])\n        except json.JSONDecodeError:\n            return []\n\n    def get_next_part(self, all_parts):\n        completed = self.load_progress()\n        for part in all_parts:\n            if part not in completed:\n                return part\n        return None\n\n    def complete_part(self, part_name, all_parts):\n        completed = self.load_progress()\n        if part_name not in completed:\n            completed.append(part_name)\n            self.save_progress(completed)\n```\n\nده بلوك الاختبارات للتأكد من تطابق معايير القبول:\n\n```python\nimport os\n\ndef run_tests():\n    test_file = \"test_state.json\"\n    manager = CourseProgressManager(state_file=test_file)\n    \n    if os.path.exists(test_file):\n        os.remove(test_file)\n\n    all_parts = [\"part_1\", \"part_2\", \"part_3\", \"part_4\"]\n\n    assert manager.get_next_part(all_parts) == \"part_1\"\n\n    manager.complete_part(\"part_1\", all_parts)\n    assert manager.load_progress() == [\"part_1\"]\n    assert manager.get_next_part(all_parts) == \"part_2\"\n\n    manager.complete_part(\"part_2\", all_parts)\n    \n    manager_restarted = CourseProgressManager(state_file=test_file)\n    assert manager_restarted.load_progress() == [\"part_1\", \"part_2\"]\n    assert manager_restarted.get_next_part(all_parts) == \"part_3\"\n\n    if os.path.exists(test_file):\n        os.remove(test_file)\n    \n    print(\"جميع الاختبارات تمت بنجاح!\")\n\nif __name__ == \"__main__\":\n    run_tests()\n```",
+      "chars": 2217,
+      "attempts_log": [
+        {
+          "attempt": 1,
+          "chars": 2217,
+          "issues": [],
+          "grade": {
+            "met": 3,
+            "total": 3,
+            "criteria": [
+              {
+                "criterion": "يتم حفظ حالة الأجزاء في ملف JSON محلي بعد كل جزء مكتمل",
+                "met": true,
+                "evidence": "with open(self.state_file, \"w\", encoding=\"utf-8\") as f: json.dump(data, f"
+              },
+              {
+                "criterion": "تستأنف الدورة التنفيذ من أول جزء غير مكتمل بعد إعادة التشغيل",
+                "met": true,
+                "evidence": "for part in all_parts: if part not in completed: return part"
+              },
+              {
+                "criterion": "لا يتم إعادة تنفيذ الأجزاء التي تم اكتمالها مسبقاً",
+                "met": true,
+                "evidence": "assert manager_restarted.get_next_part(all_parts) == \"part_3\""
+              }
+            ]
+          },
+          "review": {
+            "verdict": "approve",
+            "reasons": [
+              "كل معايير القبول متحققة بدلة وبأدلة واضحة في الكود والاختبارات",
+              "الفحص الآلي خالٍ تماماً من المشاكل الحاجمة",
+              "الكود مكتوب بطريقة نظيفة وشغالة ومستندة للمكتبات القياسية فقط"
+            ],
+            "score": 10,
+            "fix_hint": "الكود ممتاز ومستوفي لجميع الشروط ولا يحتاج لأي تعديل."
+          }
+        }
+      ],
+      "folder": "proj-project-28d187/part_1"
+    },
+    {
+      "id": "part_2",
+      "title": "ربط نقطة الاستئناف بلوحة الطلبات وميزانية التوكنز",
+      "kind": "code",
+      "dept": "engineering",
+      "seat": "app_eng",
+      "verdict": "rejected",
+      "reasons": [
+        "اختبارات الكود فشلت: ---------------------------------------------------------------------- / Ran 1 test in 0.001s /  / FAILED (errors=1)"
+      ],
+      "score": 4,
+      "attempts": 3,
+      "text": "إليك تطبيق لوحة الطلبات ومراقبة ميزانية التوكنز لدعم استئناف الدورات المنقطعة، مكتوباً بمكتبات بايثون القياسية فقط وبدون أي أجزاء مقطوعة، مع ضمان عدم تشغيل الواجهة وقت الاستيراد.\n\n```python\nimport sqlite3\nimport tkinter as tk\nfrom tkinter import messagebox, ttk\nfrom datetime import datetime\n\nclass ResumeDashboardApp:\n    def __init__(self, root=None):\n        self.root = root\n        if self.root:\n            self.root.title(\"لوحة الطلبات ومراقبة ميزانية التوكنز - الاستئناف\")\n            self.root.geometry(\"850x650\")\n        \n        self.conn = sqlite3.connect(\":memory:\")\n        self.create_mock_db()\n        \n        if self.root:\n            self.create_widgets()\n            self.load_data()\n\n    def create_mock_db(self):\n        cursor = self.conn.cursor()\n        cursor.execute(\"\"\"\n            CREATE TABLE orders (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                order_name TEXT,\n                status TEXT,\n                tokens_required INTEGER,\n                resumed INTEGER\n            )\n        \"\"\")\n        cursor.execute(\"\"\"\n            CREATE TABLE token_budget (\n                id INTEGER PRIMARY KEY,\n                total_budget INTEGER,\n                used_tokens INTEGER\n            )\n        \"\"\")\n        cursor.execute(\"\"\"\n            CREATE TABLE daily_reports (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                timestamp TEXT,\n                event_type TEXT,\n                details TEXT\n            )\n        \"\"\")\n        \n        cursor.execute(\"INSERT INTO token_budget (id, total_budget, used_tokens) VALUES (1, 10000, 2500)\")\n        cursor.execute(\"INSERT INTO orders (order_name, status, tokens_required, resumed) VALUES ('طلب تحليل البيانات', 'منقطع', 1500, 0)\")\n        cursor.execute(\"INSERT INTO orders (order_name, status, tokens_required, resumed) VALUES ('طلب توليد التقارير', 'نشط', 800, 0)\")\n        self.conn.commit()\n\n    def create_widgets(self):\n        main_frame = ttk.Frame(self.root, padding=\"15\")\n        main_frame.pack(fill=tk.BOTH, expand=True)\n\n        budget_frame = ttk.LabelFrame(main_frame, text=\"ميزانية التوكنز\", padding=\"10\")\n        budget_frame.pack(fill=tk.X, padx=5, pady=5)\n\n        self.budget_label = ttk.Label(budget_frame, text=\"\", font=(\"Arial\", 11, \"bold\"))\n        self.budget_label.pack(anchor=tk.W)\n\n        orders_frame = ttk.LabelFrame(main_frame, text=\"قائمة الطلبات\", padding=\"10\")\n        orders_frame.pack(fill=tk.BOTH, expand=True, padx=5, pady=5)\n\n        columns = (\"id\", \"order_name\", \"status\", \"tokens_required\", \"resumed\")\n        self.tree = ttk.Treeview(orders_frame, columns=columns, show=\"headings\")\n        \n        self.tree.heading(\"id\", text=\"المعرف\")\n        self.tree.heading(\"order_name\", text=\"اسم الطلب\")\n        self.tree.heading(\"status\", text=\"الحالة\")\n        self.tree.heading(\"tokens_required\", text=\"التوكنز المطلوبة\")\n        self.tree.heading(\"resumed\", text=\"مؤشر الاستئناف\")\n\n        self.tree.column(\"id\", width=50)\n        self.tree.column(\"order_name\", width=200)\n        self.tree.column(\"status\", width=100)\n        self.tree.column(\"tokens_required\", width=120)\n        self.tree.column(\"resumed\", width=120)\n\n        self.tree.pack(fill=tk.BOTH, expand=True, side=tk.LEFT)\n\n        scrollbar = ttk.Scrollbar(orders_frame, orient=tk.VERTICAL, command=self.tree.yview)\n        scrollbar.pack(side=tk.RIGHT, fill=tk.Y)\n        self.tree.configure(yscrollcommand=scrollbar.set)\n\n        btn_frame = ttk.Frame(main_frame, padding=\"10\")\n        btn_frame.pack(fill=tk.X, padx=5, pady=5)\n\n        resume_btn = ttk.Button(btn_frame, text=\"استئناف الطلب المحدد\", command=self.resume_order)\n        resume_btn.pack(side=tk.LEFT, padx=5)\n\n        report_btn = ttk.Button(btn_frame, text=\"عرض التقرير اليومي المختصر\", command=self.show_reports)\n        report_btn.pack(side=tk.LEFT, padx=5)\n\n    def load_data(self):\n        for row in self.tree.get_children():\n            self.tree.delete(row)\n\n        cursor = self.conn.cursor()\n        cursor.execute(\"SELECT id, order_name, status, tokens_required, resumed FROM orders\")\n        for row in cursor.fetchall():\n            resumed_text = \"جارٍ الاستئناف\" if row[4] == 1 else (\"منقطع\" if row[2] == \"منقطع\" else \"عادي\")\n            self.tree.insert(\"\", tk.END, values=(row[0], row[1], row[2], row[3], resumed_text))\n\n        cursor.execute(\"SELECT total_budget, used_tokens FROM token_budget WHERE id = 1\")\n        budget_row = cursor.fetchone()\n        if budget_row:\n            total, used = budget_row\n            remaining = total - used\n            self.budget_label.config(text=f\"إجمالي الميزانية: {total} | المستخدم: {used} | المتبقي: {remaining}\")\n\n    def resume_order(self):\n        selected_item = self.tree.selection()\n        if not selected_item:\n            if self.root:\n                messagebox.showwarning(\"تنبيه\", \"الرجاء اختيار طلب للاستئناف\")\n            return False\n\n        item_values = self.tree.item(selected_item, \"values\")\n        order_id = int(item_values[0])\n        tokens_required = int(item_values[3])\n\n        cursor = self.conn.cursor()\n        cursor.execute(\"SELECT total_budget, used_tokens FROM token_budget WHERE id = 1\")\n        total_budget, used_tokens = cursor.fetchone()\n        remaining_budget = total_budget - used_tokens\n\n        if tokens_required > remaining_budget:\n            if self.root:\n                messagebox.showerror(\"خطأ ميزانية\", \"رصيد التوكنز الحالي لا يكفي لمتابعة الأجزاء المتبقية!\")\n            return False\n\n        new_used_tokens = used_tokens + tokens_required\n        cursor.execute(\"UPDATE token_budget SET used_tokens = ? WHERE id = 1\", (new_used_tokens,))\n        cursor.execute(\"UPDATE orders SET status = 'مستأنف وجاري', tokens_required = 0, resumed = 1 WHERE id = ?\", (order_id,))\n        \n        timestamp = datetime.now().strftime(\"%Y-%m-%d %H:%M:%S\")\n        cursor.execute(\"INSERT INTO daily_reports (timestamp, event_type, details) VALUES (?, ?, ?)\", \n                       (timestamp, \"استئناف دورة\", f\"تم استئناف الطلب رقم {order_id} بنجاح واستهلاك {tokens_required} توكن\"))\n        \n        self.conn.commit()\n        \n        if self.root:\n            self.load_data()\n            messagebox.showinfo(\"نجاح\", \"تم استئناف الطلب والتحقق من الميزانية وتسجيل الحدث بنجاح\")\n        return True\n\n    def show_reports(self):\n        cursor = self.conn.cursor()\n        cursor.execute(\"SELECT timestamp, event_type, details FROM daily_reports\")\n        reports = cursor.fetchall()\n        \n        report_window = tk.Toplevel(self.root) if self.root else tk.Tk()\n        report_window.title(\"التقرير اليومي المختصر\")\n        report_window.geometry(\"600x400\")\n        \n        rep_tree = ttk.Treeview(report_window, columns=(\"time\", \"type\", \"details\"), show=\"headings\")\n        rep_tree.heading(\"time\", text=\"الوقت\")\n        rep_tree.heading(\"type\", text=\"نوع الحدث\")\n        rep_tree.heading(\"details\", text=\"التفاصيل\")\n        rep_tree.pack(fill=tk.BOTH, expand=True, padding=10)\n        \n        for r in reports:\n            rep_tree.insert(\"\", tk.END, values=r)\n\nif __name__ == \"__main__\":\n    root = tk.Tk()\n    app = ResumeDashboardApp(root)\n    root.mainloop()\n```\n\n```python\nimport unittest\nimport tkinter as tk\n\nclass TestResumeDashboard(unittest.TestCase):\n    def test_resume_process_and_budget(self):\n        app = ResumeDashboardApp(None)\n        \n        cursor = app.conn.cursor()\n        cursor.execute(\"SELECT tokens_required FROM orders WHERE id = 1\")\n        tokens_req = cursor.fetchone()[0]\n        \n        cursor.execute(\"SELECT total_budget, used_tokens FROM token_budget WHERE id = 1\")\n        total, used = cursor.fetchone()\n        self.assertGreaterEqual(total - used, tokens_req)\n        \n        class DummyTree:\n            def selection(self):\n                return ('I001',)\n            def item(self, item_id, column):\n                return {'values': (1, 'طلب تحليل البيانات', 'منقطع', 1500, 0)}\n                \n        app.tree = DummyTree()\n        \n        result = app.resume_order()\n        self.assertTrue(result)\n        \n        cursor.execute(\"SELECT resumed FROM orders WHERE id = 1\")\n        resumed_val = cursor.fetchone()[0]\n        self.assertEqual(resumed_val, 1)\n        \n        cursor.execute(\"SELECT event_type FROM daily_reports\")\n        report_event = cursor.fetchone()[0]\n        self.assertEqual(report_event, \"استئناف دورة\")\n\nif __name__ == \"__main__\":\n    unittest.main()\n```",
+      "chars": 8445,
+      "attempts_log": [
+        {
+          "attempt": 1,
+          "chars": 8494,
+          "issues": [],
+          "grade": {
+            "met": 3,
+            "total": 3,
+            "criteria": [
+              {
+                "criterion": "تظهر لوحة الطلبات مؤشر بصري يوضح أن الدورة في حالة استئناف",
+                "met": true,
+                "evidence": "resumed_text = \"🔄 في حالة استئناف\" if row[4] == 1 else \"عادي\""
+              },
+              {
+                "criterion": "يتم التحقق من رصيد التوكنز الحالي قبل متابعة الأجزاء المتبقية",
+                "met": true,
+                "evidence": "if remaining < tokens_needed: messagebox.showerror"
+              },
+              {
+                "criterion": "يتم تسجيل أحداث الانقطاع والاستئناف في التقرير اليومي المختصر",
+                "met": true,
+                "evidence": "cursor.execute(\"INSERT INTO daily_reports (timestamp, event_type, details)"
+              }
+            ]
+          },
+          "review": {
+            "verdict": "reject",
+            "reasons": [
+              "الكود البرمجي غير مكتمل ومبتور في النهاية عند جملة إدخال التقرير اليومي.",
+              "وجود خطأ نحوي (syntax error) نتيجة قطع النص في سطر الاتصال بقاعدة البيانات لعمل INSERT."
+            ],
+            "score": 4,
+            "fix_hint": "يجب استكمال كود البايثون المبتور وإغلاق الأقواس وجمل الاستعلام بشكل صحيح لضمان عمل التطبيق بدون أخطاء تشغيلية."
+          }
+        },
+        {
+          "attempt": 2,
+          "chars": 7794,
+          "issues": [
+            {
+              "code": "tests_failed",
+              "message": "اختبارات الكود فشلت: ---------------------------------------------------------------------- / Ran 1 test in 0.001s /  / FAILED (errors=1)",
+              "severity": "block"
+            }
+          ],
+          "grade": null,
+          "review": null,
+          "rejected_by": "الفحص الآلي"
+        },
+        {
+          "attempt": 3,
+          "chars": 8445,
+          "issues": [
+            {
+              "code": "tests_failed",
+              "message": "اختبارات الكود فشلت: ---------------------------------------------------------------------- / Ran 1 test in 0.001s /  / FAILED (errors=1)",
+              "severity": "block"
+            }
+          ],
+          "grade": null,
+          "review": null,
+          "rejected_by": "الفحص الآلي"
+        }
+      ],
+      "folder": "proj-project-28d187/part_2"
+    }
+  ],
+  "missing": [
+    "ربط نقطة الاستئناف بلوحة الطلبات وميزانية التوكنز",
+    "تعديل واجهات المستخدم للهواتف المحمولة بالكامل لأنها موجودة مسبقاً",
+    "تغيير نظام إدارة ميزانية التوكنز الأساسي"
+  ],
+  "queued": [],
+  "assembly_issues": [],
+  "out_of_scope": [
+    "تعديل واجهات المستخدم للهواتف المحمولة بالكامل لأنها موجودة مسبقاً",
+    "تغيير نظام إدارة ميزانية التوكنز الأساسي"
+  ],
+  "deliverable": "outputs/run-20261229-220851-72ac.md",
+  "finished_at": "2026-12-29T22:09:21+00:00"
+}

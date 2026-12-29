@@ -73,6 +73,15 @@
 | ملف التشغيل الرئيسي للسيستم CLI | proj-project-101930/part_3 | frontend | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-101930/part_3/test_part.py |
 | واجهة عرض ميزانية التوكينز اليومية | proj-project-101930/part_4 | graphic | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-101930/part_4/test_part.py |
 
+## proj-project-28d187 — استكمال بعد الانقطاع: دورة اتقطعت تكمّل من نفس النقطة مش من 
+
+الطلب: استكمال بعد الانقطاع: دورة اتقطعت تكمّل من نفس النقطة مش من الأول.
+
+| الجزء | الفولدر | الوكيل | الحالة | ملفات | اختبار |
+|-------|---------|--------|--------|-------|--------|
+| حفظ واستعادة حالة تقدم دورة العمل | proj-project-28d187/part_1 | frontend | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-28d187/part_1/test_part.py |
+| ربط نقطة الاستئناف بلوحة الطلبات وميزانية التوكنز | proj-project-28d187/part_2 | app_eng | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-28d187/part_2/test_part.py |
+
 ## proj-project-29df27 — ذاكرة المشاريع: كل طلب جديد يقرا شغل نفس المشروع القديم ويكم
 
 الطلب: ذاكرة المشاريع: كل طلب جديد يقرا شغل نفس المشروع القديم ويكمّل عليه بدل ما يبدأ من الصفر.

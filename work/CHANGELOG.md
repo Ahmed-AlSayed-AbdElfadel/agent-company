@@ -84,3 +84,5 @@
 | 2026-12-29T15:58:21+00:00 | proj-project-101930 | part_2 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
 | 2026-12-29T15:58:21+00:00 | proj-project-101930 | part_3 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
 | 2026-12-29T15:58:21+00:00 | proj-project-101930 | part_4 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
+| 2026-12-29T22:09:20+00:00 | proj-project-28d187 | part_1 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
+| 2026-12-29T22:09:20+00:00 | proj-project-28d187 | part_2 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب واترفض (محاولات 3) | اختبارات الكود فشلت: ---------------------------------------------------------------------- / Ran 1 test in 0.001s /  / FAILED (errors=1) |

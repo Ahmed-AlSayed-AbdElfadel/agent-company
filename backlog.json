@@ -101,8 +101,11 @@
   {
     "id": "b13",
     "request": "استكمال بعد الانقطاع: دورة اتقطعت تكمّل من نفس النقطة مش من الأول.",
-    "status": "pending",
-    "note": ""
+    "status": "in_progress",
+    "note": "",
+    "run_id": "run-20261229-220851-72ac",
+    "deliverable": "outputs/run-20261229-220851-72ac.md",
+    "finished_at": "2026-12-29T22:09:21+00:00"
   },
   {
     "id": "b14",

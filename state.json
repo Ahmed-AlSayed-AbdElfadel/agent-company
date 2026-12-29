@@ -6,16 +6,16 @@
     "mode": "live",
     "model": "gemini-3.5-flash-lite",
     "created_at": "2026-12-27T23:53:25+02:00",
-    "updated_at": "2026-12-29T15:58:47+00:00",
+    "updated_at": "2026-12-29T22:09:21+00:00",
     "usage": {
       "date": "2026-12-29",
-      "runs": 38
+      "runs": 39
     },
     "last_skip": {
       "at": "2026-12-29T04:25:27+00:00",
       "reason": "الحد اليومي خلص (24/24)"
     },
-    "last_cycle_end": "2026-12-29T15:58:46+00:00"
+    "last_cycle_end": "2026-12-29T22:09:21+00:00"
   },
   "departments": [
     {
@@ -60,10 +60,10 @@
     }
   ],
   "totals": {
-    "tasks_done": 35,
+    "tasks_done": 36,
     "tasks_failed": 6,
     "running": false,
-    "tokens_today": 16854
+    "tokens_today": 21064
   },
   "seats": [
     {
@@ -124,10 +124,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 55812,
-      "last_summary": "خطة 4 أجزاء: تطوير نظام تتبع ميزانية التوكينز اليومية لكل وكيل مع تنبيهات استباقية قبل الوصول للسقف المحدد.",
-      "updated_at": "2026-12-29T15:58:46+00:00",
-      "tokens_today": 1565,
+      "tokens": 57151,
+      "last_summary": "خطة 2 أجزاء: استكمال دورة العمل بعد الانقطاع من نفس النقطة بدون إعادة البداية، مع الاعتماد على الميزات الحالية مثل ميزانية التوكِنز، التقرير اليومي، ولوحة الطلب",
+      "updated_at": "2026-12-29T22:09:21+00:00",
+      "tokens_today": 1339,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -142,7 +142,7 @@
       "task": "",
       "tokens": 469,
       "last_summary": "مراجعة 2026-12-27: نقلل توكن المراجعة نفسها",
-      "updated_at": "2026-12-29T15:58:46+00:00",
+      "updated_at": "2026-12-29T22:09:21+00:00",
       "tokens_today": 0,
       "model": "gemini-3.1-flash-lite"
     },
@@ -158,7 +158,7 @@
       "task": "",
       "tokens": 2288,
       "last_summary": "هيكلة الواجهة الرئيسية HTML: اتقبل",
-      "updated_at": "2026-12-29T15:58:46+00:00",
+      "updated_at": "2026-12-29T22:09:21+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -174,7 +174,7 @@
       "task": "",
       "tokens": 6127,
       "last_summary": "تصميم",
-      "updated_at": "2026-12-29T15:58:46+00:00",
+      "updated_at": "2026-12-29T22:09:21+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -190,8 +190,8 @@
       "task": "",
       "tokens": 1975,
       "last_summary": "واجهة عرض ميزانية التوكينز اليومية: اتقبل",
-      "updated_at": "2026-12-29T15:58:46+00:00",
-      "tokens_today": 1282,
+      "updated_at": "2026-12-29T22:09:21+00:00",
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -206,7 +206,7 @@
       "task": "",
       "tokens": 2334,
       "last_summary": "تنسيق الواجهة CSS: اتقبل",
-      "updated_at": "2026-12-29T15:58:46+00:00",
+      "updated_at": "2026-12-29T22:09:21+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -222,7 +222,7 @@
       "task": "",
       "tokens": 68424,
       "last_summary": "كود سكريبت لتوليد التقرير اليومي وتصديره: اتقبل",
-      "updated_at": "2026-12-29T15:58:46+00:00",
+      "updated_at": "2026-12-29T22:09:21+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -236,10 +236,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 36054,
-      "last_summary": "ملف التشغيل الرئيسي للسيستم CLI: اتقبل",
-      "updated_at": "2026-12-29T15:58:46+00:00",
-      "tokens_today": 2829,
+      "tokens": 37462,
+      "last_summary": "حفظ واستعادة حالة تقدم دورة العمل: اتقبل",
+      "updated_at": "2026-12-29T22:09:21+00:00",
+      "tokens_today": 1408,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -254,7 +254,7 @@
       "task": "",
       "tokens": 10426,
       "last_summary": "شاشة مراجعة المنشورات والتعديل: اتقبل",
-      "updated_at": "2026-12-29T15:58:46+00:00",
+      "updated_at": "2026-12-29T22:09:21+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -270,7 +270,7 @@
       "task": "",
       "tokens": 65929,
       "last_summary": "استراتيجية وكيل الأمن للمشاريع المفتوحة (محاولة 1)",
-      "updated_at": "2026-12-29T15:58:46+00:00",
+      "updated_at": "2026-12-29T22:09:21+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -286,7 +286,7 @@
       "task": "",
       "tokens": 28397,
       "last_summary": "نقطة الدخول الرئيسية: اتقبل",
-      "updated_at": "2026-12-29T15:58:46+00:00",
+      "updated_at": "2026-12-29T22:09:21+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -300,10 +300,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 109971,
-      "last_summary": "2/2 معيار",
-      "updated_at": "2026-12-29T15:58:46+00:00",
-      "tokens_today": 3258,
+      "tokens": 113361,
+      "last_summary": "3/3 معيار",
+      "updated_at": "2026-12-29T22:09:21+00:00",
+      "tokens_today": 3390,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -316,10 +316,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 155558,
-      "last_summary": "approve — 9/10",
-      "updated_at": "2026-12-29T15:58:46+00:00",
-      "tokens_today": 5152,
+      "tokens": 159374,
+      "last_summary": "reject — 4/10",
+      "updated_at": "2026-12-29T22:09:21+00:00",
+      "tokens_today": 3816,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -334,8 +334,8 @@
       "task": "",
       "tokens": 11385,
       "last_summary": "2/2 معيار",
-      "updated_at": "2026-12-29T15:58:46+00:00",
-      "tokens_today": 955,
+      "updated_at": "2026-12-29T22:09:21+00:00",
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -350,7 +350,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T15:58:46+00:00",
+      "updated_at": "2026-12-29T22:09:21+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -366,7 +366,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T15:58:46+00:00",
+      "updated_at": "2026-12-29T22:09:21+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -380,10 +380,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 12967,
+      "tokens": 13342,
       "last_summary": "ملخص",
-      "updated_at": "2026-12-29T15:58:46+00:00",
-      "tokens_today": 374,
+      "updated_at": "2026-12-29T22:09:21+00:00",
+      "tokens_today": 375,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -398,7 +398,7 @@
       "task": "",
       "tokens": 2080,
       "last_summary": "دليل الاستخدام: اتقبل",
-      "updated_at": "2026-12-29T15:58:46+00:00",
+      "updated_at": "2026-12-29T22:09:21+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -414,7 +414,7 @@
       "task": "",
       "tokens": 2175,
       "last_summary": "مواصفات الأداة (محاولة 1)",
-      "updated_at": "2026-12-29T15:58:46+00:00",
+      "updated_at": "2026-12-29T22:09:21+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -430,7 +430,7 @@
       "task": "",
       "tokens": 2510,
       "last_summary": "قالب التقرير اليومي وتجميع البيانات: اتقبل",
-      "updated_at": "2026-12-29T15:58:46+00:00",
+      "updated_at": "2026-12-29T22:09:21+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -446,7 +446,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T15:58:46+00:00",
+      "updated_at": "2026-12-29T22:09:21+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -462,7 +462,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T15:58:46+00:00",
+      "updated_at": "2026-12-29T22:09:21+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -478,7 +478,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T15:58:46+00:00",
+      "updated_at": "2026-12-29T22:09:21+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -494,8 +494,8 @@
       "task": "",
       "tokens": 1439,
       "last_summary": "هيكل قاعدة البيانات لتتبع استهلاك التوكنز: اتقبل",
-      "updated_at": "2026-12-29T15:58:46+00:00",
-      "tokens_today": 1439,
+      "updated_at": "2026-12-29T22:09:21+00:00",
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -510,7 +510,7 @@
       "task": "",
       "tokens": 799,
       "last_summary": "استخراج حالة الطلبات والأجزاء المرفوضة من لوحة الطلبات: اتقبل",
-      "updated_at": "2026-12-29T15:58:46+00:00",
+      "updated_at": "2026-12-29T22:09:21+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -526,7 +526,7 @@
       "task": "",
       "tokens": 3823,
       "last_summary": "مواصفة الأداة (محاولة 2)",
-      "updated_at": "2026-12-29T15:58:46+00:00",
+      "updated_at": "2026-12-29T22:09:21+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -542,7 +542,7 @@
       "task": "",
       "tokens": 861,
       "last_summary": "اقترح 3 حاجات (معتمد للمراجعة)",
-      "updated_at": "2026-12-29T15:58:46+00:00",
+      "updated_at": "2026-12-29T22:09:21+00:00",
       "tokens_today": 0,
       "model": "gemma-4-26b-a4b-it"
     },
@@ -558,7 +558,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T15:58:46+00:00",
+      "updated_at": "2026-12-29T22:09:21+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -574,7 +574,7 @@
       "task": "",
       "tokens": 49593,
       "last_summary": "أداة فحص الصلاحيات الأساسية (محاولة 1)",
-      "updated_at": "2026-12-29T15:58:46+00:00",
+      "updated_at": "2026-12-29T22:09:21+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -588,10 +588,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 44604,
-      "last_summary": "هيكل قاعدة بيانات الذاكرة: اتقبل",
-      "updated_at": "2026-12-29T15:58:46+00:00",
-      "tokens_today": 0,
+      "tokens": 55340,
+      "last_summary": "ربط نقطة الاستئناف بلوحة الطلبات وميزانية التوكنز: اترفض",
+      "updated_at": "2026-12-29T22:09:21+00:00",
+      "tokens_today": 10736,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -606,7 +606,7 @@
       "task": "",
       "tokens": 46988,
       "last_summary": "دالة قراءة الذاكرة في الطلب الجديد: اتقبل",
-      "updated_at": "2026-12-29T15:58:46+00:00",
+      "updated_at": "2026-12-29T22:09:21+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -622,7 +622,7 @@
       "task": "",
       "tokens": 19796,
       "last_summary": "محرك صياغة منشورات تليجرام: اترفض",
-      "updated_at": "2026-12-29T15:58:46+00:00",
+      "updated_at": "2026-12-29T22:09:21+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -638,7 +638,7 @@
       "task": "",
       "tokens": 14903,
       "last_summary": "اختبارات الوحدة للتطبيق: اترفض",
-      "updated_at": "2026-12-29T15:58:46+00:00",
+      "updated_at": "2026-12-29T22:09:21+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     }
@@ -775,6 +775,34 @@
     }
   ],
   "handoffs": [
+    {
+      "id": "ho-30f5794710",
+      "from": "orchestrator",
+      "to": "app_eng",
+      "label": "ربط نقطة الاستئناف بلوحة الطلبات وميزانية التوكنز",
+      "at": "2026-12-29T22:09:20+00:00"
+    },
+    {
+      "id": "ho-46f36e3137",
+      "from": "orchestrator",
+      "to": "app_eng",
+      "label": "ربط نقطة الاستئناف بلوحة الطلبات وميزانية التوكنز",
+      "at": "2026-12-29T22:09:14+00:00"
+    },
+    {
+      "id": "ho-58a0d70bc1",
+      "from": "orchestrator",
+      "to": "app_eng",
+      "label": "ربط نقطة الاستئناف بلوحة الطلبات وميزانية التوكنز",
+      "at": "2026-12-29T22:08:58+00:00"
+    },
+    {
+      "id": "ho-01a16d68d3",
+      "from": "orchestrator",
+      "to": "frontend",
+      "label": "حفظ واستعادة حالة تقدم دورة العمل",
+      "at": "2026-12-29T22:08:55+00:00"
+    },
     {
       "id": "ho-e66ce07836",
       "from": "orchestrator",
@@ -1026,85 +1054,42 @@
       "to": "software_eng",
       "label": "واجهة مراجعة المنشورات",
       "at": "2026-12-29T05:50:22+00:00"
-    },
-    {
-      "id": "ho-3950b167f0",
-      "from": "orchestrator",
-      "to": "software_eng",
-      "label": "واجهة مراجعة المنشورات",
-      "at": "2026-12-29T05:50:20+00:00"
-    },
-    {
-      "id": "ho-a64248d712",
-      "from": "orchestrator",
-      "to": "software_eng",
-      "label": "واجهة مراجعة المنشورات",
-      "at": "2026-12-29T05:50:11+00:00"
-    },
-    {
-      "id": "ho-45669a877b",
-      "from": "orchestrator",
-      "to": "data_eng",
-      "label": "وحدة معالجة ملفات CSV",
-      "at": "2026-12-29T05:50:10+00:00"
-    },
-    {
-      "id": "ho-80290ed15f",
-      "from": "orchestrator",
-      "to": "windows",
-      "label": "محرك صياغة منشورات تليجرام",
-      "at": "2026-12-29T05:50:10+00:00"
     }
   ],
   "last_run": {
-    "id": "run-20261229-155757-2046",
-    "request": "ميزانية توكنز ظاهرة: كل وكيل صرف كام النهاردة وتنبيه قبل السقف.",
-    "goal": "تطوير نظام تتبع ميزانية التوكينز اليومية لكل وكيل مع تنبيهات استباقية قبل الوصول للسقف المحدد.",
+    "id": "run-20261229-220851-72ac",
+    "request": "استكمال بعد الانقطاع: دورة اتقطعت تكمّل من نفس النقطة مش من الأول.",
+    "goal": "استكمال دورة العمل بعد الانقطاع من نفس النقطة بدون إعادة البداية، مع الاعتماد على الميزات الحالية مثل ميزانية التوكِنز، التقرير اليومي، ولوحة الطلبات.",
     "status": "partial",
-    "at": "2026-12-29T15:58:46+00:00",
-    "deliverable": "outputs/run-20261229-155757-2046.md",
+    "at": "2026-12-29T22:09:21+00:00",
+    "deliverable": "outputs/run-20261229-220851-72ac.md",
     "tokens": 0,
     "error": "",
     "missing": [
-      "ربط نظام التوكنز ببوابات الدفع الخارجية لشراء توكنز إضافية",
-      "تعديل حدود السقف بشكل آلي دون الرجوع للإدارة"
+      "ربط نقطة الاستئناف بلوحة الطلبات وميزانية التوكنز",
+      "تعديل واجهات المستخدم للهواتف المحمولة بالكامل لأنها موجودة مسبقاً",
+      "تغيير نظام إدارة ميزانية التوكنز الأساسي"
     ],
     "parts": [
       {
-        "title": "هيكل قاعدة البيانات لتتبع استهلاك التوكنز",
-        "verdict": "approved",
-        "score": 9,
-        "attempts": 1,
-        "seat": "ai_eng",
-        "kind": "code"
-      },
-      {
-        "title": "دالة حساب الاستهلاك وإرسال التنبيهات",
-        "verdict": "approved",
-        "score": 9,
-        "attempts": 1,
-        "seat": "frontend",
-        "kind": "code"
-      },
-      {
-        "title": "ملف التشغيل الرئيسي للسيستم CLI",
-        "verdict": "approved",
-        "score": 9,
-        "attempts": 1,
-        "seat": "frontend",
-        "kind": "code"
-      },
-      {
-        "title": "واجهة عرض ميزانية التوكينز اليومية",
+        "title": "حفظ واستعادة حالة تقدم دورة العمل",
         "verdict": "approved",
         "score": 10,
         "attempts": 1,
-        "seat": "graphic",
-        "kind": "text"
+        "seat": "frontend",
+        "kind": "code"
+      },
+      {
+        "title": "ربط نقطة الاستئناف بلوحة الطلبات وميزانية التوكنز",
+        "verdict": "rejected",
+        "score": 4,
+        "attempts": 3,
+        "seat": "app_eng",
+        "kind": "code"
       }
     ]
   },
-  "server_time": "2026-12-29T15:58:47+00:00",
+  "server_time": "2026-12-29T22:09:21+00:00",
   "settings": {
     "model": "gemini-3.5-flash-lite",
     "candidates": 1,
@@ -1122,6 +1107,10 @@
   "candidates": 1,
   "recent_requests": [
     {
+      "at": "2026-12-29T22:09:21+00:00",
+      "request": "استكمال بعد الانقطاع: دورة اتقطعت تكمّل من نفس النقطة مش من الأول."
+    },
+    {
       "at": "2026-12-29T15:58:47+00:00",
       "request": "ميزانية توكنز ظاهرة: كل وكيل صرف كام النهاردة وتنبيه قبل السقف."
     },
@@ -1136,10 +1125,6 @@
     {
       "at": "2026-12-29T08:47:18+00:00",
       "request": "ذاكرة المشاريع: كل طلب جديد يقرا شغل نفس المشروع القديم ويكمّل عليه بدل ما يبدأ من الصفر."
-    },
-    {
-      "at": "2026-12-29T08:22:17+00:00",
-      "request": "بحث من جيت هب: الشركة تدوّر على مشاريع مفتوحة شبه اللي بتعمله وتاخد منها أفكار أو كود مفيد."
     }
   ]
 }
