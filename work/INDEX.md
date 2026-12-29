@@ -16,6 +16,15 @@
 | واجهة مستخدم سطح المكتب وشاشات التطبيق | proj-c-c5cda5/part_desktop_ui | backend | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part_desktop_ui/test_part.py |
 | وحدة توليد وتنسيق بوستات تليجرام | proj-c-c5cda5/part_telegram_formatter | data_eng | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part_telegram_formatter/test_part.py |
 
+## proj-project-5bb74c — بوابة التصميم الأول: اتأكد إن كل طلب بناء بيطلع تصميم بصور ق
+
+الطلب: بوابة التصميم الأول: اتأكد إن كل طلب بناء بيطلع تصميم بصور قبل أي كود، واكتب في التقرير إن ده حصل.
+
+| الجزء | الفولدر | الوكيل | الحالة | ملفات | اختبار |
+|-------|---------|--------|--------|-------|--------|
+| إجراءات بوابة التصميم الأول وتوثيقها | proj-project-5bb74c/part_1 | ux | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-5bb74c/part_1/test_part.py |
+| إعداد التقرير النهائي لبوابة التصميم الأول | proj-project-5bb74c/part_2 | ux | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-5bb74c/part_2/test_part.py |
+
 ## وظيفة كل ملف
 
 - `part.md` — التسليم نفسه — المحتوى اللي بيتقرا
