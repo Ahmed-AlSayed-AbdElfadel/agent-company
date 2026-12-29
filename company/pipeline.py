@@ -225,6 +225,7 @@ class Company:
         brief = getattr(self, "_build_brief", "")
         if brief:
             plan_request = brief + "\n\nالطلب الأصلي:\n" + request
+        self._effective_request = plan_request
         planned = self._step(run_id, "orchestrator", "بيقسّم الطلب لخطة",
                              lambda: agents.plan(self.llm, plan_request, MAX_PARTS, recent))
         plan = planned["data"]
@@ -365,7 +366,7 @@ class Company:
                             lambda: agents.grade(self.llm, part, text))
         gdata = graded["data"]
         review = self._step(run_id, "reviewer", f"مراجعة رد وابي: {title}",
-                            lambda: agents.review(self.llm, request, part, text, gdata,
+                            lambda: agents.review(self.llm, getattr(self, "_effective_request", request), part, text, gdata,
                                                   [i.message for i in issues]))
         rdata = review["data"]
         grade_ok = gdata["total"] > 0 and gdata["met"] == gdata["total"]
@@ -396,7 +397,9 @@ class Company:
         for attempt in range(1, MAX_ATTEMPTS + 1):
             work = self._step(
                 run_id, seat["id"], f"شغل: {title} (محاولة {attempt})",
-                lambda: agents.work(self.llm, seat, part, request, attempt, feedback, previous))
+                lambda: agents.work(self.llm, seat, part,
+                                            getattr(self, "_effective_request", request),
+                                            attempt, feedback, previous))
             text = work["data"]["text"]
             self.store.add_handoff("orchestrator", seat["id"], title)
             issues = gate.check_output(part, text)
