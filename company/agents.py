@@ -1,108 +1,323 @@
-"""كل وكيل = دالة واحدة: بتاخد مهمة وبترجع نتيجة.
+"""الوكلاء: كل برومبت ونظامه ومخططه في مكان واحد.
 
-عشان تعيّن موظف جديد: اكتب دالة هنا، وضيفها في REGISTRY، وخلّي hired=True في seats.py.
+كل دالة هنا بترجع {"data": ..., "raw": ..., "summary": ..., "usage": ...}
+عشان المشرف يسجّل التوكنز والملخص من غير ما يعرف تفاصيل الموديل.
 """
 from __future__ import annotations
 
 import json
-import re
+import os
 
-from .config import ROOT
-from .seats import DEPARTMENTS
-
-# ---------------------------------------------------------------- أدوات مساعدة
-
-def _extra(key: str) -> str:
-    """تعليمات معتمدة من أحمد بتحقن في الوظيفة (من المراجعة اليومية)."""
-    path = ROOT / "data" / "prompts.json"
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return ""
-    items = data.get(key) or []
-    if not isinstance(items, list) or not items:
-        return ""
-    lines = [str(x).strip() for x in items if str(x).strip()][-5:]
-    if not lines:
-        return ""
-    return "\n\nتعليمات معتمدة من المالك:\n" + "\n".join("- " + line for line in lines)
-
-def _json_block(text: str) -> dict:
-    """بيستخرج أول JSON object من رد الموديل، حتى لو حاطه في ```."""
-    text = (text or "").strip()
-    text = re.sub(r"^```(?:json)?", "", text).strip()
-    text = re.sub(r"```$", "", text).strip()
-    start = text.find("{")
-    if start == -1:
-        raise ValueError("مفيش JSON في الرد")
-    depth = 0
-    in_str = False
-    escape = False
-    for i in range(start, len(text)):
-        ch = text[i]
-        if in_str:
-            if escape:
-                escape = False
-            elif ch == "\\":
-                escape = True
-            elif ch == '"':
-                in_str = False
-            continue
-        if ch == '"':
-            in_str = True
-        elif ch == "{":
-            depth += 1
-        elif ch == "}":
-            depth -= 1
-            if depth == 0:
-                return json.loads(text[start:i + 1])
-    raise ValueError("JSON ناقص")
-
-
-# ---------------------------------------------------------------- مخططات المخرجات
-# الـAPI بيرجّع JSON بالشكل ده بالظبط، فمفيش تحليل نصي باليد.
+from .seats import DEPARTMENTS, SEAT_BY_ID
 
 DEPT_IDS = [d["id"] for d in DEPARTMENTS]
 
-ORCH_SCHEMA = {
+KINDS = ["text", "list", "table", "steps", "code", "shop_post"]
+
+KIND_HINT = {
+    "text": "نص مترابط (مقال/رسالة/شرح) بعناوين لو طويل",
+    "list": "قايمة نقط أو مرقّمة، كل بند سطر",
+    "table": "جدول Markdown بأعمدة واضحة",
+    "steps": "خطوات مرقّمة بالترتيب، كل خطوة قابلة للتنفيذ",
+    "code": "ملف بايثون شغّال جوه بلوك ```python```، ولو مطلوب اختبارات يبقى بلوك تاني فيه assert",
+    "shop_post": "بوست جاهز للنشر: براند بحروف لاتينية، اسم المنتج، كود، سعر بالجنيه، وصف عربي قصير",
+}
+
+
+def _extra(key: str) -> str:
+    """تعليمات إضافية من البيئة (بتتغير من غير كود)."""
+    return os.environ.get("EXTRA_" + key.upper(), "").strip()
+
+
+def _safe_json(text: str, fallback):
+    raw = (text or "").strip()
+    if raw.startswith("```"):
+        raw = raw.strip("`")
+        if raw.lower().startswith("json"):
+            raw = raw[4:]
+    start, end = raw.find("{"), raw.rfind("}")
+    if start >= 0 and end > start:
+        try:
+            return json.loads(raw[start:end + 1])
+        except ValueError:
+            return fallback()
+    return fallback()
+
+
+# ================================================================ التخطيط
+
+PLAN_SCHEMA = {
     "type": "object",
     "properties": {
         "goal": {"type": "string"},
-        "tasks": {
+        "parts": {
             "type": "array",
             "items": {
                 "type": "object",
                 "properties": {
+                    "id": {"type": "string"},
                     "title": {"type": "string"},
-                    "brief": {"type": "string"},
                     "dept": {"type": "string", "enum": DEPT_IDS},
+                    "kind": {"type": "string", "enum": KINDS},
+                    "brief": {"type": "string"},
+                    "acceptance": {"type": "array", "items": {"type": "string"}},
+                    "min_items": {"type": "integer"},
+                    "lang": {"type": "string", "enum": ["ar", "en", "mixed"]},
+                    "run_tests": {"type": "boolean"},
                 },
-                "required": ["title", "brief", "dept"],
+                "required": ["id", "title", "dept", "kind", "brief", "acceptance", "lang"],
             },
         },
+        "risks": {"type": "array", "items": {"type": "string"}},
+        "out_of_scope": {"type": "array", "items": {"type": "string"}},
     },
-    "required": ["goal", "tasks"],
+    "required": ["goal", "parts", "risks"],
 }
 
-WRITER_SCHEMA = {
+PLAN_SYSTEM = (
+    "انت مدير مشاريع في شركة وكلاء. بتاخد طلب من صاحب الشركة — أي طلب، مهما كان صعب — "
+    "وتحوّله لخطة تنفيذ حقيقية يقدر فريق ينفّذها بالتوازي ويتحاسب عليها.\n"
+    "قواعد إلزامية:\n"
+    "1) قسّم الطلب لأجزاء مستقلة، كل جزء يسلم حاجة ملموسة لوحده. من ٢ لـ ٦ أجزاء.\n"
+    "2) كل جزء لازم يكون له ٢–٤ معايير قبول (acceptance) قابلة للفحص: حاجة تتعرف بالعين أو بالكود، "
+    "مش كلام عام زي «يكون حلو» أو «جودة عالية». مثال كويس: «الجدول فيه ٧ صفوف وعمودين على الأقل».\n"
+    "3) حدّد نوع التسليم (kind) بدقة: text / list / table / steps / code / shop_post.\n"
+    "4) حدّد اللغة المطلوبة فعليًا (lang): عربي ar، إنجليزي en، أو mixed.\n"
+    "5) لو الجزء جدول أو قايمة، حدّد min_items برقم صريح.\n"
+    "6) لو الجزء كود، خلي run_tests=true لو محتاج اختبارات تتشغّل.\n"
+    "7) اكتب brief تفصيلي لكل جزء (سطرين على الأقل): إيه المطلوب بالظبط، ومين اللي بيقراه، وأي قيود.\n"
+    "8) لو الطلب فيه جزء مستحيل أو محتاج معلومة مش موجودة، حطه في out_of_scope بدل ما تخترع.\n"
+    "9) ممنوع تخترع أرقام أو أسماء أو مصادر. اللي مش معروف يتكتب إنه محتاج تأكيد.\n"
+    "ردّك JSON فقط بالشكل المطلوب."
+)
+
+
+def _dry_plan(request: str, max_parts: int) -> dict:
+    """خطة محلية بدون موديل — للاختبارات والوضع التجريبي بس."""
+    words = [w for w in request.split() if len(w) > 3][:12]
+    topic = " ".join(words[:6]) or request[:60]
+    return {
+        "goal": f"تنفيذ طلب: {topic}",
+        "parts": [
+            {"id": "p1", "title": "المحتوى الأساسي", "dept": "marketing", "kind": "text",
+             "brief": f"اكتب المحتوى الأساسي المطلوب في الطلب: {request[:120]}",
+             "acceptance": ["المحتوى بالعربي وواضح", "فيه تفاصيل كافية مش كلام عام"],
+             "min_items": 0, "lang": "ar"},
+            {"id": "p2", "title": "الملخص التنفيذي", "dept": "marketing", "kind": "list",
+             "brief": "لخّص المحتوى في نقاط تنفيذية يقدر صاحب الطلب يمشي عليها.",
+             "acceptance": ["٣ نقاط على الأقل", "كل نقطة فيها فعل واضح"],
+             "min_items": 3, "lang": "ar"},
+        ],
+        "risks": ["خطة محلية مبسطة (مفيش موديل)"],
+        "out_of_scope": [],
+    }
+
+
+def plan(llm, request: str, max_parts: int = 6, recent: list[str] | None = None) -> dict:
+    prompt = [f"الطلب:\n{request.strip()}\n"]
+    if recent:
+        prompt.append("شغل الشركة اللي فات (متكررش نفسه، اكمّل عليه لو مفيد):\n"
+                      + "\n".join(f"- {r}" for r in recent[:3]))
+    prompt.append(f"الحد الأقصى للأجزاء: {max_parts}. ردّك JSON فقط.")
+    out = llm.complete("orchestrator", PLAN_SYSTEM + _extra("orchestrator"), "\n\n".join(prompt),
+                       dry_fn=lambda: json.dumps(_dry_plan(request, max_parts), ensure_ascii=False),
+                       temperature=0.35, max_output_tokens=1600, schema=PLAN_SCHEMA)
+    data = out.get("json") or _safe_json(out["text"], lambda: _dry_plan(request, max_parts))
+    return {"data": data, "raw": out["text"], "summary": "خطة", "usage": out}
+
+
+def plan_repair(llm, request: str, bad_plan: dict, issues: list[str]) -> dict:
+    prompt = (
+        f"الطلب:\n{request.strip()}\n\n"
+        "الخطة دي اترفضت من بوابة الفحص:\n"
+        + json.dumps(bad_plan, ensure_ascii=False, indent=2)
+        + "\n\nالأخطاء اللي لازم تتصلح:\n"
+        + "\n".join(f"- {i}" for i in issues)
+        + "\n\nرجّع الخطة كاملة مصححة. JSON فقط."
+    )
+    out = llm.complete("orchestrator", PLAN_SYSTEM + _extra("orchestrator"), prompt,
+                       dry_fn=lambda: json.dumps(_dry_plan(request, 6), ensure_ascii=False),
+                       temperature=0.25, max_output_tokens=1600, schema=PLAN_SCHEMA)
+    data = out.get("json") or _safe_json(out["text"], lambda: bad_plan)
+    return {"data": data, "raw": out["text"], "summary": "خطة مصححة", "usage": out}
+
+
+# ================================================================ الشغل
+
+WORK_SYSTEM = (
+    "انت موظف في شركة وكلاء، ومهمتك تنتج التسليم نفسه — مش تشرح إزاي تعمله.\n"
+    "قواعد:\n"
+    "1) اكتب التسليم كامل جاهز للاستخدام فورًا. ممنوع مقدمة عن نفسك أو اعتذار أو «تحت أمرك».\n"
+    "2) التزم بنوع التسليم المطلوب حرفيًا (جدول Markdown / قايمة / خطوات مرقّمة / كود في بلوك).\n"
+    "3) كل معيار قبول مكتوب في المهمة لازم يكون ظاهر في المخرج بشكل يبان للعين.\n"
+    "4) ممنوع تخترع أرقام أو أسماء أو روابط أو مصادر. اللي مش متأكد منه اكتبه صريح إنه محتاج تأكيد.\n"
+    "5) اكتب باللغة المطلوبة. لو عربي، اكتب عربي مصري واضح.\n"
+    "6) لو الكود مطلوب: كود بايثون كامل شغّال بمكتبات ستاندرد بس، ولو مطلوب اختبارات حطها في بلوك تاني.\n"
+    "7) متكررش نص المهمة في المخرج."
+)
+
+
+def _seat_persona(seat: dict) -> str:
+    return (f"اسمك في الشركة: {seat.get('name')} — {seat.get('role')} "
+            f"(قسم {seat.get('dept')}).\nشغلك المحدد: {seat.get('duty', '')}\n")
+
+
+def work(llm, seat: dict, part: dict, request: str, attempt: int = 1,
+         feedback: list[str] | None = None, previous: str = "") -> dict:
+    lines = [
+        f"الطلب الأصلي من صاحب الشركة:\n{request.strip()}\n",
+        f"الجزء المطلوب منك (رقم {part.get('id')}): {part.get('title')}",
+        f"نوع التسليم: {part.get('kind')} — {KIND_HINT.get(part.get('kind'), '')}",
+        f"اللغة: {part.get('lang')}",
+        f"التفاصيل:\n{part.get('brief')}",
+        "معايير القبول (لازم كلها تتحقق):\n"
+        + "\n".join(f"- {c}" for c in (part.get("acceptance") or [])),
+    ]
+    if int(part.get("min_items") or 0):
+        lines.append(f"أقل عدد عناصر مطلوب: {part.get('min_items')}")
+    if attempt > 1 and feedback:
+        lines.append("المحاولة اللي فاتت اترفضت. الأسباب:\n"
+                     + "\n".join(f"- {f}" for f in feedback[:6]))
+        if previous:
+            lines.append("المحاولة اللي فاتت (متكررهاش زي ما هي):\n" + previous[:2000])
+        lines.append("اكتب نسخة جديدة تصلّح كل سبب من الأسباب دي.")
+    out = llm.complete("writer", _seat_persona(seat) + WORK_SYSTEM + _extra("writer"),
+                       "\n\n".join(lines), dry_fn=lambda: "",
+                       temperature=0.5, max_output_tokens=1800)
+    return {"data": {"text": out["text"].strip()}, "raw": out["text"],
+            "summary": f"{part.get('title')} (محاولة {attempt})", "usage": out}
+
+
+# ================================================================ التقييم
+
+GRADE_SCHEMA = {
     "type": "object",
     "properties": {
-        "title": {"type": "string"},
-        "body": {"type": "string"},
+        "criteria": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "criterion": {"type": "string"},
+                    "met": {"type": "boolean"},
+                    "evidence": {"type": "string"},
+                },
+                "required": ["criterion", "met", "evidence"],
+            },
+        },
         "notes": {"type": "string"},
     },
-    "required": ["title", "body"],
+    "required": ["criteria", "notes"],
 }
+
+GRADE_SYSTEM = (
+    "انت مفتش جودة. بتاخد معايير قبول ومخرج، وبتحكم على كل معيار لوحده.\n"
+    "قواعد:\n"
+    "1) معيار يتحسب met=true بس لو فيه دليل ظاهر في المخرج نفسه.\n"
+    "2) الدليل لازم يكون اقتباس حرفي قصير من المخرج (٥–٢٠ كلمة). لو مش لاقي اقتباس، يبقى met=false.\n"
+    "3) ممنوع تجامل. مخرج ضعيف أو ناقص = met=false.\n"
+    "4) ردّك JSON فقط."
+)
+
+
+def grade(llm, part: dict, text: str) -> dict:
+    prompt = (
+        f"الجزء: {part.get('title')}\nنوع التسليم: {part.get('kind')}\n"
+        f"معايير القبول:\n" + "\n".join(f"- {c}" for c in (part.get("acceptance") or []))
+        + f"\n\nالمخرج:\n{text[:6000]}\n\nقيّم كل معيار. JSON فقط."
+    )
+    fallback = lambda: {"criteria": [{"criterion": c, "met": False, "evidence": ""}
+                                     for c in (part.get("acceptance") or [])],
+                        "notes": "التقييم مرجعش من الموديل."}
+    out = llm.complete("reviewer", GRADE_SYSTEM + _extra("reviewer"), prompt,
+                       dry_fn=lambda: json.dumps(fallback(), ensure_ascii=False),
+                       temperature=0.1, max_output_tokens=700, schema=GRADE_SCHEMA)
+    data = out.get("json") or _safe_json(out["text"], fallback)
+    criteria = data.get("criteria") or []
+    met = sum(1 for c in criteria if c.get("met"))
+    return {"data": {"criteria": criteria, "notes": str(data.get("notes") or "")[:400],
+                     "met": met, "total": len(criteria)},
+            "raw": out["text"], "summary": f"{met}/{len(criteria)} معيار", "usage": out}
+
+
+# ================================================================ المراجعة
 
 REVIEW_SCHEMA = {
     "type": "object",
     "properties": {
-        "verdict": {"type": "string", "enum": ["pass", "revise"]},
+        "verdict": {"type": "string", "enum": ["approve", "reject"]},
+        "reasons": {"type": "array", "items": {"type": "string"}},
         "score": {"type": "integer"},
-        "notes": {"type": "string"},
+        "fix_hint": {"type": "string"},
     },
-    "required": ["verdict", "score", "notes"],
+    "required": ["verdict", "reasons", "score"],
 }
+
+REVIEW_SYSTEM = (
+    "انت بوابة الجودة النهائية في الشركة. قرارك بيوقف التسليم أو يعدّيه.\n"
+    "قواعد:\n"
+    "1) approve بس لو كل معايير القبول متحققة بدليل، والفحص الآلي مفيهوش مشكلة حاجبة.\n"
+    "2) لو فيه أي معيار متحققش، أو المخرج عام/قالب/ناقص، القرار reject.\n"
+    "3) reasons لازم تكون محددة: إيه الناقص بالظبط، وإيه اللي يتعمل عشان يتحل.\n"
+    "4) ممنوع توافق مجاملة. الرفض مش مشكلة — الموافقة على شغل وحش هي المشكلة.\n"
+    "5) score من ١ لـ ١٠ (٧ = مقبول للتسليم).\n"
+    "ردّك JSON فقط."
+)
+
+
+def review(llm, request: str, part: dict, text: str, grade_data: dict,
+           issues: list[str]) -> dict:
+    prompt = (
+        f"الطلب الأصلي:\n{request.strip()[:1500]}\n\n"
+        f"الجزء: {part.get('title')} ({part.get('kind')})\n"
+        f"معايير القبول:\n" + "\n".join(f"- {c}" for c in (part.get("acceptance") or []))
+        + "\n\nنتيجة تقييم المعايير:\n"
+        + json.dumps(grade_data.get("criteria") or [], ensure_ascii=False)
+        + f"\n\nمشاكل الفحص الآلي: {issues if issues else 'مفيش'}"
+        + f"\n\nالمخرج:\n{text[:6000]}\n\nقرارك. JSON فقط."
+    )
+    fallback = lambda: {"verdict": "reject", "reasons": ["المراجعة مرجعتش من الموديل."], "score": 0}
+    out = llm.complete("reviewer", REVIEW_SYSTEM + _extra("reviewer"), prompt,
+                       dry_fn=lambda: json.dumps(fallback(), ensure_ascii=False),
+                       temperature=0.1, max_output_tokens=600, schema=REVIEW_SCHEMA)
+    data = out.get("json") or _safe_json(out["text"], fallback)
+    verdict = str(data.get("verdict") or "reject").lower()
+    if verdict not in ("approve", "reject"):
+        verdict = "reject"
+    reasons = [str(r)[:300] for r in (data.get("reasons") or []) if str(r).strip()][:6]
+    try:
+        score = int(data.get("score") or 0)
+    except (TypeError, ValueError):
+        score = 0
+    return {"data": {"verdict": verdict, "reasons": reasons, "score": max(0, min(10, score)),
+                     "fix_hint": str(data.get("fix_hint") or "")[:400]},
+            "raw": out["text"], "summary": f"{verdict} — {score}/10", "usage": out}
+
+
+# ================================================================ التجميع
+
+SUMMARY_SYSTEM = (
+    "انت بتكتب لأحمد، صاحب الشركة، ملخص بسيط بالعربي المصري عن شغل حصل.\n"
+    "قواعد: من غير مبالغة، من غير كلام تسويقي، قول اللي اتعمل واللي ناقص، "
+    "ولو حاجة محتاجة قرار منه اكتبها في سطر. ٥ أسطر كحد أقصى."
+)
+
+
+def summarize(llm, request: str, parts: list[dict], missing: list[str]) -> dict:
+    state = [
+        {"العنوان": p.get("title"), "الحالة": p.get("verdict"), "السبب": p.get("reasons", [])[:2]}
+        for p in parts
+    ]
+    prompt = (f"الطلب: {request[:800]}\n\nالأجزاء:\n"
+              + json.dumps(state, ensure_ascii=False)
+              + f"\n\nالناقص: {missing or 'مفيش'}\n\nاكتب الملخص.")
+    out = llm.complete("writer", SUMMARY_SYSTEM, prompt, dry_fn=lambda: "",
+                       temperature=0.4, max_output_tokens=400)
+    return {"data": {"text": out["text"].strip()}, "raw": out["text"],
+            "summary": "ملخص", "usage": out}
+
+
+# ================================================================ المحدّث (اقتراحات)
 
 UPDATER_SCHEMA = {
     "type": "object",
@@ -113,468 +328,44 @@ UPDATER_SCHEMA = {
                 "type": "object",
                 "properties": {
                     "title": {"type": "string"},
-                    "why": {"type": "string"},
                     "body": {"type": "string"},
+                    "why": {"type": "string"},
                 },
-                "required": ["title", "why", "body"],
+                "required": ["title", "body", "why"],
             },
-        },
+        }
     },
     "required": ["proposals"],
 }
+
+UPDATER_SYSTEM = (
+    "انت المحدّث في شركة وكلاء. بتقترح تحسينات مجانية بس (موديلات مفتوحة، أدوات مجانية، "
+    "خطوات أفضل). ممنوع تقترح أي حاجة بفلوس أو بمفتاح مدفوع. كل اقتراح لازم يقول ليه هو مفيد "
+    "للشركة دي بالظبط. اقتراحين كحد أقصى."
+)
+
+
+def updater(llm) -> dict:
+    out = llm.complete("updater", UPDATER_SYSTEM, "اقترح تحسينين مجانيين للشركة. JSON فقط.",
+                       dry_fn=lambda: json.dumps({"proposals": []}, ensure_ascii=False),
+                       temperature=0.6, max_output_tokens=500, schema=UPDATER_SCHEMA)
+    data = out.get("json") or {"proposals": []}
+    return {"data": data, "raw": out["text"], "summary": "اقتراحات", "usage": out}
+
+
+# ================================================================ مدير المنتج (المراجعة اليومية)
 
 DAILY_SCHEMA = {
     "type": "object",
     "properties": {
         "title": {"type": "string"},
-        "kind": {"type": "string", "enum": ["prompt_fix", "extra_step", "tool", "model", "new_seat"]},
+        "kind": {"type": "string"},
         "target": {"type": "string"},
         "body": {"type": "string"},
         "why": {"type": "string"},
     },
     "required": ["title", "kind", "target", "body", "why"],
 }
-
-
-def _safe_json(text: str, fallback):
-    try:
-        return _json_block(text)
-    except (ValueError, json.JSONDecodeError):
-        return fallback() if callable(fallback) else fallback
-
-
-def _clean_list(value, limit=4) -> list[str]:
-    if not isinstance(value, list):
-        return []
-    out = []
-    for item in value:
-        if isinstance(item, str) and item.strip():
-            out.append(item.strip())
-        if len(out) >= limit:
-            break
-    return out
-
-
-# ---------------------------------------------------------------- مدير المشاريع
-
-ORCH_SYSTEM = (
-    "انت مدير مشاريع في شركة وكلاء ذكاء اصطناعي صغيرة. "
-    "بتاخد طلب المالك (أحمد) وتقسّمه لمهام صغيرة (من ١ لـ ٣). "
-    "المهام لازم تكون محددة وقابلة للتنفيذ، ومتكررش نفس الشغل. "
-    "وكل مهمة بتتحدد لها قسم واحد من الأقسام دي بالظبط: "
-    + ", ".join(f"{d['id']} ({d['name']})" for d in DEPARTMENTS) + ". "
-    "القسم بيحدد الموظفين اللي هيشتغلوا على المهمة، فاختاره على قد نوع الشغل. "
-    "ردّك JSON فقط، من غير أي كلام قبله أو بعده، بالشكل ده: "
-    '{"goal": "الهدف في سطر", "tasks": [{"title": "عنوان قصير", "brief": "تفصيل المهمة", '
-    '"dept": "marketing"}]}'
-)
-
-ORCH_DRY_GOAL = "تنفيذ طلب المالك وتسليمه جاهز للمراجعة"
-
-
-DEPT_KEYWORDS = [
-    ("design", ("تصميم", "شعار", "لوجو", "ألوان", "واجهة", "هوية", "بوستر")),
-    ("engineering", ("كود", "برنامج", "موقع", "سيرفر", "تطبيق", "خطأ", "باج", "api")),
-    ("qa", ("اختبار", "مراجعة", "جودة", "أمان", "ثغرة")),
-    ("media", ("فيديو", "ريل", "صوت", "صورة", "مونتاج")),
-    ("data", ("تحليل", "بيانات", "أرقام", "إحصاء", "موديل")),
-    ("marketing", ("بوست", "محتوى", "رسالة", "خطة", "إعلان", "تسويق", "وصف", "مقال")),
-]
-
-
-def guess_dept(text: str) -> str:
-    """تخمين القسم من كلام الطلب — بيستخدم في وضع التجربة ولو الموديل سكت."""
-    low = (text or "").lower()
-    for dept, words in DEPT_KEYWORDS:
-        for word in words:
-            if word in low:
-                return dept
-    return "marketing"
-
-
-def _dry_orchestrator(request: str) -> dict:
-    short = request.strip().rstrip(".")
-    if len(short) > 90:
-        short = short[:90] + "…"
-    dept = guess_dept(request)
-    return {
-        "goal": f"تنفيذ الطلب: {short}",
-        "tasks": [
-            {"title": "المسودة الأساسية", "dept": dept,
-             "brief": f"اكتب تسليم كامل يرد على الطلب: {request}"},
-            {"title": "نسخة مختصرة", "dept": dept,
-             "brief": f"لخّص نفس الطلب في نقاط قصيرة قابلة للتنفيذ: {request}"},
-        ],
-    }
-
-
-def orchestrator(llm, request: str) -> dict:
-    prompt = f"طلب المالك:\n{request}\n\nقسّم الطلب لمهام. مفيش أي كلام خارج JSON."
-    out = llm.complete(
-        "orchestrator", ORCH_SYSTEM + _extra("orchestrator"), prompt,
-        dry_fn=lambda: json.dumps(_dry_orchestrator(request), ensure_ascii=False),
-        temperature=0.3, max_output_tokens=700, schema=ORCH_SCHEMA,
-    )
-    data = out.get("json") or _safe_json(out["text"], lambda: _dry_orchestrator(request))
-    tasks = []
-    for item in (data.get("tasks") or [])[:4]:
-        if not isinstance(item, dict):
-            continue
-        title = str(item.get("title") or "").strip() or "مهمة"
-        brief = str(item.get("brief") or "").strip() or title
-        dept = str(item.get("dept") or "").strip()
-        if dept not in DEPT_IDS:
-            dept = guess_dept(title + " " + brief)
-        tasks.append({"title": title[:80], "brief": brief[:800], "dept": dept})
-    if not tasks:
-        tasks = _dry_orchestrator(request)["tasks"]
-    goal = str(data.get("goal") or ORCH_DRY_GOAL).strip()
-    return {"data": {"goal": goal, "tasks": tasks}, "raw": out["text"],
-            "summary": f"قسّم الطلب لـ {len(tasks)} مهام", "usage": out}
-
-
-# ---------------------------------------------------------------- الكاتب
-
-WRITER_SYSTEM = (
-    "انت كاتب محتوى في شركة وكلاء. بتكتب بالعربي المصري الواضح والبسيط. "
-    "التزم بالمهمة بالظبط، بلا حشو وبلا مقدمات. استخدم عناوين قصيرة ونقاط عملية. "
-    "لو المهمة محتاجة أرقام أو أمثلة، حطها. مفيش أي كلام عن نفسك أو عن كونك موديل."
-)
-
-
-def _short_topic(request: str) -> str:
-    """عنوان قصير من طلب أحمد، من غير أفعال الأمر."""
-    text = request.strip().splitlines()[0] if request.strip() else "تسليم"
-    for verb in ("اكتب لي ", "اكتبلى ", "اكتب ", "اعمل لي ", "اعملي ", "اعمل ", "جهّز ", "لخّص ", "اقترح "):
-        if text.startswith(verb):
-            text = text[len(verb):]
-            break
-    text = text.strip().rstrip(".؟!").strip()
-    return (text[:70] + "…") if len(text) > 70 else (text or "تسليم")
-
-
-def _dry_writer(brief: str, request: str, feedback: str | None) -> str:
-    topic = _short_topic(request)
-    fixed = ""
-    if feedback:
-        fixed = f"\n> عدّلت النسخة دي حسب ملاحظات بوابة الجودة: {feedback.strip()[:200]}\n"
-    return (
-        f"# {topic}\n"
-        f"{fixed}\n"
-        "## الفكرة في سطر\n"
-        "تسليم مباشر بيغطي الطلب من غير لف ودوران، وجاهز إن أحمد يستخدمه على طول.\n\n"
-        "## التفاصيل\n"
-        "1. **البداية** — جملة واحدة توضح الفايدة للقارئ من أول سطر.\n"
-        "2. **المتن** — ثلاث نقاط قصيرة، كل نقطة فيها فايدة واحدة بس.\n"
-        "3. **القفلة** — خطوة واحدة واضحة يعملها القارئ بعد ما يقرا.\n\n"
-        "## خطوة النهاردة\n"
-        "خد النص ده زي ما هو، عدّل الأرقام اللي عندك، وانشره.\n\n"
-        "---\n"
-        "_نسخة تجريبية: الشركة شغالة من غير مفتاح موديل، فالنص ده قالب محلي ثابت "
-        "مش ناتج ذكاء اصطناعي. حط GEMINI_API_KEY في ملف .env عشان الكاتب يكتب فعلاً._\n"
-    )
-
-
-def writer(llm, brief: str, request: str, feedback: str | None = None) -> dict:
-    prompt = f"طلب المالك الأصلي:\n{request}\n\nالمهمة المطلوبة منك:\n{brief}"
-    if feedback:
-        prompt += f"\n\nملاحظات بوابة الجودة على النسخة السابقة (لازم تتصلح):\n{feedback}"
-    out = llm.complete(
-        "writer", WRITER_SYSTEM + _extra("writer"), prompt,
-        dry_fn=lambda: json.dumps({
-            "title": _short_topic(request),
-            "body": _dry_writer(brief, request, feedback),
-            "notes": "نسخة تجريبية محلية" if llm.mode == "dry" else "",
-        }, ensure_ascii=False),
-        temperature=0.7, schema=WRITER_SCHEMA,
-    )
-    data = out.get("json") or {}
-    text = (data.get("body") or out["text"]).strip()
-    if data.get("title") and not text.lstrip().startswith("#"):
-        text = "# " + str(data["title"]).strip() + "\n\n" + text
-    return {"data": {"text": text}, "raw": text, "summary": brief[:80], "usage": out}
-
-
-# ---------------------------------------------------------------- بوابة الجودة
-
-REVIEW_SYSTEM = (
-    "انت بوابة الجودة في شركة وكلاء. بتقارن التسليم بالطلب الأصلي وبالمهمة. "
-    "وافق (pass) بس لو التسليم جاهز فعلاً يتبعت للمالك: بيرد على الطلب، متماسك، ومفيهوش "
-    "كلام فاضي أو وعود وهمية. غير كده ارفض (revise) واكتب ملاحظات محددة وقابلة للتنفيذ. "
-    "ردّك JSON فقط: "
-    '{"verdict": "pass" أو "revise", "score": رقم من ٠ لـ ١٠, "notes": "ملاحظات قصيرة"}'
-)
-
-
-def _dry_review(request: str, text: str, round_no: int, task_title: str = "") -> dict:
-    if "اقتراح" in task_title:
-        ok = len(text) > 120
-        return {"verdict": "pass" if ok else "revise", "score": 7 if ok else 4,
-                "notes": "الاقتراحات واضحة ومكتوب معاها خطوات تحقق. متعتمدة كأفكار بس، "
-                         "ومحتاجة قرار أحمد وتجربة قبل أي استخدام." if ok
-                else "الاقتراحات مختصرة زيادة ومحتاجة تفاصيل تحقق."}
-    long_enough = len(text) > 200
-    has_structure = text.count("#") >= 2
-    if long_enough and has_structure and round_no >= 1:
-        return {"verdict": "pass", "score": 8,
-                "notes": "التسليم منظم وبيرد على الطلب. جاهز يتبعت، بس الأرقام محتاجة تأكيد من أحمد."}
-    return {"verdict": "revise", "score": 6,
-            "notes": "النص قصير أو مش منظم كفاية. محتاج عنوان واضح وثلاث نقاط عملية وقفلة."}
-
-
-def reviewer(llm, request: str, task_title: str, text: str, round_no: int = 0) -> dict:
-    prompt = (
-        f"طلب المالك:\n{request}\n\nالمهمة: {task_title}\n\nالتسليم المطلوب مراجعته:\n{text}\n\n"
-        "قيّم التسليم. مفيش أي كلام خارج JSON."
-    )
-    out = llm.complete(
-        "reviewer", REVIEW_SYSTEM + _extra("reviewer"), prompt,
-        dry_fn=lambda: json.dumps(_dry_review(request, text, round_no, task_title), ensure_ascii=False),
-        temperature=0.2, max_output_tokens=400, schema=REVIEW_SCHEMA,
-    )
-    data = out.get("json") or _safe_json(
-        out["text"], lambda: _dry_review(request, text, round_no, task_title))
-    verdict = str(data.get("verdict", "")).strip().lower()
-    if verdict not in ("pass", "revise"):
-        verdict = "pass" if data.get("score", 0) >= 7 else "revise"
-    try:
-        score = max(0, min(10, int(float(data.get("score", 0)))))
-    except (TypeError, ValueError):
-        score = 0
-    notes = str(data.get("notes") or "").strip()[:600]
-    return {"data": {"verdict": verdict, "score": score, "notes": notes},
-            "raw": out["text"], "summary": f"{verdict} — {score}/10", "usage": out}
-
-
-# ---------------------------------------------------------------- المحدّث
-
-UPDATER_SYSTEM = (
-    "انت المحدّث في شركة وكلاء. بتقترح موديلات أو أدوات مجانية جديدة تنفع الشركة. "
-    "قواعد صارمة: متقولش إنك جربت حاجة، ومتدّعيش معلومة مؤكدة عن سعر أو حد استخدام. "
-    "كل اقتراح بيتكتب كفكرة محتاجة تحقّق، وبيتراجع قبل أي استخدام. "
-    "ردّك JSON فقط: "
-    '{"proposals": [{"title": "اسم الموديل أو الأداة", "why": "ليه تنفع الشركة", '
-    '"body": "خطوات التحقق والتجربة قبل الاستخدام"}]}'
-)
-
-
-def _dry_updater() -> dict:
-    return {"proposals": [
-        {"title": "موديلات Flash-Lite المجانية من Google",
-         "why": "أرخص وأسرع فئة في عيلة Gemini، مناسبة لمهام الوكلاء القصيرة.",
-         "body": "التحقق: افتح صفحة الموديلات في Google AI Studio، شوف الموديلات المتاحة في الطبقة "
-                 "المجانية، وجرّب واحد منهم على مهمة تجريبية قبل ما يتحط في .env."},
-        {"title": "موديلات مفتوحة تشتغل على الجهاز (Ollama)",
-         "why": "من غير تكلفة ولا إنترنت، وممكن تبقى خطة بديلة لو المفتاح خلص.",
-         "body": "التحقق: نزّل Ollama على اللاب، جرّب موديل صغير على مهمة كتابة واحدة، وقارن الجودة "
-                 "بالوقت والتوكن."},
-        {"title": "أدوات تقييم جودة النصوص",
-         "why": "بوابة الجودة محتاجة مقياس ثابت بدل الإحساس.",
-         "body": "التحقق: اختار أداة مجانية، جرّبها على ٥ تسليمات معروفة، وشوف هل نتايجها متسقة."},
-    ]}
-
-
-def updater(llm) -> dict:
-    out = llm.complete(
-        "updater", UPDATER_SYSTEM + _extra("updater"),
-        "اقترح ٣ حاجات جديدة تنفع الشركة دلوقتي، وكل واحدة معاها خطوات التحقق. JSON فقط.",
-        dry_fn=lambda: json.dumps(_dry_updater(), ensure_ascii=False),
-        temperature=0.8, max_output_tokens=800, schema=UPDATER_SCHEMA,
-    )
-    data = out.get("json") or _safe_json(out["text"], _dry_updater)
-    proposals = []
-    for item in (data.get("proposals") or [])[:3]:
-        if not isinstance(item, dict):
-            continue
-        title = str(item.get("title") or "").strip()
-        if not title:
-            continue
-        proposals.append({
-            "title": title[:120],
-            "why": str(item.get("why") or "").strip()[:500],
-            "body": str(item.get("body") or "").strip()[:900],
-        })
-    if not proposals:
-        proposals = _dry_updater()["proposals"]
-    return {"data": {"proposals": proposals}, "raw": out["text"],
-            "summary": f"اقترح {len(proposals)} حاجات", "usage": out}
-
-
-# ---------------------------------------------------------------- الموظف المتخصص
-
-# كل مرشح بياخد زاوية مختلفة، عشان التلاتة ما يطلعوش نفس الكلام
-ANGLES = [
-    ("الأساسيات", "ابدأ بالأساسي: أقصر طريق يوصل للطلب من غير لف. ركّز على اللي أحمد هيستخدمه فورًا."),
-    ("زاوية مختلفة", "هات زاوية مختلفة عن المتوقع: فكرة أو ترتيب محدش فكر فيه، بس يفضل قابل للتنفيذ."),
-    ("دقة وتفاصيل", "ركّز على الدقة والتفاصيل: أرقام، خطوات، وشروط واضحة، وأي حاجة محتاجة تحقق."),
-    ("إيجاز", "اختصر للضروري: أقل كلام وأكتر فايدة، من غير أي مقدمات."),
-]
-
-SPECIALIST_SCHEMA = {
-    "type": "object",
-    "properties": {
-        "title": {"type": "string"},
-        "body": {"type": "string"},
-        "notes": {"type": "string"},
-    },
-    "required": ["title", "body"],
-}
-
-
-def _seat_persona(seat: dict) -> str:
-    dept = next((d["name"] for d in DEPARTMENTS if d["id"] == seat.get("dept")), "")
-    return (f"انت {seat.get('name', 'موظف')}، {seat.get('role', '')} في قسم {dept} في شركة وكلاء صغيرة. "
-            f"شغلك بالظبط: {seat.get('duty', '')}.")
-
-
-def _dry_specialist(seat: dict, brief: str, request: str, variant: int) -> str:
-    topic = _short_topic(request)
-    angle_name, _ = ANGLES[(variant - 1) % len(ANGLES)]
-    dept = next((d["name"] for d in DEPARTMENTS if d["id"] == seat.get("dept")), "")
-    return (
-        f"# {topic}\n\n"
-        f"*مرشح {variant} — {seat.get('name', 'موظف')} ({dept}) · زاوية: {angle_name}*\n\n"
-        "## الفكرة في سطر\n"
-        f"{seat.get('name', 'الموظف')} بياخد المهمة من زاوية «{angle_name}» ويسلّمها جاهزة للاستخدام.\n\n"
-        "## التفاصيل\n"
-        f"1. **المهمة زي ما هي:** {brief.strip()[:180]}\n"
-        "2. **التنفيذ:** خطوة واحدة واضحة، وبعدها خطوة تحقق سريعة إن النتيجة فعلًا بترد على الطلب.\n"
-        "3. **الحدود:** أي رقم أو وعد محتاج تأكيد من أحمد قبل ما يتحسب.\n\n"
-        "## خطوة النهاردة\n"
-        "خد النص ده زي ما هو، عدّل اللي عندك، واستخدمه.\n"
-    )
-
-
-def specialist(llm, seat: dict, brief: str, request: str, variant: int = 1) -> dict:
-    angle_name, angle_hint = ANGLES[(variant - 1) % len(ANGLES)]
-    system = (
-        _seat_persona(seat) + " "
-        "بتكتب بالعربي المصري الواضح والبسيط، على قد المهمة بالظبط، بلا حشو وبلا مقدمات. "
-        "مفيش أي كلام عن نفسك أو عن كونك موديل. "
-        f"الزاوية المطلوبة منك في النسخة دي: {angle_name} — {angle_hint}"
-    )
-    prompt = f"طلب المالك الأصلي:\n{request}\n\nالمهمة المطلوبة منك:\n{brief}"
-    out = llm.complete(
-        "writer", system + _extra("writer") + _extra("specialist"), prompt,
-        dry_fn=lambda: json.dumps({
-            "title": _short_topic(request),
-            "body": _dry_specialist(seat, brief, request, variant),
-            "notes": f"مرشح {variant} — {seat.get('name', '')}",
-        }, ensure_ascii=False),
-        temperature=min(0.95, 0.45 + 0.2 * (variant - 1)), schema=SPECIALIST_SCHEMA,
-    )
-    data = out.get("json") or {}
-    text = (data.get("body") or out["text"]).strip()
-    if data.get("title") and not text.lstrip().startswith("#"):
-        text = "# " + str(data["title"]).strip() + "\n\n" + text
-    return {"data": {"text": text, "seat_id": seat.get("id", ""),
-                     "seat_name": seat.get("name", ""), "role": seat.get("role", "")},
-            "raw": text, "summary": f"{seat.get('name', '')}: {brief[:60]}", "usage": out}
-
-
-# ---------------------------------------------------------------- الحكم بين المرشحين
-
-JUDGE_SCHEMA = {
-    "type": "object",
-    "properties": {
-        "decision": {"type": "string", "enum": ["pick", "merge"]},
-        "winner": {"type": "integer"},
-        "scores": {"type": "array", "items": {"type": "integer"}},
-        "reason": {"type": "string"},
-        "merged_title": {"type": "string"},
-        "merged_body": {"type": "string"},
-    },
-    "required": ["decision", "winner", "scores", "reason"],
-}
-
-JUDGE_SYSTEM = (
-    "انت بوابة الجودة والحكم في شركة وكلاء. بيوصلك طلب المالك، والمهمة، وكل مرشح لوحده "
-    "باسم الموظف اللي كتبه. مهمتك: تقيّم كل مرشح من ١٠ مقابل الطلب، وتختار الأحسن، "
-    "أو تدمج أحسن أجزاء المرشحين في نسخة واحدة أحسن منهم كلهم. "
-    "قواعد: مفيش مجاملة، والدرجة لازم تفرّق بينهم. لو الدمج هيطلع أحسن، اكتب النسخة المدموجة كاملة. "
-    "السبب لازم يقول بالظبط ليه اختارت ده وليه رفضت التانيين. "
-    "ردّك JSON فقط: "
-    '{"decision": "pick" أو "merge", "winner": رقم المرشح, "scores": [درجة كل مرشح], '
-    '"reason": "سبب الاختيار والرفض", "merged_title": "لو دمج", "merged_body": "لو دمج"}'
-)
-
-
-def _dry_judge(request: str, task_title: str, candidates: list[dict]) -> dict:
-    scores = []
-    for index, cand in enumerate(candidates, 1):
-        text = cand.get("text") or ""
-        score = 5
-        if len(text) > 160:
-            score += 1
-        if text.count("#") >= 2:
-            score += 1
-        if len(text) > 320:
-            score += 1
-        if index == 1:
-            score += 1
-        scores.append(max(1, min(10, score)))
-    best = max(range(len(scores)), key=lambda i: (scores[i], -i))
-    rejected = [f"{c.get('seat_name') or 'مرشح'} ({scores[i]}/10)" for i, c in enumerate(candidates) if i != best]
-    reason = (f"اخترت {candidates[best].get('seat_name') or 'المرشح الأول'} لأنه أوضح واحد في الرد على "
-              f"«{task_title}» ومنظم كفاية. ")
-    if rejected:
-        reason += "اترفض: " + "، ".join(rejected) + " — أقصر أو أقل ترتيبًا."
-    return {"decision": "pick", "winner": best + 1, "scores": scores, "reason": reason,
-            "merged_title": "", "merged_body": ""}
-
-
-def judge(llm, request: str, task_title: str, candidates: list[dict]) -> dict:
-    parts = [f"طلب المالك:\n{request}", f"المهمة: {task_title}", ""]
-    for index, cand in enumerate(candidates, 1):
-        parts.append(f"--- المرشح {index} — {cand.get('seat_name', '')} ({cand.get('role', '')}) ---")
-        parts.append(cand.get("text") or "")
-        parts.append("")
-    parts.append("قيّم كل مرشح، واختار أو ادمج. مفيش أي كلام خارج JSON.")
-    out = llm.complete(
-        "reviewer", JUDGE_SYSTEM + _extra("reviewer"), "\n".join(parts),
-        dry_fn=lambda: json.dumps(_dry_judge(request, task_title, candidates), ensure_ascii=False),
-        temperature=0.2, max_output_tokens=900, schema=JUDGE_SCHEMA,
-    )
-    data = out.get("json") or _safe_json(
-        out["text"], lambda: _dry_judge(request, task_title, candidates))
-    count = max(1, len(candidates))
-    scores: list[int] = []
-    for index in range(count):
-        try:
-            raw = (data.get("scores") or [])[index]
-            scores.append(max(0, min(10, int(float(raw)))))
-        except (IndexError, TypeError, ValueError):
-            scores.append(0)
-    try:
-        winner = int(data.get("winner") or 1)
-    except (TypeError, ValueError):
-        winner = 1
-    winner = max(1, min(count, winner))
-    decision = str(data.get("decision") or "pick").strip().lower()
-    if decision not in ("pick", "merge"):
-        decision = "pick"
-    merged = str(data.get("merged_body") or "").strip()
-    if decision == "merge" and not merged:
-        decision = "pick"
-    reason = str(data.get("reason") or "").strip()[:900]
-    return {"data": {"decision": decision, "winner": winner, "scores": scores, "reason": reason,
-                     "merged_title": str(data.get("merged_title") or "").strip()[:120],
-                     "merged_body": merged},
-            "raw": out["text"], "summary": f"{decision} — مرشح {winner}",
-            "usage": out}
-
-
-REGISTRY = {
-    "orchestrator": orchestrator,
-    "writer": writer,
-    "specialist": specialist,
-    "judge": judge,
-    "reviewer": reviewer,
-    "updater": updater,
-}
-
-
-# ---------------------------------------------------------------- مدير المنتج (المراجعة اليومية)
 
 DAILY_SYSTEM = (
     "انت مدير المنتج في شركة وكلاء صغيرة، ومهمتك كل يوم إنك تبص على سجل الشركة "
@@ -583,43 +374,33 @@ DAILY_SYSTEM = (
     "1) استخدم الأرقام اللي في الملخص بس. ممنوع تخترع رقم أو تخمن.\n"
     "2) اقتراح واحد، أهم حاجة، وقابل للتنفيذ بكرة. مش لستة أفكار.\n"
     "3) لو فيه اقتراحات مرفوضة قبل كده، متقترحهاش تاني إلا لو الأرقام اتغيرت جدًا.\n"
-    "4) التغيير يكون من الأنواع دي: prompt_fix (تعديل تعليمات وكيل)، extra_step (خطوة ناقصة)، "
-    "tool (أداة)، model (موديل)، new_seat (كرسي جديد).\n"
+    "4) التغيير يكون من الأنواع دي: prompt_fix، extra_step، tool، model، new_seat.\n"
     "5) متقولش إن حاجة اتجربت. انت بتقترح، وأحمد اللي بيوافق.\n"
-    'ردّك JSON فقط: {"title": "عنوان قصير", "kind": "prompt_fix|extra_step|tool|model|new_seat", '
-    '"target": "اسم الكرسي أو الأداة", "body": "التغيير بالتفصيل", "why": "ليه ده أهم حاجة، بالأرقام"}'
+    "ردّك JSON فقط."
 )
 
 
 def _dry_daily(digest: dict, rejections: list[str]) -> dict:
-    """اقتراح محلي مبني على الأرقام نفسها — من غير أي موديل."""
     failures = digest.get("failures") or []
     if failures:
         seat = failures[0].get("seat") or "الوكيل"
         title = f"نصلّح فشل {seat} قبل أي حاجة تانية"
         kind, target = "prompt_fix", "reviewer" if "جودة" in seat else "writer"
         body = ("الخطوة اللي فشلت: " + str(failures[0].get("task")) +
-                ". لازم نضيف تعليمات واضحة للوكيل ده إنه يتحقق من المخرجات قبل ما يسلّم، "
-                "ولو حصل خطأ يسجّله ويرجع يعيد المحاولة مرة واحدة.")
+                ". نضيف تعليمات واضحة للوكيل إنه يتحقق من المخرجات قبل ما يسلّم.")
         why = f"في {len(failures)} خطوة فشلت النهاردة من أصل {digest.get('steps_total')} خطوة."
     elif digest.get("runs_failed"):
         title = "نتعامل مع الطلبات اللي بتفشل من أول مرة"
         kind, target = "extra_step", "orchestrator"
-        body = "نضيف خطوة تحقق سريعة بعد التقسيم: لو المهمة ناقصة تفاصيل، مدير المشاريع يسأل سؤال واحد قبل التشغيل."
+        body = "خطوة تحقق بعد التقسيم: لو المهمة ناقصة تفاصيل، نسأل سؤال واحد قبل التشغيل."
         why = f"{digest.get('runs_failed')} تشغيل فشل النهاردة من {digest.get('runs_total')}."
-    elif digest.get("proposals_rejected"):
-        title = "نقلل اقتراحات المحدّث اللي بتترفض"
-        kind, target = "prompt_fix", "updater"
-        body = "نضيف للمحدّث شرط إنه يذكر مصدر كل اقتراح وخطوات تحققه، قبل ما يقترحه."
-        why = f"{digest.get('proposals_rejected')} اقتراح اترفض النهاردة."
     else:
         title = "نقلل توكن المراجعة نفسها"
         kind, target = "prompt_fix", "product"
-        body = "نقصّر ملخص المراجعة اليومية لأرقام أساسية بس، ونخلي التفاصيل تظهر عند الطلب."
-        why = f"المراجعة النهاردة كلّفت جزء من {digest.get('tokens_total')} توكن اتصرقت في اليوم."
+        body = "نقصّر ملخص المراجعة اليومية لأرقام أساسية بس."
+        why = f"المراجعة النهاردة كلّفت جزء من {digest.get('tokens_total')} توكن."
     if any(title == r for r in rejections):
-        title = title + " (نسخة معدّلة)"
-        body += " اتعدّل عن الاقتراح المرفوض قبل كده عشان مايتكررش."
+        title += " (نسخة معدّلة)"
     return {"title": title, "kind": kind, "target": target, "body": body, "why": why}
 
 
@@ -631,13 +412,12 @@ def daily_review(llm, digest: dict, past_rejections: list[str]) -> dict:
         + (("\n".join("- " + t for t in past_rejections)) if past_rejections else "مفيش.")
         + "\n\nاقترح تغيير واحد بس. JSON فقط."
     )
-    out = llm.complete(
-        "product", DAILY_SYSTEM + _extra("product"), prompt,
-        dry_fn=lambda: json.dumps(_dry_daily(digest, past_rejections), ensure_ascii=False),
-        temperature=0.4, max_output_tokens=320, schema=DAILY_SCHEMA,
-    )
-    data = out.get("json") or _safe_json(
-        out["text"], lambda: _dry_daily(digest, past_rejections))
+    out = llm.complete("product", DAILY_SYSTEM + _extra("product"), prompt,
+                       dry_fn=lambda: json.dumps(_dry_daily(digest, past_rejections),
+                                                 ensure_ascii=False),
+                       temperature=0.4, max_output_tokens=320, schema=DAILY_SCHEMA)
+    data = out.get("json") or _safe_json(out["text"],
+                                         lambda: _dry_daily(digest, past_rejections))
     clean = {
         "title": str(data.get("title") or "").strip()[:140],
         "kind": str(data.get("kind") or "prompt_fix").strip()[:40],
@@ -647,5 +427,19 @@ def daily_review(llm, digest: dict, past_rejections: list[str]) -> dict:
     }
     if not clean["title"]:
         clean = _dry_daily(digest, past_rejections)
-    return {"data": clean, "raw": out["text"],
-            "summary": clean["title"][:80], "usage": out}
+    return {"data": clean, "raw": out["text"], "summary": clean["title"][:80], "usage": out}
+
+
+REGISTRY = {
+    "plan": plan,
+    "work": work,
+    "grade": grade,
+    "review": review,
+    "updater": updater,
+    "daily_review": daily_review,
+}
+
+SEATS_BY_DEPT: dict[str, list[dict]] = {}
+for _seat in SEAT_BY_ID.values():
+    if _seat.get("kind") == "agent":
+        SEATS_BY_DEPT.setdefault(_seat["dept"], []).append(_seat)
