@@ -184,7 +184,7 @@ class HappyPath(Base):
         for part in record["parts"]:
             self.assertEqual(part["verdict"], "approved")
 
-        deliverable = self.root / "outputs" / record["deliverable"]
+        deliverable = self.root / record["deliverable"]
         text = deliverable.read_text(encoding="utf-8")
         self.assertIn("جدول الأسبوع", text)
         self.assertIn("نقاط التنفيذ", text)
@@ -243,7 +243,7 @@ class DeliberateFailure(Base):
         self.assertEqual(verdicts["جدول الأسبوع"], "rejected")
         self.assertEqual(verdicts["نقاط التنفيذ"], "approved")
         self.assertEqual(record["status"], "partial")
-        text = (self.root / "outputs" / record["deliverable"]).read_text(encoding="utf-8")
+        text = (self.root / record["deliverable"]).read_text(encoding="utf-8")
         self.assertIn("أجزاء مرفوضة", text)
         self.assertIn("جزئي", text)
         # المحاولة التانية اتعملت فعلًا
@@ -331,7 +331,7 @@ class QueuedPart(Base):
         self.assertEqual(verdicts["جدول الأسبوع"], "approved")
         self.assertEqual(record["status"], "partial")
         self.assertIn("نقاط التنفيذ", record["queued"])
-        text = (self.root / "outputs" / record["deliverable"]).read_text(encoding="utf-8")
+        text = (self.root / record["deliverable"]).read_text(encoding="utf-8")
         self.assertIn("اتأجلت", text)
 
 
