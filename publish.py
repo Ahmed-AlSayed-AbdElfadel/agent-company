@@ -162,7 +162,9 @@ def has_approval(number: int) -> bool:
 
 
 def blob_url(name: str) -> str:
-    return f"https://github.com/{REPO}/blob/{BRANCH}/outputs/{name}"
+    """مسار الملف في الريبو: outputs/ أو work/ زي ما هو."""
+    path = name if name.startswith(("work/", "outputs/")) else f"outputs/{name}"
+    return f"https://github.com/{REPO}/blob/{BRANCH}/{path}"
 
 
 # ------------------------------------------------------------------ حالة الشركة
@@ -257,6 +259,11 @@ def run_task(cfg: Config, store: StateStore, db: DB, request: str, label: str,
 
 def report_body(record: dict, label: str) -> str:
     parts = record.get("parts") or []
+    if record.get("status") == "design_ready":
+        lines = ["**التصميم جاهز — مفيش كود هيتكتب قبل موافقتك.**",
+                 "اكتب تعليق فيه «موافق» وهبدأ البناء على التصميم ده.",
+                 f"**التصميم:** {blob_url(record['deliverable'])}" if record.get("deliverable") else ""]
+        return "\n".join(line for line in lines if line is not None)
     lines = [f"**الحالة:** {record.get('status')}",
              f"**التسليم:** {blob_url(record['deliverable'])}" if record.get("deliverable") else "",
              "", "| الجزء | الحالة | المحاولات |", "|---|---|---|"]
@@ -370,7 +377,7 @@ def main() -> int:
     say(f"النتيجة: {record.get('status')} — {label}")
     if record.get("deliverable"):
         say(f"التسليم: outputs/{record['deliverable']}")
-    return 0 if record.get("status") in ("done", "partial", "blocked") else 1
+    return 0 if record.get("status") in ("done", "partial", "blocked", "design_ready") else 1
 
 
 if __name__ == "__main__":
