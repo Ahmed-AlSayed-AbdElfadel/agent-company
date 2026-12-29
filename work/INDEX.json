@@ -49,14 +49,14 @@
             "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
           },
           "test": "proj-c-c5cda5/part_csv_parser/test_part.py",
-          "updated_at": "2026-12-29T01:47:52+00:00"
+          "updated_at": "2026-12-29T02:06:43+00:00"
         },
         "part_telegram_formatter": {
           "title": "وحدة توليد وتنسيق بوستات تليجرام",
-          "agent": "data_eng",
+          "agent": "android",
           "dept": "engineering",
           "kind": "code",
-          "status": "rejected",
+          "status": "approved",
           "files": {
             "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
             "part.spec.json": "مواصفة الجزء: معايير القبول والنوع واللغة",
@@ -64,11 +64,11 @@
             "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
           },
           "test": "proj-c-c5cda5/part_telegram_formatter/test_part.py",
-          "updated_at": "2026-12-29T01:47:52+00:00"
+          "updated_at": "2026-12-29T02:06:43+00:00"
         },
         "part_desktop_ui": {
-          "title": "واجهة مستخدم سطح المكتب وشاشات التطبيق",
-          "agent": "backend",
+          "title": "تطبيق سطح المكتب وشاشات الرفع والمراجعة",
+          "agent": "android",
           "dept": "engineering",
           "kind": "code",
           "status": "rejected",
@@ -79,7 +79,7 @@
             "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
           },
           "test": "proj-c-c5cda5/part_desktop_ui/test_part.py",
-          "updated_at": "2026-12-29T01:47:52+00:00"
+          "updated_at": "2026-12-29T02:06:43+00:00"
         }
       },
       "design": {
@@ -165,5 +165,5 @@
       }
     }
   },
-  "updated_at": "2026-12-29T02:03:18+00:00"
+  "updated_at": "2026-12-29T02:06:43+00:00"
 }

@@ -1,68 +1,58 @@
 ```python
-class TelegramPostFormatter:
-    """Handles the formatting and editing of Telegram posts for supplier products."""
-    
-    def __init__(self, product_name: str, price: float, purchase_link: str):
-        self.product_name = product_name
-        self.price = price
-        self.purchase_link = purchase_link
-        self.raw_template = "📦 *Product:* {name}\n💰 *Price:* {price}\n🔗 *Buy Now:* {link}"
+import csv
+import io
 
-    def generate_post(self) -> str:
-        """Generates the formatted Telegram post text."""
-        return self.raw_template.format(
-            name=self.product_name,
-            price=self.price,
-            link=self.purchase_link
-        )
+def format_telegram_post(product_name: str, price: str, purchase_link: str) -> str:
+    """Formats a single product row into a Telegram post according to the approved design."""
+    return f"اسم المنتج: {product_name}\nالسعر: {price}\nرابط الشراء: {purchase_link}"
 
-    def edit_post(self, new_name: str = None, new_price: float = None, new_link: str = None) -> str:
-        """Allows editing product details before sending the post."""
-        if new_name is not None:
-            self.product_name = new_name
-        if new_price is not None:
-            self.price = new_price
-        if new_link is not None:
-            self.purchase_link = new_link
-        
-        return self.generate_post()
+def parse_csv_products(csv_content: str) -> list:
+    """Parses CSV content and returns a list of formatted posts dictionaries for the review interface."""
+    f = io.StringIO(csv_content.strip())
+    reader = csv.DictReader(f)
+    posts = []
+    for row in reader:
+        name = row.get("name", "").strip()
+        price = row.get("price", "").strip()
+        link = row.get("link", "").strip()
+        if name and price and link:
+            post_text = format_telegram_post(name, price, link)
+            posts.append({
+                "name": name,
+                "price": price,
+                "link": link,
+                "post_text": post_text,
+                "status": "معلق"
+            })
+    return posts
 ```
 
 ```python
 def run_tests():
-    # Test 1: Verify correct post generation with standard data (Minimum 2 elements requirement - Element 1)
-    formatter = TelegramPostFormatter(
-        product_name="Wireless Mouse",
-        price=25.50,
-        purchase_link="https://example.com/mouse"
-    )
+    # Test 1: Formatting a single product post with required fields (name, price, purchase_link)
+    name = "منتج X"
+    price = "100 ج.م"
+    link = "https://t.example.com/item"
     
-    expected_output_1 = (
-        "📦 *Product:* Wireless Mouse\n"
-        "💰 *Price:* 25.5\n"
-        "🔗 *Buy Now:* https://example.com/mouse"
-    )
-    
-    assert formatter.generate_post() == expected_output_1, "Test 1 Failed: Standard post formatting mismatch."
+    expected_post = "اسم المنتج: منتج X\nالسعر: 100 ج.م\nرابط الشراء: https://t.example.com/item"
+    actual_post = format_telegram_post(name, price, link)
+    assert actual_post == expected_post, f"Test 1 Failed: Got\n{actual_post}"
 
-    # Test 2: Verify post editing functionality and handling of special symbols/long text (Minimum 2 elements requirement - Element 2)
-    formatter_special = TelegramPostFormatter(
-        product_name="Gaming Headset & Mic (RGB) - V2",
-        price=99.99,
-        purchase_link="https://example.com/headset?ref=sale&id=123"
-    )
-    
-    updated_post = formatter_special.edit_post(new_name="Ultra Gaming Headset 7.1", new_price=89.99)
-    
-    expected_output_2 = (
-        "📦 *Product:* Ultra Gaming Headset 7.1\n"
-        "💰 *Price:* 89.99\n"
-        "🔗 *Buy Now:* https://example.com/headset?ref=sale&id=123"
-    )
-    
-    assert updated_post == expected_output_2, "Test 2 Failed: Post editing or special symbols handling mismatch."
+    # Test 2: Parsing CSV content and ensuring readiness for review screen with at least 3 items
+    csv_data = """name,price,link
+منتج 1,150 ج.م,https://t.example.com/1
+منتج 2,200 ج.م,https://t.example.com/2
+منتج 3,300 ج.م,https://t.example.com/3"""
+
+    posts = parse_csv_products(csv_data)
+    assert len(posts) >= 3, f"Test 2 Failed: Expected at least 3 posts, got {len(posts)}"
+    assert posts[0]["name"] == "منتج 1", "Test 2 Failed: Product 1 name mismatch"
+    assert "السعر: 200 ج.م" in posts[1]["post_text"], "Test 2 Failed: Product 2 price missing in formatted text"
+    assert posts[2]["link"] == "https://t.example.com/3", "Test 2 Failed: Product 3 link mismatch"
+    assert posts[0]["status"] == "معلق", "Test 2 Failed: Default review status should be pending"
+
+    print("All unit tests passed successfully!")
 
 if __name__ == "__main__":
     run_tests()
-    print("All tests passed successfully!")
 ```

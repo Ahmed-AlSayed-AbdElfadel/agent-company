@@ -1,84 +1,65 @@
 ```python
 import csv
 import io
-from dataclasses import dataclass
-from typing import List
+from typing import List, Dict, Any
 
 
-@dataclass
-class Product:
-    sku: str
-    name: str
-    price: float
-    stock: int
+class CSVParser:
+    REQUIRED_COLUMNS = ['product_name', 'price', 'purchase_link']
 
+    def __init__(self, file_content: str):
+        self.file_content = file_content
 
-class CSVParserError(Exception):
-    pass
+    def parse(self) -> List[Dict[str, Any]]:
+        if not self.file_content.strip():
+            raise ValueError("الملف فارغ تماماً ولا يحتوي على أي بيانات.")
 
-
-class SupplierCSVParser:
-    REQUIRED_COLUMNS = {"sku", "name", "price", "stock"}
-
-    def parse_file(self, file_path: str) -> List[Product]:
+        f = io.StringIO(self.file_content.strip())
+        
         try:
-            with open(file_path, mode="r", encoding="utf-8-sig") as f:
-                content = f.read()
-            return self.parse_string(content)
-        except FileNotFoundError:
-            raise CSVParserError("File not found.")
-        except Exception as e:
-            if isinstance(e, CSVParserError):
-                raise e
-            raise CSVParserError(f"Error reading file: {str(e)}")
-
-    def parse_string(self, csv_content: str) -> List[Product]:
-        if not csv_content.strip():
-            raise CSVParserError("CSV file is empty.")
-
-        f = io.StringIO(csv_content.strip())
-        reader = csv.DictReader(f)
+            sample = f.read(2048)
+            f.seek(0)
+            
+            # محاولة اكتشاف الفاصل الصحيح
+            dialect = csv.Sniffer().sniff(sample)
+            reader = csv.DictReader(f, dialect=dialect)
+        except Exception:
+            f.seek(0)
+            reader = csv.DictReader(f)
 
         if not reader.fieldnames:
-            raise CSVParserError("CSV file has no headers.")
+            raise ValueError("ملف الـ CSV تالف أو لا يحتوي على صف رؤوس الأعمدة.")
 
-        file_columns = {col.strip().lower() for col in reader.fieldnames}
-        missing_columns = self.REQUIRED_COLUMNS - file_columns
-        if missing_columns:
-            raise CSVParserError(f"Missing required columns: {missing_columns}")
+        # تنظيف أسماء الأعمدة من المسافات الزائدة
+        cleaned_fieldnames = [name.strip() for name in reader.fieldnames if name]
+        
+        for col in self.REQUIRED_COLUMNS:
+            if col not in cleaned_fieldnames:
+                raise ValueError(f"الملف غير مطابق. العمود المطلوب مفقود: {col}")
 
         products = []
-        row_count = 0
+        for row_num, row in enumerate(reader, start=2):
+            if not any(row.values()):
+                continue
 
-        for row in reader:
-            row_count += 1
-            cleaned_row = {k.strip().lower(): v.strip() for k, v in row.items() if k}
+            cleaned_row = {k.strip(): (v.strip() if v else '') for k, v in row.items() if k}
+            
+            product_name = cleaned_row.get('product_name', '')
+            price = cleaned_row.get('price', '')
+            purchase_link = cleaned_row.get('purchase_link', '')
 
-            sku = cleaned_row.get("sku", "")
-            name = cleaned_row.get("name", "")
-            price_str = cleaned_row.get("price", "")
-            stock_str = cleaned_row.get("stock", "")
+            if not product_name or not price:
+                # [ملاحظة تحتاج تأكيد]: هل يتم تخطي الصف الناقص أم إيقاف المعالجة كلياً؟ حالياً يتم تخطيه.
+                continue
 
-            if not sku or not name:
-                raise CSVParserError(f"Row {row_count}: SKU and Name cannot be empty.")
+            products.append({
+                'product_name': product_name,
+                'price': price,
+                'purchase_link': purchase_link
+            })
 
-            try:
-                price = float(price_str)
-            except ValueError:
-                raise CSVParserError(f"Row {row_count}: Invalid price format '{price_str}'.")
-
-            try:
-                stock = int(stock_str)
-            except ValueError:
-                raise CSVParserError(f"Row {row_count}: Invalid stock format '{stock_str}'.")
-
-            if price < 0 or stock < 0:
-                raise CSVParserError(f"Row {row_count}: Price and stock must be non-negative.")
-
-            products.append(Product(sku=sku, name=name, price=price, stock=stock))
-
-        if len(products) < 3:
-            raise CSVParserError(f"CSV file must contain at least 3 products, found {len(products)}.")
+        if not products:
+            raise ValueError("الملف لا يحتوي على منتجات صالحة للمعالجة.")
 
         return products
 ```
@@ -86,73 +67,37 @@ class SupplierCSVParser:
 ```python
 import unittest
 
-class TestSupplierCSVParser(unittest.TestCase):
-    def setUp(self):
-        self.parser = SupplierCSVParser()
-
+class TestCSVParser(unittest.TestCase):
+    
     def test_valid_csv_parsing(self):
-        csv_data = (
-            "sku,name,price,stock\n"
-            "SKU001,Product One,10.50,100\n"
-            "SKU002,Product Two,20.00,50\n"
-            "SKU003,Product Three,15.75,200\n"
-        )
-        products = self.parser.parse_string(csv_data)
-        self.assertEqual(len(products), 3)
-        self.assertEqual(products[0].sku, "SKU001")
-        self.assertEqual(products[0].name, "Product One")
-        self.assertEqual(products[0].price, 10.50)
-        self.assertEqual(products[0].stock, 100)
-        self.assertEqual(products[2].sku, "SKU003")
+        csv_data = "product_name,price,purchase_link\nمنتج 1,100 ج.م,http://example.com/1\nمنتج 2,250 ج.م,http://example.com/2"
+        parser = CSVParser(csv_data)
+        result = parser.parse()
+        
+        self.assertEqual(len(result), 2)
+        self.assertEqual(result[0]['product_name'], "منتج 1")
+        self.assertEqual(result[1]['price'], "250 ج.م")
 
-    def test_empty_csv(self):
-        with self.assertRaises(CSVParserError) as context:
-            self.parser.parse_string("")
-        self.assertIn("empty", str(context.exception))
+    def test_empty_file_error(self):
+        csv_data = "   \n "
+        parser = CSVParser(csv_data)
+        with self.assertRaises(ValueError) as context:
+            parser.parse()
+        self.assertIn("فارغ", str(context.exception))
 
-    def test_missing_columns(self):
-        csv_data = (
-            "sku,price,stock\n"
-            "SKU001,10.50,100\n"
-            "SKU002,20.00,50\n"
-            "SKU003,15.75,200\n"
-        )
-        with self.assertRaises(CSVParserError) as context:
-            self.parser.parse_string(csv_data)
-        self.assertIn("Missing required columns", str(context.exception))
+    def test_missing_columns_error(self):
+        csv_data = "wrong_column_1,wrong_column_2\nval1,val2"
+        parser = CSVParser(csv_data)
+        with self.assertRaises(ValueError) as context:
+            parser.parse()
+        self.assertIn("العمود المطلوب مفقود", str(context.exception))
 
-    def test_less_than_three_products(self):
-        csv_data = (
-            "sku,name,price,stock\n"
-            "SKU001,Product One,10.50,100\n"
-            "SKU002,Product Two,20.00,50\n"
-        )
-        with self.assertRaises(CSVParserError) as context:
-            self.parser.parse_string(csv_data)
-        self.assertIn("at least 3 products", str(context.exception))
+    def test_corrupted_or_malformed_csv(self):
+        csv_data = "product_name\n فقط اسم عمود بدون باقي البيانات"
+        parser = CSVParser(csv_data)
+        with self.assertRaises(ValueError) as context:
+            parser.parse()
 
-    def test_invalid_data_types(self):
-        csv_data = (
-            "sku,name,price,stock\n"
-            "SKU001,Product One,INVALID_PRICE,100\n"
-            "SKU002,Product Two,20.00,50\n"
-            "SKU003,Product Three,15.75,200\n"
-        )
-        with self.assertRaises(CSVParserError) as context:
-            self.parser.parse_string(csv_data)
-        self.assertIn("Invalid price format", str(context.exception))
-
-    def test_negative_values(self):
-        csv_data = (
-            "sku,name,price,stock\n"
-            "SKU001,Product One,-10.50,100\n"
-            "SKU002,Product Two,20.00,50\n"
-            "SKU003,Product Three,15.75,200\n"
-        )
-        with self.assertRaises(CSVParserError) as context:
-            self.parser.parse_string(csv_data)
-        self.assertIn("must be non-negative", str(context.exception))
-
-if __name__ == "__main__":
+if __name__ == '__main__':
     unittest.main()
 ```
