@@ -435,7 +435,21 @@ def instrument_budget(budget: dict) -> None:
         return
 
     def counted(self, agent_key, system, prompt, *args, **kwargs):
-        result = original(self, agent_key, system, prompt, *args, **kwargs)
+        try:
+            result = original(self, agent_key, system, prompt, *args, **kwargs)
+        except Exception as exc:  # noqa: BLE001 - موديل رجّع رد وحش: نكمّل بالبديل
+            name = str(exc)
+            models = getattr(self.cfg, "models", {}) or {}
+            current = models.get(agent_key, "")
+            if current and current != BULK_FALLBACK:
+                used[f"{current}!"] = int(used.get(f"{current}!", 0)) + 1
+                models[agent_key] = BULK_FALLBACK
+                self.cfg.model_ladder = [BULK_FALLBACK]
+                CYCLE.setdefault("model_fallbacks", []).append(
+                    {"agent": agent_key, "from": current, "why": name[:120]})
+                result = original(self, agent_key, system, prompt, *args, **kwargs)
+            else:
+                raise
         name = str((result or {}).get("model") or "")
         if name and name in MODEL_LIMITS:
             used[name] = int(used.get(name, 0)) + 1
