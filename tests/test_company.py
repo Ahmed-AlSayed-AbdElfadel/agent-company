@@ -295,7 +295,7 @@ class DesignFirst(Base):
         first = self.company.run_sync("اعمل برنامج صغير يحول سطر منتج لبوست")
         self.assertEqual(first["status"], "design_ready", first)
         self.assertTrue(first["deliverable"].endswith("design/design.md"))
-        design_file = self.root / "work" / first["deliverable"]
+        design_file = self.root / first["deliverable"]
         self.assertTrue(design_file.exists())
         text = design_file.read_text(encoding="utf-8")
         self.assertIn("تصميم قبل البناء", text)
