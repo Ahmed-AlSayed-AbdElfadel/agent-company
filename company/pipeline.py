@@ -249,13 +249,29 @@ class Company:
         self.store.set_seat("orchestrator",
                             last_summary=f"خطة {len(parts)} أجزاء: {goal}"[:160])
 
-        # ٢) التنفيذ بالتوازي
-        results: list[dict] = []
-        with ThreadPoolExecutor(max_workers=max(1, min(MAX_PARTS, len(parts)))) as pool:
-            futures = [pool.submit(self._run_part, run_id, index, part, request)
-                       for index, part in enumerate(parts)]
-            for future in futures:
-                results.append(future.result())
+        # ٢) التنفيذ بالتوازي — على موجتين: الملف الرئيسي بعد الباقي عشان يلاقي ملفاتهم
+        def is_entry(part: dict) -> bool:
+            name = (str(part.get("id") or "") + " " + str(part.get("title") or "")).lower()
+            return "main" in name or "رئيسي" in name or "cli" in name
+
+        entry = [(i, p) for i, p in enumerate(parts) if is_entry(p)]
+        core = [(i, p) for i, p in enumerate(parts) if not is_entry(p)]
+        slots: list[dict | None] = [None] * len(parts)
+
+        def run_wave(wave: list[tuple[int, dict]]) -> None:
+            if not wave:
+                return
+            with ThreadPoolExecutor(max_workers=max(1, min(MAX_PARTS, len(wave)))) as pool:
+                futures = {index: pool.submit(self._run_part, run_id, index, part, request)
+                           for index, part in wave}
+                for index, future in futures.items():
+                    slots[index] = future.result()
+
+        run_wave(core)
+        run_wave(entry)
+        results: list[dict] = [r if r is not None else
+                               {"id": "part", "verdict": "rejected", "chars": 0,
+                                "reasons": ["الجزء ماتنفذش"]} for r in slots]
 
         # ٣) كل جزء بيتكتب في فولدره — ملف واحد للجزء، والباقي زي ما هو
         project = project or self.workspace.project(request, title=goal)
