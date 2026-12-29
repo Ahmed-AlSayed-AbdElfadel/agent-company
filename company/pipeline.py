@@ -539,7 +539,9 @@ class Company:
             return
         folder = self.workspace.root / slug / "code"
         folder.mkdir(parents=True, exist_ok=True)
-        name = str(part.get("id") or "part").replace("-", "_")
+        label = (str(part.get("id") or "") + " " + str(part.get("title") or "")).lower()
+        is_entry = "main" in label or "رئيسي" in label or "cli" in label
+        name = "main" if is_entry else str(part.get("id") or "part").replace("-", "_")
         (folder / f"{name}.py").write_text(code, encoding="utf-8")
 
     def _seat_for(self, part: dict) -> dict:
