@@ -1,0 +1,330 @@
+"""بوابات الفحص: كل تسليم بيتفحص بكود الأول، وبعدين الموديل بيقول رأيه.
+
+الفكرة: الكود بيمسك الأخطاء اللي بتتشاف بالعين (فاضي، قالب، مكرر، ناقص،
+جدول مش جدول، كود مش بيكومپايل)، والموديل بيمسك المعنى. الاتنين لازم يوافقوا.
+
+كل رسالة هنا بالعربي المصري عشان تتعرض لأحمد زي ما هي.
+"""
+from __future__ import annotations
+
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from dataclasses import dataclass
+from pathlib import Path
+
+# ------------------------------------------------------------------ أدوات عامة
+
+PLACEHOLDERS = (
+    "todo", "tbd", "lorem ipsum", "xxx", "placeholder", "اكتب هنا", "ضع النص",
+    "هنا المحتوى", "نص تجريبي", "مثال هنا", "insert here", "your text here",
+    "...", "…",
+)
+REFUSALS = (
+    "لا أستطيع", "لا يمكنني", "كمساعد", "as an ai", "i cannot", "i can't",
+    "أعتذر، لا", "مش قادر أساعد",
+)
+MIN_TEXT_CHARS = 160
+
+
+@dataclass
+class Issue:
+    code: str
+    message: str
+    severity: str = "block"      # block = لازم يتصلح | warn = ملاحظة
+
+    def as_dict(self) -> dict:
+        return {"code": self.code, "message": self.message, "severity": self.severity}
+
+
+def blocking(issues: list[Issue]) -> list[Issue]:
+    return [i for i in issues if i.severity == "block"]
+
+
+def _arabic_ratio(text: str) -> float:
+    letters = [c for c in text if c.isalpha()]
+    if not letters:
+        return 0.0
+    arabic = [c for c in letters if "\u0600" <= c <= "\u06ff"]
+    return len(arabic) / len(letters)
+
+
+def _lines(text: str) -> list[str]:
+    return [line.strip() for line in (text or "").splitlines() if line.strip()]
+
+
+def _words(text: str) -> list[str]:
+    return re.findall(r"[\w\u0600-\u06ff]{4,}", (text or "").lower())
+
+
+def _bullets(text: str) -> list[str]:
+    return [line for line in _lines(text) if re.match(r"^([-*•]|\d+[.)-])\s+", line)]
+
+
+def _tables(text: str) -> list[list[str]]:
+    """كل جدول Markdown: صفوف خلايا."""
+    rows: list[list[str]] = []
+    block: list[str] = []
+    for line in _lines(text):
+        if line.startswith("|") and line.endswith("|"):
+            block.append(line)
+        elif block:
+            rows.append(block)
+            block = []
+    if block:
+        rows.append(block)
+    return rows
+
+
+# ------------------------------------------------------------------ فحوص عامة
+
+def check_generic(part: dict, text: str) -> list[Issue]:
+    issues: list[Issue] = []
+    body = (text or "").strip()
+    if not body:
+        return [Issue("empty", "المخرج فاضي خالص.")]
+    floor = 80 if (part.get("kind") or "").lower() == "shop_post" else MIN_TEXT_CHARS
+    if len(body) < floor:
+        issues.append(Issue("short", f"المخرج قصير جدًا ({len(body)} حرف) — مش تسليم كامل."))
+    low = body.lower()
+    for token in PLACEHOLDERS:
+        if token in low and len(token) > 3:
+            issues.append(Issue("placeholder", f"فيه مكان فاضي/قالب: «{token}»."))
+            break
+    for token in REFUSALS:
+        if token in low:
+            issues.append(Issue("refusal", "المخرج بيرفض المهمة بدل ما يعملها."))
+            break
+    brief = (part.get("brief") or "").strip()
+    if brief and body.strip() == brief:
+        issues.append(Issue("echo", "المخرج بيرجع نص الطلب نفسه بدل شغل."))
+    lang = (part.get("lang") or "ar").lower()
+    if lang == "ar" and _arabic_ratio(body) < 0.25:
+        issues.append(Issue("language", "الجزء مطلوب بالعربي والمخرج مش عربي."))
+    if lang == "en" and _arabic_ratio(body) > 0.35:
+        issues.append(Issue("language", "الجزء مطلوب بالإنجليزي والمخرج عربي."))
+    # نفس السطر متكرر كتير = حشو
+    lines = _lines(body)
+    if len(lines) >= 8:
+        unique = len(set(lines))
+        if unique / len(lines) < 0.55:
+            issues.append(Issue("repeat", "المخرج فيه تكرار كتير لنفس السطور."))
+    return issues
+
+
+def check_min_items(part: dict, text: str, counter, label: str) -> list[Issue]:
+    want = int(part.get("min_items") or 0)
+    if not want:
+        return []
+    got = len(counter(text))
+    if got < want:
+        return [Issue("min_items", f"مطلوب {want} {label} على الأقل، الموجود {got}.")]
+    return []
+
+
+# ------------------------------------------------------------------ فحوص حسب النوع
+
+def check_table(part: dict, text: str) -> list[Issue]:
+    issues: list[Issue] = []
+    tables = _tables(text)
+    if not tables:
+        return [Issue("table_missing", "مطلوب جدول Markdown ومفيش جدول.")]
+    want = int(part.get("min_items") or 0)
+    if want:
+        rows = max(len(block) - 2 for block in tables)
+        if rows < want:
+            issues.append(Issue("min_items", f"مطلوب {want} صف بيانات على الأقل، الموجود {rows}."))
+    for block in tables:
+        if len(block) < 3:
+            issues.append(Issue("table_rows", "الجدول فيه أقل من صفين بيانات."))
+            break
+        header_cells = block[0].count("|") - 1
+        for row in block[1:]:
+            if row.count("|") - 1 != header_cells:
+                issues.append(Issue("table_shape", "صفوف الجدول مش بنفس عدد الأعمدة."))
+                break
+    return issues
+
+
+def check_list(part: dict, text: str) -> list[Issue]:
+    return check_min_items(part, text, _bullets, "عنصر في قايمة")
+
+
+def check_steps(part: dict, text: str) -> list[Issue]:
+    numbered = [line for line in _lines(text) if re.match(r"^\d+[.)-]\s+", line)]
+    want = int(part.get("min_items") or 3)
+    if len(numbered) < want:
+        return [Issue("steps", f"مطلوب {want} خطوات مرقّمة على الأقل، الموجود {len(numbered)}.")]
+    return []
+
+
+CODE_BLOCK = re.compile(r"```(?:python|py)?\s*\n(.*?)```", re.S)
+
+
+def extract_code(text: str) -> str:
+    blocks = CODE_BLOCK.findall(text or "")
+    return "\n\n".join(block for block in blocks if block.strip())
+
+
+def check_code(part: dict, text: str) -> list[Issue]:
+    issues: list[Issue] = []
+    code = extract_code(text)
+    if not code.strip():
+        return [Issue("code_missing", "مطلوب كود بايثون في بلوك ``` ومفيش كود.")]
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "part.py"
+        path.write_text(code, encoding="utf-8")
+        proc = subprocess.run([sys.executable, "-m", "py_compile", str(path)],
+                              capture_output=True, text=True, timeout=60)
+        if proc.returncode != 0:
+            tail = (proc.stderr or "").strip().splitlines()[-3:]
+            issues.append(Issue("code_syntax", "الكود مش بيكومپايل: " + " / ".join(tail)))
+            return issues
+        # لو الجزء طالب تشغيل اختبار، بنشغّله فعليًا
+        if part.get("run_tests"):
+            tests = extract_tests(text)
+            if not tests.strip():
+                issues.append(Issue("tests_missing", "الجزء طالب اختبارات ومفيش اختبارات في المخرج."))
+                return issues
+            test_path = Path(tmp) / "test_part.py"
+            test_path.write_text(
+                "import sys\nsys.path.insert(0, r'%s')\nfrom part import *  # noqa\n%s\n" % (tmp, tests),
+                encoding="utf-8")
+            run = subprocess.run([sys.executable, "-m", "pytest", "-q", str(test_path)],
+                                 capture_output=True, text=True, timeout=120, cwd=tmp)
+            if run.returncode == 5 or "No module named pytest" in (run.stderr or ""):
+                run = subprocess.run([sys.executable, str(test_path)],
+                                     capture_output=True, text=True, timeout=120, cwd=tmp)
+            if run.returncode != 0:
+                tail = ((run.stdout or "") + (run.stderr or "")).strip().splitlines()[-4:]
+                issues.append(Issue("tests_failed", "اختبارات الكود فشلت: " + " / ".join(tail)))
+    return issues
+
+
+TESTS_BLOCK = re.compile(r"```(?:python|py)?\s*\n(.*?)```", re.S)
+
+
+def extract_tests(text: str) -> str:
+    """بلوكات الكود اللي فيها assert أو unittest = اختبارات."""
+    for block in TESTS_BLOCK.findall(text or ""):
+        if "assert " in block or "unittest" in block or "def test_" in block:
+            return block
+    return ""
+
+
+SHOP_BRAND = re.compile(r"\b[A-Z]{2,3}\b")
+SHOP_CODE = re.compile(r"\b[A-Z]{2,4}-?\d{2,6}\b")
+SHOP_PRICE = re.compile(r"(\d[\d.,]*)\s*(ج\.?\s?م|جنيه|EGP|LE)\b", re.I)
+
+
+def check_shop_post(part: dict, text: str) -> list[Issue]:
+    """بوست جاهز للنشر: براند بحروف لاتينية، كود، سعر، ونص عربي."""
+    issues: list[Issue] = []
+    body = text or ""
+    if not SHOP_BRAND.search(body):
+        issues.append(Issue("brand", "مفيش اختصار براند بحروف لاتينية (زي TS أو MB)."))
+    if not SHOP_CODE.search(body):
+        issues.append(Issue("code", "مفيش كود منتج (زي TS-1042)."))
+    if not SHOP_PRICE.search(body):
+        issues.append(Issue("price", "مفيش سعر مكتوب بالجنيه."))
+    if _arabic_ratio(body) < 0.3:
+        issues.append(Issue("language", "البوست لازم يكون بالعربي."))
+    if len(_lines(body)) > 14:
+        issues.append(Issue("too_long", "البوست طويل عن اللازم — خليه يتركب في شاشة واحدة."))
+    return issues
+
+
+CHECKERS = {
+    "table": check_table,
+    "list": check_list,
+    "steps": check_steps,
+    "code": check_code,
+    "shop_post": check_shop_post,
+}
+
+
+def check_output(part: dict, text: str) -> list[Issue]:
+    """كل فحوص الجزء: عام + حسب النوع + تغطية معايير القبول."""
+    issues = check_generic(part, text)
+    kind = (part.get("kind") or "text").lower()
+    checker = CHECKERS.get(kind)
+    if checker:
+        issues.extend(checker(part, text))
+    issues.extend(check_criteria_keywords(part, text))
+    return issues
+
+
+def check_criteria_keywords(part: dict, text: str) -> list[Issue]:
+    """لو ولا كلمة مهمة من معيار قبول ظاهرة في المخرج، يبقى المعيار مش متغطي."""
+    body = (text or "").lower()
+    missing = []
+    for criterion in part.get("acceptance") or []:
+        keys = [w for w in _words(criterion) if w not in _STOP]
+        if keys and not any(k in body for k in keys):
+            missing.append(criterion[:60])
+    if missing:
+        return [Issue("criteria_keywords",
+                      "معايير ملهاش أثر في المخرج: " + " | ".join(missing[:3]), "warn")]
+    return []
+
+
+_STOP = {
+    "يكون", "تكون", "لازم", "فيه", "فيها", "على", "الأقل", "عشان", "كمان", "بس",
+    "the", "and", "with", "that", "this", "must", "should", "have", "from",
+    "مش", "كل", "أي", "اي", "بعد", "قبل", "زي", "أو", "او", "ثم",
+}
+
+
+# ------------------------------------------------------------------ فحص الخطة
+
+def check_plan(plan: dict, request: str, max_parts: int = 8) -> list[Issue]:
+    issues: list[Issue] = []
+    parts = plan.get("parts") if isinstance(plan, dict) else None
+    if not isinstance(parts, list) or not parts:
+        return [Issue("plan_empty", "الخطة مفيش فيها ولا جزء.")]
+    if len(parts) > max_parts:
+        issues.append(Issue("plan_big", f"الخطة فيها {len(parts)} جزء، والحد {max_parts}."))
+    seen = set()
+    for index, part in enumerate(parts, 1):
+        if not isinstance(part, dict):
+            issues.append(Issue("plan_shape", f"الجزء {index} مش كائن JSON."))
+            continue
+        pid = str(part.get("id") or "").strip()
+        if not pid or pid in seen:
+            issues.append(Issue("plan_id", f"الجزء {index} معرّفه فاضي أو مكرر."))
+        seen.add(pid)
+        title = str(part.get("title") or "").strip()
+        if len(title) < 4:
+            issues.append(Issue("plan_title", f"الجزء {index} مفيش له عنوان واضح."))
+        brief = str(part.get("brief") or "").strip()
+        if len(brief) < 40:
+            issues.append(Issue("plan_brief", f"الجزء «{title or index}» شرحه قصير — مش هيتبني عليه شغل."))
+        acceptance = part.get("acceptance") or []
+        if not isinstance(acceptance, list) or len(acceptance) < 2:
+            issues.append(Issue("plan_acceptance",
+                                f"الجزء «{title or index}» محتاج معيارين قبول على الأقل عشان يتحاسب."))
+        kind = str(part.get("kind") or "text").lower()
+        if kind not in ("text", "list", "table", "steps", "code", "shop_post"):
+            issues.append(Issue("plan_kind", f"نوع الجزء «{kind}» مش معروف."))
+    if len(parts) == 1 and len(request) > 400:
+        issues.append(Issue("plan_split", "الطلب كبير والخطة فيه جزء واحد — لازم يتقسّم.", "warn"))
+    return issues
+
+
+def check_assembly(parts: list[dict], deliverable: str) -> list[Issue]:
+    """التسليم لازم يحتوي كل جزء موافق عليه، ويعترف باللي اترفض."""
+    issues: list[Issue] = []
+    if not (deliverable or "").strip():
+        return [Issue("assembly_empty", "ملف التسليم فاضي.")]
+    for part in parts:
+        title = part.get("title") or part.get("id")
+        if title and title not in deliverable:
+            issues.append(Issue("assembly_missing", f"الجزء «{title}» مش موجود في التسليم."))
+        if part.get("verdict") == "approved" and (part.get("chars") or 0) < MIN_TEXT_CHARS:
+            issues.append(Issue("assembly_thin", f"الجزء «{title}» موافق عليه بس محتواه ضعيف."))
+    rejected = [p for p in parts if p.get("verdict") != "approved"]
+    if rejected and "ناقص" not in deliverable and "مرفوض" not in deliverable:
+        issues.append(Issue("assembly_hidden", "فيه أجزاء مرفوضة والتسليم مش بيقول كده."))
+    return issues
