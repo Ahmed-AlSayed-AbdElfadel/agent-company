@@ -125,6 +125,10 @@ def open_requests() -> list[dict]:
         body = (issue.get("body") or "").strip()
         if not body:
             continue
+        if body.splitlines()[0].strip().lower() in ("/kick", "/تشغيل"):
+            # مش طلب — مجرد إشارة تشغيل: نقفلها من غير شغل
+            close_issue(issue["number"], "إشارة تشغيل")
+            continue
         out.append({"number": issue["number"], "title": (issue.get("title") or "")[:120],
                     "request": body[:6000], "author": (issue.get("user") or {}).get("login", "")})
     return out
