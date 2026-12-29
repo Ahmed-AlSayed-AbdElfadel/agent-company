@@ -3,12 +3,12 @@
     "name": "شركة الوكلاء",
     "owner": "أحمد",
     "version": "1.0.0",
-    "mode": "dry",
+    "mode": "live",
     "model": "gemini-3.5-flash-lite",
     "created_at": "2026-12-27T23:53:25+02:00",
-    "updated_at": "2026-12-27T23:53:45+02:00",
+    "updated_at": "2026-12-29T00:13:01+00:00",
     "usage": {
-      "date": "2026-12-27",
+      "date": "2026-12-29",
       "runs": 1
     }
   },
@@ -56,9 +56,9 @@
   ],
   "totals": {
     "tasks_done": 3,
-    "tasks_failed": 0,
+    "tasks_failed": 1,
     "running": false,
-    "tokens_today": 11441
+    "tokens_today": 0
   },
   "seats": [
     {
@@ -117,12 +117,12 @@
       "kind": "agent",
       "duty": "بياخد طلب أحمد، يفهمه، ويقسّمه لمهام صغيرة على المتخصصين ويشغّلهم مع بعض.",
       "hired": true,
-      "status": "done",
-      "task": "خلّص",
+      "status": "idle",
+      "task": "",
       "tokens": 855,
-      "last_summary": "قسّم الطلب لـ 2 مهام",
-      "updated_at": "2026-12-27T23:53:44+02:00",
-      "tokens_today": 855,
+      "last_summary": "وقف: module 'company.agents' has no attribute 'plan'",
+      "updated_at": "2026-12-29T00:13:00+00:00",
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -133,11 +133,11 @@
       "kind": "agent",
       "duty": "بيبص على سجل الشركة كل يوم ويطلع منه اقتراح واحد بس للتغيير، بالأرقام. شغال بسقف توكن يومي صريح، وعمره ما بيطبّق حاجة لوحده — أحمد اللي بيوافق أو يرفض.",
       "hired": true,
-      "status": "done",
+      "status": "idle",
       "task": "",
       "tokens": 469,
       "last_summary": "مراجعة 2026-12-27: نقلل توكن المراجعة نفسها",
-      "updated_at": "2026-12-27T23:53:33+02:00",
+      "updated_at": "2026-12-29T00:13:00+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -149,12 +149,12 @@
       "kind": "agent",
       "duty": "يصمم شكل الشاشات والأزرار والتناسق البصري.",
       "hired": true,
-      "status": "done",
-      "task": "خلّص",
+      "status": "idle",
+      "task": "",
       "tokens": 681,
       "last_summary": "مصمم واجهات: لخّص نفس الطلب في نقاط قصيرة قابلة للتنفيذ: اقترح ٣ مهام أول",
-      "updated_at": "2026-12-27T23:53:44+02:00",
-      "tokens_today": 681,
+      "updated_at": "2026-12-29T00:13:00+00:00",
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -165,12 +165,12 @@
       "kind": "agent",
       "duty": "يرتّب خطوات المستخدم عشان يوصل لهدفه بأقل مجهود.",
       "hired": true,
-      "status": "done",
-      "task": "خلّص",
+      "status": "idle",
+      "task": "",
       "tokens": 680,
       "last_summary": "مصمم تجربة: لخّص نفس الطلب في نقاط قصيرة قابلة للتنفيذ: اقترح ٣ مهام أول",
-      "updated_at": "2026-12-27T23:53:44+02:00",
-      "tokens_today": 680,
+      "updated_at": "2026-12-29T00:13:00+00:00",
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -185,7 +185,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T23:53:25+02:00",
+      "updated_at": "2026-12-29T00:13:00+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -201,7 +201,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T23:53:25+02:00",
+      "updated_at": "2026-12-29T00:13:00+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -217,7 +217,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T23:53:25+02:00",
+      "updated_at": "2026-12-29T00:13:00+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -233,7 +233,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T23:53:25+02:00",
+      "updated_at": "2026-12-29T00:13:00+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -249,7 +249,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T23:53:25+02:00",
+      "updated_at": "2026-12-29T00:13:00+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -265,7 +265,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T23:53:25+02:00",
+      "updated_at": "2026-12-29T00:13:00+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -281,7 +281,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T23:53:25+02:00",
+      "updated_at": "2026-12-29T00:13:00+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -293,12 +293,12 @@
       "kind": "agent",
       "duty": "يراجع الكود قبل ما يدخل الشركة.",
       "hired": true,
-      "status": "done",
-      "task": "خلّص",
+      "status": "idle",
+      "task": "",
       "tokens": 1757,
       "last_summary": "pick — مرشح 1",
-      "updated_at": "2026-12-27T23:53:44+02:00",
-      "tokens_today": 1757,
+      "updated_at": "2026-12-29T00:13:00+00:00",
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -309,12 +309,12 @@
       "kind": "agent",
       "duty": "بتراجع كل نتيجة قبل ما توصل لأحمد، وترفض اللي مش جاهز مع ملاحظات واضحة.",
       "hired": true,
-      "status": "done",
-      "task": "خلّص",
+      "status": "idle",
+      "task": "",
       "tokens": 2991,
       "last_summary": "pick — مرشح 1",
-      "updated_at": "2026-12-27T23:53:29+02:00",
-      "tokens_today": 2991,
+      "updated_at": "2026-12-29T00:13:00+00:00",
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -329,7 +329,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T23:53:25+02:00",
+      "updated_at": "2026-12-29T00:13:00+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -345,7 +345,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T23:53:25+02:00",
+      "updated_at": "2026-12-29T00:13:00+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -361,7 +361,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T23:53:25+02:00",
+      "updated_at": "2026-12-29T00:13:00+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -377,7 +377,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T23:53:25+02:00",
+      "updated_at": "2026-12-29T00:13:00+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -389,12 +389,12 @@
       "kind": "agent",
       "duty": "ينشر ويتفاعل على السوشيال ميديا.",
       "hired": true,
-      "status": "done",
-      "task": "خلّص",
+      "status": "idle",
+      "task": "",
       "tokens": 1165,
       "last_summary": "مسؤول سوشيال: لخّص نفس الطلب في نقاط قصيرة قابلة للتنفيذ: اكتب ٣ أفكار بوس",
-      "updated_at": "2026-12-27T23:53:29+02:00",
-      "tokens_today": 1165,
+      "updated_at": "2026-12-29T00:13:00+00:00",
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -405,12 +405,12 @@
       "kind": "agent",
       "duty": "يجّهز حملات الإعلانات ويقيس نتايجها.",
       "hired": true,
-      "status": "done",
-      "task": "خلّص",
+      "status": "idle",
+      "task": "",
       "tokens": 1179,
       "last_summary": "مسؤول إعلانات: لخّص نفس الطلب في نقاط قصيرة قابلة للتنفيذ: اكتب ٣ أفكار بوس",
-      "updated_at": "2026-12-27T23:53:29+02:00",
-      "tokens_today": 1179,
+      "updated_at": "2026-12-29T00:13:00+00:00",
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -421,12 +421,12 @@
       "kind": "agent",
       "duty": "يقرا الأرقام ويقول إيه اللي بيجيب نتيجة.",
       "hired": true,
-      "status": "done",
-      "task": "خلّص",
+      "status": "idle",
+      "task": "",
       "tokens": 1272,
       "last_summary": "محلل نمو: لخّص نفس الطلب في نقاط قصيرة قابلة للتنفيذ: اقترح ٣ مهام أول",
-      "updated_at": "2026-12-27T23:53:44+02:00",
-      "tokens_today": 1272,
+      "updated_at": "2026-12-29T00:13:00+00:00",
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -441,7 +441,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T23:53:25+02:00",
+      "updated_at": "2026-12-29T00:13:00+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -457,7 +457,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T23:53:25+02:00",
+      "updated_at": "2026-12-29T00:13:00+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -473,7 +473,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T23:53:25+02:00",
+      "updated_at": "2026-12-29T00:13:00+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -489,7 +489,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T23:53:25+02:00",
+      "updated_at": "2026-12-29T00:13:00+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -505,7 +505,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T23:53:25+02:00",
+      "updated_at": "2026-12-29T00:13:00+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -521,7 +521,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T23:53:25+02:00",
+      "updated_at": "2026-12-29T00:13:00+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -533,12 +533,12 @@
       "kind": "agent",
       "duty": "بيدوّر على موديلات وأدوات مجانية جديدة ويقترحها. عمره ما بيستخدم حاجة لوحده — كل اقتراح بيتراجع الأول.",
       "hired": true,
-      "status": "done",
-      "task": "خلّص",
+      "status": "idle",
+      "task": "",
       "tokens": 861,
       "last_summary": "اقترح 3 حاجات (معتمد للمراجعة)",
-      "updated_at": "2026-12-27T23:53:44+02:00",
-      "tokens_today": 861,
+      "updated_at": "2026-12-29T00:13:00+00:00",
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -553,7 +553,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-27T23:53:25+02:00",
+      "updated_at": "2026-12-29T00:13:00+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     }
@@ -930,108 +930,30 @@
     }
   ],
   "last_run": {
-    "id": "run-20261227-235341-a9e6",
-    "request": "اقترح ٣ مهام أولى تنفع الشركة تبدأ بيها فعليًا لمتجر ملابس صغير، وكل مهمة في سطر واحد.",
-    "goal": "تنفيذ الطلب: اقترح ٣ مهام أولى تنفع الشركة تبدأ بيها فعليًا لمتجر ملابس صغير، وكل مهمة في سطر واحد",
-    "status": "done",
-    "at": "2026-12-27T23:53:44+02:00",
-    "deliverable": "run-20261227-235341-a9e6.md",
-    "tokens": 4390,
-    "candidates": 3,
-    "plan": [
-      {
-        "title": "المسودة الأساسية",
-        "brief": "اكتب تسليم كامل يرد على الطلب: اقترح ٣ مهام أولى تنفع الشركة تبدأ بيها فعليًا لمتجر ملابس صغير، وكل مهمة في سطر واحد.",
-        "dept": "marketing"
-      },
-      {
-        "title": "نسخة مختصرة",
-        "brief": "لخّص نفس الطلب في نقاط قصيرة قابلة للتنفيذ: اقترح ٣ مهام أولى تنفع الشركة تبدأ بيها فعليًا لمتجر ملابس صغير، وكل مهمة في سطر واحد.",
-        "dept": "marketing"
-      }
-    ],
-    "tasks": [
-      {
-        "title": "المسودة الأساسية",
-        "dept": "marketing",
-        "verdict": "pass",
-        "score": 9,
-        "decision": "pick",
-        "winner": 1,
-        "reason": "اخترت محلل نمو لأنه أوضح واحد في الرد على «المسودة الأساسية» ومنظم كفاية. اترفض: مصمم واجهات (8/10)، مصمم تجربة (8/10) — أقصر أو أقل ترتيبًا.",
-        "count": 3,
-        "candidates": [
-          {
-            "seat_id": "growth",
-            "seat_name": "محلل نمو",
-            "role": "أرقام النمو",
-            "score": 9,
-            "chosen": true
-          },
-          {
-            "seat_id": "ui",
-            "seat_name": "مصمم واجهات",
-            "role": "شكل الشاشات",
-            "score": 8,
-            "chosen": false
-          },
-          {
-            "seat_id": "ux",
-            "seat_name": "مصمم تجربة",
-            "role": "رحلة المستخدم",
-            "score": 8,
-            "chosen": false
-          }
-        ]
-      },
-      {
-        "title": "نسخة مختصرة",
-        "dept": "marketing",
-        "verdict": "pass",
-        "score": 9,
-        "decision": "pick",
-        "winner": 1,
-        "reason": "اخترت محلل نمو لأنه أوضح واحد في الرد على «نسخة مختصرة» ومنظم كفاية. اترفض: مصمم واجهات (8/10)، مصمم تجربة (8/10) — أقصر أو أقل ترتيبًا.",
-        "count": 3,
-        "candidates": [
-          {
-            "seat_id": "growth",
-            "seat_name": "محلل نمو",
-            "role": "أرقام النمو",
-            "score": 9,
-            "chosen": true
-          },
-          {
-            "seat_id": "ui",
-            "seat_name": "مصمم واجهات",
-            "role": "شكل الشاشات",
-            "score": 8,
-            "chosen": false
-          },
-          {
-            "seat_id": "ux",
-            "seat_name": "مصمم تجربة",
-            "role": "رحلة المستخدم",
-            "score": 8,
-            "chosen": false
-          }
-        ]
-      }
-    ]
+    "id": "run-20261229-001300-1702",
+    "request": "اكتب رسالة قصيرة بالعربي لأحمد تلخّص إيه اللي الشركة قدر تعمله في أول يوم، من غير مبالغة.",
+    "goal": "",
+    "status": "failed",
+    "at": "2026-12-29T00:13:00+00:00",
+    "deliverable": "",
+    "tokens": 0,
+    "error": "AttributeError: module 'company.agents' has no attribute 'plan'",
+    "missing": [],
+    "parts": []
   },
-  "server_time": "2026-12-27T23:53:45+02:00",
+  "server_time": "2026-12-29T00:13:01+00:00",
   "settings": {
     "model": "gemini-3.5-flash-lite",
-    "candidates": 3,
+    "candidates": 1,
     "caps": {
-      "per_request": 800,
-      "per_day": 20000,
-      "per_agent": 2000
+      "per_request": 6000,
+      "per_day": 150000,
+      "per_agent": 40000
     },
     "daily_review": true,
-    "dry_run": true,
-    "updated_at": "2026-12-27T23:12:02+02:00",
-    "updated_by": "أحمد (لوحة التحكم)"
+    "dry_run": false,
+    "updated_at": "2026-12-29T02:12:00+02:00",
+    "updated_by": "إنستنكت (سقوف واقعية)"
   },
-  "candidates": 3
+  "candidates": 1
 }
