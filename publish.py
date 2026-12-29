@@ -416,7 +416,7 @@ def main() -> int:
         label = f"issue #{issue_task['number']}: {issue_task['title']}"
         request = issue_task["request"]
         approval = has_approval(issue_task["number"])
-    else:
+    elif pending:
         task = pending[0]
         label = f"task {task.get('id')}: {str(task.get('request'))[:60]}"
         request = str(task.get("request") or "")
