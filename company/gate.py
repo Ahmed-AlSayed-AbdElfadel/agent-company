@@ -101,7 +101,9 @@ def check_generic(part: dict, text: str) -> list[Issue]:
     if brief and body.strip() == brief:
         issues.append(Issue("echo", "المخرج بيرجع نص الطلب نفسه بدل شغل."))
     lang = (part.get("lang") or "ar").lower()
-    if lang == "ar" and _arabic_ratio(body) < 0.25:
+    # الكود مش نص: لغته إنجليزي بطبيعته، فمش بنقيس عليه نسبة العربي
+    is_code = (part.get("kind") or "") == "code"
+    if lang == "ar" and not is_code and _arabic_ratio(body) < 0.25:
         issues.append(Issue("language", "الجزء مطلوب بالعربي والمخرج مش عربي."))
     if lang == "en" and _arabic_ratio(body) > 0.35:
         issues.append(Issue("language", "الجزء مطلوب بالإنجليزي والمخرج عربي."))
