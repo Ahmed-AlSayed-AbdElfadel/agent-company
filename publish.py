@@ -590,6 +590,50 @@ def probe_models(cfg) -> dict:
                          for n, r in probes.items() if not r.get("ok")}}
 
 
+CHAIN_GAP_SECONDS = int(os.environ.get("CHAIN_GAP_SECONDS", "240") or "240")
+
+
+def chain_next_run(store: StateStore) -> None:
+    """الشركة تشغّل نفسها: بعد كل دورة بتطلب الدورة اللي بعدها من غير ما حد يدوس زرار.
+
+    جيت هاب بيسيب cron */5 كتير من غير تشغيل، فده بيخلّي الشركة متوقفة على حد.
+    """
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    if not token:
+        CYCLE["chain"] = "مفيش توكن"
+        return
+    usage = usage_today(store)
+    if int(usage.get("runs", 0)) >= RUNS_PER_DAY:
+        CYCLE["chain"] = f"السقف اليومي ({usage.get('runs')}/{RUNS_PER_DAY})"
+        return
+    url = f"https://api.github.com/repos/{REPO}/actions/workflows/company.yml/dispatches"
+    request = urllib.request.Request(
+        url, data=json.dumps({"ref": BRANCH}).encode("utf-8"), method="POST",
+        headers={"Authorization": f"Bearer {token}",
+                 "Accept": "application/vnd.github+json",
+                 "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(request, timeout=20) as response:
+            CYCLE["chain"] = f"طلب الدورة الجاية ({response.status})"
+    except Exception as exc:  # noqa: BLE001 - الطلب ما يوقفش الدورة
+        CYCLE["chain"] = f"فشل طلب الدورة الجاية: {str(exc)[:120]}"
+
+
+def wait_for_slot(store: StateStore) -> None:
+    """لو الدورة اللي قبلها خلصت حالًا، نستنى شوية عشان مايبقاش لفّة متواصلة."""
+    last = str(((store.data.get("company") or {}).get("last_cycle_end") or ""))
+    if not last:
+        return
+    try:
+        ended = datetime.fromisoformat(last)
+    except ValueError:
+        return
+    gap = CHAIN_GAP_SECONDS - (datetime.now().astimezone() - ended).total_seconds()
+    if 0 < gap <= CHAIN_GAP_SECONDS:
+        CYCLE["waited"] = int(gap)
+        time.sleep(gap)
+
+
 def run_providers() -> int:
     """بنجرّب كل مزوّد مجاني نداء حقيقي، والنتيجة بتتكتب في الريبو كدليل."""
     from company import fallbacks
@@ -664,6 +708,8 @@ def _main() -> int:
     elif (store.data.get("last_run") or {}).get("status") == "running":
         return skip("فيه تشغيل شغال دلوقتي", store)
 
+    wait_for_slot(store)
+
     global BUDGET
     BUDGET = load_budget()
     instrument_budget(BUDGET)
@@ -728,6 +774,9 @@ def _main() -> int:
 
     try:
         record = run_task(cfg, store, db, request, label, approval)
+        store.update(lambda state: state.setdefault("company", {}).__setitem__(
+            "last_cycle_end", now_iso()))
+        chain_next_run(store)
     except Exception as exc:  # noqa: BLE001 - أي عطل لازم يظهر في الطلب وفي الحالة
         record = {"id": "run-" + datetime.now().strftime("%Y%m%d-%H%M%S"),
                   "request": request, "status": "failed",
