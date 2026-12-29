@@ -243,6 +243,7 @@ class Company:
                 raise RunFailed("الخطة مش صالحة بعد محاولة إصلاح: "
                                 + " | ".join(i.message for i in gate.blocking(issues)))
         parts = [dict(p) for p in plan["parts"]][:MAX_PARTS]
+        self._align_language(parts)
         goal = str(plan.get("goal") or request[:120])
         out_of_scope = [str(x) for x in (plan.get("out_of_scope") or [])]
         self.store.set_seat("orchestrator",
@@ -499,6 +500,15 @@ class Company:
             code = code.rstrip("\n") + "\n" + more
             text = "```python\n" + code.rstrip("\n") + "\n```\n"
         return text
+
+    def _align_language(self, parts: list) -> None:
+        """لغة الأجزاء تتبع لغة الطلب نفسه: طلب عربي = مخرج عربي."""
+        request = getattr(self, "_effective_request", "") or ""
+        arabic = sum(1 for ch in request if "\u0600" <= ch <= "\u06ff")
+        if request and arabic / max(len(request), 1) > 0.2:
+            for part in parts:
+                if str(part.get("lang") or "").lower() in ("en", "english"):
+                    part["lang"] = "ar"
 
     def _write_part_code(self, part: dict, text: str) -> None:
         """كود الجزء اللي اتقبل بيتكتب ملف حقيقي في مجلد المشروع."""
