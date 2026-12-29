@@ -1,9 +1,9 @@
 {
-  "seat": "frontend",
+  "seat": "ui",
   "verdict": "approved",
   "attempts": 1,
-  "score": 9,
+  "score": 10,
   "reasons": [],
-  "kind": "code",
-  "updated_at": "2026-12-29T07:41:11+00:00"
+  "kind": "list",
+  "updated_at": "2026-12-29T07:43:58+00:00"
 }

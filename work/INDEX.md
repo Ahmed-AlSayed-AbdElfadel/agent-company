@@ -48,10 +48,10 @@
 
 | الجزء | الفولدر | الوكيل | الحالة | ملفات | اختبار |
 |-------|---------|--------|--------|-------|--------|
-| هيكل الواجهة الأساسي HTML | proj-html-css-js-6dbc42/part_1 | frontend | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-html-css-js-6dbc42/part_1/test_part.py |
-| تصميم وتنسيق CSS للشاشة | proj-html-css-js-6dbc42/part_2 | ux | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-html-css-js-6dbc42/part_2/test_part.py |
-| برمجية التفاعل JavaScript وبوابة التصريح | proj-html-css-js-6dbc42/part_3 | windows | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-html-css-js-6dbc42/part_3/test_part.py |
-| ملف التشغيل الرئيسي CLI للواجهة | proj-html-css-js-6dbc42/part_4 | frontend | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-html-css-js-6dbc42/part_4/test_part.py |
+| محرك توليد الكود | proj-html-css-js-6dbc42/part_1 | software_eng | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-html-css-js-6dbc42/part_1/test_part.py |
+| بوابة التصريح والتحقق | proj-html-css-js-6dbc42/part_2 | wabi | handoff | part.md، part.meta.json، part.spec.json، test_part.py | proj-html-css-js-6dbc42/part_2/test_part.py |
+| برنامج التشغيل الرئيسي (CLI) | proj-html-css-js-6dbc42/part_3 | mobile | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-html-css-js-6dbc42/part_3/test_part.py |
+| قائمة معايير مراجعة التصميم | proj-html-css-js-6dbc42/part_4 | ui | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-html-css-js-6dbc42/part_4/test_part.py |
 
 ## proj-project-00f09a — محرر جراحي: اتأكد إن أي تعديل على جزء بيمس ملف الجزء بس، واك
 

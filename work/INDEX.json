@@ -558,11 +558,11 @@
       "title": "وكيل تصميم واجهات: يطلع HTML/CSS/JS شغال للشاشات بدل الوصف، ",
       "request": "وكيل تصميم واجهات: يطلع HTML/CSS/JS شغال للشاشات بدل الوصف، ويتراجع بنفس البوابات.",
       "request_hash": "6dbc426475db",
-      "created_at": "2026-12-29T07:34:20+00:00",
+      "created_at": "2026-12-29T07:42:05+00:00",
       "parts": {
         "part_1": {
-          "title": "هيكل الواجهة الأساسي HTML",
-          "agent": "frontend",
+          "title": "محرك توليد الكود",
+          "agent": "software_eng",
           "dept": "engineering",
           "kind": "code",
           "status": "approved",
@@ -573,14 +573,14 @@
             "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
           },
           "test": "proj-html-css-js-6dbc42/part_1/test_part.py",
-          "updated_at": "2026-12-29T07:41:11+00:00"
+          "updated_at": "2026-12-29T07:43:58+00:00"
         },
         "part_2": {
-          "title": "تصميم وتنسيق CSS للشاشة",
-          "agent": "ux",
-          "dept": "design",
+          "title": "بوابة التصريح والتحقق",
+          "agent": "wabi",
+          "dept": "qa",
           "kind": "code",
-          "status": "approved",
+          "status": "handoff",
           "files": {
             "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
             "part.spec.json": "مواصفة الجزء: معايير القبول والنوع واللغة",
@@ -588,11 +588,11 @@
             "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
           },
           "test": "proj-html-css-js-6dbc42/part_2/test_part.py",
-          "updated_at": "2026-12-29T07:41:11+00:00"
+          "updated_at": "2026-12-29T07:43:58+00:00"
         },
         "part_3": {
-          "title": "برمجية التفاعل JavaScript وبوابة التصريح",
-          "agent": "windows",
+          "title": "برنامج التشغيل الرئيسي (CLI)",
+          "agent": "mobile",
           "dept": "engineering",
           "kind": "code",
           "status": "approved",
@@ -603,13 +603,13 @@
             "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
           },
           "test": "proj-html-css-js-6dbc42/part_3/test_part.py",
-          "updated_at": "2026-12-29T07:41:11+00:00"
+          "updated_at": "2026-12-29T07:43:58+00:00"
         },
         "part_4": {
-          "title": "ملف التشغيل الرئيسي CLI للواجهة",
-          "agent": "frontend",
-          "dept": "engineering",
-          "kind": "code",
+          "title": "قائمة معايير مراجعة التصميم",
+          "agent": "ui",
+          "dept": "design",
+          "kind": "list",
           "status": "approved",
           "files": {
             "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
@@ -618,10 +618,10 @@
             "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
           },
           "test": "proj-html-css-js-6dbc42/part_4/test_part.py",
-          "updated_at": "2026-12-29T07:41:11+00:00"
+          "updated_at": "2026-12-29T07:43:58+00:00"
         }
       }
     }
   },
-  "updated_at": "2026-12-29T07:41:11+00:00"
+  "updated_at": "2026-12-29T07:43:58+00:00"
 }

@@ -1,78 +1,70 @@
+إليك محرك توليد الكود (Code Generator Engine) الذي يقوم بإنشاء هيكل الواجهة البرمجية بناءً على المدخلات، مع الالتزام بمعايير الوصول (Accessibility) وهيكلة الملفات المنفصلة.
+
 ```python
 import os
 
-def generate_html_file():
-    html_content = """<!DOCTYPE html>
+def generate_web_interface(project_name, title, content_description):
+    if not os.path.exists(project_name):
+        os.makedirs(project_name)
+
+    html_content = f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نظام إدارة الوكلاء</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <title>{title}</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header id="app-header" class="header-container">
-        <h1>نظام الإدارة المركزي</h1>
+    <header>
+        <h1>{title}</h1>
     </header>
-    
-    <nav id="app-navigation" class="nav-container">
-        <ul id="nav-links">
-            <li><a href="/">الرئيسية</a></li>
-            <li><a href="/agents">الوكلاء</a></li>
-        </ul>
-    </nav>
-    
-    <main id="app-main" class="main-container">
-        <section id="data-display-area" class="data-section">
-            <h2>قائمة البيانات</h2>
-        </section>
-        
-        <section id="action-panel" class="control-section">
-            <button id="submit-action">تنفيذ العملية</button>
+    <main>
+        <section id="content">
+            <p>{content_description}</p>
         </section>
     </main>
-    
-    <footer id="app-footer" class="footer-container">
-        <p>إصدار النظام 2.0.0</p>
-    </footer>
-
-    <script src="assets/js/script.js"></script>
+    <script src="script.js"></script>
 </body>
-</html>
-"""
-    os.makedirs("assets/css", exist_ok=True)
-    os.makedirs("assets/js", exist_ok=True)
-    with open("index.html", "w", encoding="utf-8") as f:
+</html>"""
+
+    css_content = """body { font-family: sans-serif; line-height: 1.6; margin: 0; padding: 20px; }
+header { border-bottom: 2px solid #333; margin-bottom: 20px; }
+main { padding: 10px; }"""
+
+    js_content = "console.log('Interface initialized successfully');"
+
+    with open(os.path.join(project_name, "index.html"), "w", encoding="utf-8") as f:
         f.write(html_content)
+    with open(os.path.join(project_name, "style.css"), "w", encoding="utf-8") as f:
+        f.write(css_content)
+    with open(os.path.join(project_name, "script.js"), "w", encoding="utf-8") as f:
+        f.write(js_content)
 
 if __name__ == "__main__":
-    generate_html_file()
+    generate_web_interface("my_app", "لوحة التحكم", "مرحبًا بك في واجهة المستخدم الجديدة.")
 ```
+
+اختبارات التحقق من صحة المخرجات:
 
 ```python
 import os
 
-def test_html_structure():
-    assert os.path.exists("index.html"), "ملف index.html لم يتم إنشاؤه"
+def test_generator():
+    project = "test_project"
+    generate_web_interface(project, "Test", "Content")
     
-    with open("index.html", "r", encoding="utf-8") as f:
+    assert os.path.exists(os.path.join(project, "index.html"))
+    assert os.path.exists(os.path.join(project, "style.css"))
+    assert os.path.exists(os.path.join(project, "script.js"))
+    
+    with open(os.path.join(project, "index.html"), "r", encoding="utf-8") as f:
         content = f.read()
+        assert "<html lang=\"ar\"" in content
+        assert "style.css" in content
         
-    assert 'href="assets/css/style.css"' in content, "مسار ملف الـ CSS غير صحيح"
-    assert 'src="assets/js/script.js"' in content, "مسار ملف الـ JS غير صحيح"
-    
-    required_ids = [
-        'id="app-header"',
-        'id="app-navigation"',
-        'id="app-main"',
-        'id="data-display-area"',
-        'id="action-panel"',
-        'id="app-footer"'
-    ]
-    
-    for element_id in required_ids:
-        assert element_id in content, f"العنصر ذو المعرف {element_id} مفقود"
+    print("الاختبارات تمت بنجاح.")
 
 if __name__ == "__main__":
-    test_html_structure()
+    test_generator()
 ```
