@@ -1,6 +1,20 @@
 {
   "steps": [
     {
+      "id": "step-51023de93d",
+      "run_id": "run-20261229-065942-9b78",
+      "seat_id": "ux",
+      "seat_name": "مصمم تجربة",
+      "role": "رحلة المستخدم",
+      "task": "بيصمم الشاشات والحالات",
+      "tokens": 0,
+      "mode": "live",
+      "model": "",
+      "status": "failed",
+      "started_at": "2026-12-29T06:59:42+00:00",
+      "ended_at": "2026-12-29T07:02:41+00:00"
+    },
+    {
       "id": "step-b16258513b",
       "run_id": "run-20261229-062827-0e2b",
       "seat_id": "writer",
@@ -2785,20 +2799,6 @@
       "status": "done",
       "started_at": "2026-12-29T02:49:30+00:00",
       "ended_at": "2026-12-29T02:49:52+00:00"
-    },
-    {
-      "id": "step-8aa49606e4",
-      "run_id": "run-20261229-024927-a336",
-      "seat_id": "devops",
-      "seat_name": "مهندس ديفوبس",
-      "role": "تشغيل ونشر",
-      "task": "شغل: وحدة قراءة ومعالجة ملفات الـ CSV (محاولة 1)",
-      "tokens": 2992,
-      "mode": "live",
-      "model": "gemini-3.5-flash-lite",
-      "status": "done",
-      "started_at": "2026-12-29T02:49:30+00:00",
-      "ended_at": "2026-12-29T02:49:55+00:00"
     }
   ],
   "candidates": [
