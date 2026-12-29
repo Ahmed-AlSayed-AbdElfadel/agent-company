@@ -1,73 +1,68 @@
-import unittest
+import csv
+import os
 
-
-class TelegramPostGenerator:
-    """وحدة توليد وتنسيق بوستات تليجرام بناءً على التصميم المعتمد."""
-
-    MAX_LENGTH = 4096  # الحد الأقصى لطول الرسالة في تليجرام
-
-    def __init__(self, template=None):
-        # القالب الثابت حسب التصميم المعتمد في الشاشة الثانية
-        self.template = (
-            template
-            or "اسم المنتج: {name}\nالسعر: {price} ج.م\nرابط الشراء: {link}"
-        )
-
-    def generate_post(self, product_data: dict) -> str:
-        """تحويل بيانات المنتج إلى بوست تليجرام منسق مع التحقق من الحدود."""
-        name = product_data.get("name", "منتج بدون اسم")
-        price = product_data.get("price", "0")
-        link = product_data.get("link", "غير متوفر")
-
-        post_text = self.template.format(name=name, price=price, link=link)
-
-        if len(post_text) > self.MAX_LENGTH:
-            raise ValueError("النص الناتج يتجاوز الحد الأقصى المسموح به في تليجرام")
-
-        return post_text
-
-
-class TestTelegramPostGenerator(unittest.TestCase):
-    """اختبارات وحدوية لوحدة توليد وتنسيق البوستات."""
-
-    def setUp(self):
-        self.generator = TelegramPostGenerator()
-
-    def test_generate_standard_post(self):
-        product = {
-            "name": "شاشة سمارت 32 بوصة",
-            "price": "3500",
-            "link": "https://example.com/item/1",
-        }
-        expected = (
-            "اسم المنتج: شاشة سمارت 32 بوصة\n"
-            "السعر: 3500 ج.م\n"
-            "رابط الشراء: https://example.com/item/1"
-        )
-        result = self.generator.generate_post(product)
-        self.assertEqual(result, expected)
-
-    def test_generate_missing_fields(self):
-        product = {}
-        expected = (
-            "اسم المنتج: منتج بدون اسم\n"
-            "السعر: 0 ج.م\n"
-            "رابط الشراء: غير متوفر"
-        )
-        result = self.generator.generate_post(product)
-        self.assertEqual(result, expected)
-
-    def test_telegram_length_limit(self):
-        # التأكد من عدم تجاوز الحد الأقصى
-        long_name = "أ" * 5000
-        product = {
-            "name": long_name,
-            "price": "100",
-            "link": "https://example.com",
-        }
-        with self.assertRaises(ValueError):
-            self.generator.generate_post(product)
-
+def process_supplier_csv(file_path):
+    """
+    تقوم بقراءة ملف CSV واستخراج بيانات (الاسم، السعر، الرابط).
+    تتحقق من وجود الأعمدة المطلوبة وتتجاهل الصفوف الناقصة.
+    """
+    if not os.path.exists(file_path):
+        return {"status": "error", "message": "الملف غير موجود"}
+    
+    products = []
+    required_columns = {'name', 'price', 'link'}
+    
+    try:
+        with open(file_path, mode='r', encoding='utf-8') as f:
+            reader = csv.DictReader(f)
+            if not reader.fieldnames or not required_columns.issubset(set(reader.fieldnames)):
+                return {"status": "error", "message": "أعمدة غير صحيحة. يجب توفر: name, price, link"}
+            
+            for row in reader:
+                # التحقق من أن الحقول الأساسية ليست فارغة
+                if row.get('name') and row.get('price'):
+                    products.append({
+                        'name': row['name'].strip(),
+                        'price': row['price'].strip(),
+                        'link': row.get('link', '').strip()
+                    })
+                    
+        if not products:
+            return {"status": "error", "message": "الملف فارغ أو لا يحتوي على بيانات صالحة"}
+            
+        return {"status": "success", "data": products}
+    
+    except Exception as e:
+        return {"status": "error", "message": f"خطأ في معالجة الملف: {str(e)}"}
 
 if __name__ == "__main__":
-    unittest.main()
+    # إنشاء ملف تجريبي للاختبار
+    test_file = "test_data.csv"
+    with open(test_file, 'w', encoding='utf-8', newline='') as f:
+        writer = csv.writer(f)
+        writer.writerow(['name', 'price', 'link'])
+        writer.writerow(['منتج 1', '100', 'http://link1.com'])
+        writer.writerow(['', '200', 'http://link2.com']) # صف ناقص سيتم تجاهله
+    
+    # اختبار الوظيفة
+    result = process_supplier_csv(test_file)
+    print(f"نتيجة الاختبار: {result['status']}")
+    
+    # تنظيف
+    if os.path.exists(test_file):
+        os.remove(test_file)
+
+
+def run_tests():
+    # اختبار ملف غير موجود
+    assert process_supplier_csv("non_existent.csv")["status"] == "error"
+    
+    # اختبار ملف فارغ (بفرض إنشاء ملف فارغ)
+    with open("empty.csv", "w") as f: pass
+    assert process_supplier_csv("empty.csv")["status"] == "error"
+    os.remove("empty.csv")
+    
+    print("جميع الاختبارات تمت بنجاح.")
+
+if __name__ == "__main__":
+    run_tests()

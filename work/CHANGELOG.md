@@ -45,7 +45,7 @@
 | 2026-12-29T04:29:46+00:00 | proj-c-c5cda5 | csv_parser | part.md، part.spec.json، part.meta.json | اتكتب واترفض (محاولات 3) | الجزء مطلوب بالعربي والمخرج مش عربي. |
 | 2026-12-29T04:29:46+00:00 | proj-c-c5cda5 | telegram_formatter | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
 | 2026-12-29T04:29:46+00:00 | proj-c-c5cda5 | review_logic | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب واترفض (محاولات 3) | الجزء مطلوب بالعربي والمخرج مش عربي. |
-| 2026-12-29T05:11:51+00:00 | proj-c-c5cda5 | main_cli | part.md، part.spec.json، part.meta.json | اتكتب واترفض (محاولات 3) | اختبارات الكود فشلت:   File "/tmp/tmpx3ven4d1/test_part.py", line 18, in test_main_cli /     assert result.returncode == 0 /            ^^^^^^^^^^^^^^^^^^^^^^ / |
-| 2026-12-29T05:11:51+00:00 | proj-c-c5cda5 | csv_parser | part.md، part.spec.json، part.meta.json | اتكتب (محاولات 1) | عدّى كل البوابات |
-| 2026-12-29T05:11:51+00:00 | proj-c-c5cda5 | telegram_formatter | part.md، part.spec.json، part.meta.json | اتكتب واترفض (محاولات 0) | LLMError: الموديل رجّع JSON غير صالح. جرّب تاني. |
-| 2026-12-29T05:11:51+00:00 | proj-c-c5cda5 | review_gui_logic | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 2) | عدّى كل البوابات |
+| 2026-12-29T05:14:48+00:00 | proj-c-c5cda5 | part_1 | part.md، part.spec.json، part.meta.json | اتكتب واترفض (محاولات 3) | اختبارات الكود فشلت:     ^^^^^^^^^^^^^^^^^^ /   File "/tmp/tmp8moddpbs/part.py", line 35, in <module> /     from main import generate_post, process_csv / Module |
+| 2026-12-29T05:14:48+00:00 | proj-c-c5cda5 | part_2 | part.md، part.spec.json، part.meta.json | اتكتب (محاولات 3) | عدّى كل البوابات |
+| 2026-12-29T05:14:48+00:00 | proj-c-c5cda5 | part_3 | part.md، part.spec.json، part.meta.json | اتكتب واترفض (محاولات 3) | المخرج غير مكتمل حيث تم تقديم دالة واحدة فقط بدلاً من تطبيق سطح مكتب كامل كما هو مطلوب في الطلب الأصلي. |
+| 2026-12-29T05:14:48+00:00 | proj-c-c5cda5 | part_4 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب واترفض (محاولات 3) | المعيار اللي فشل: جميع الاختبارات تمر بنجاح تام |

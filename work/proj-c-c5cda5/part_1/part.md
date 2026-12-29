@@ -1,84 +1,67 @@
-لحل مشكلة الاستيراد وضمان عمل الكود بشكل مستقل تماماً كما هو مطلوب في التعليمات، قمت بدمج المنطق في ملف واحد يحتوي على الكود الأساسي، مع كتابة الاختبارات في بلوك منفصل يعتمد على نفس الكود.
+إليك ملف `main.py` المخصص للعمل عبر سطر الأوامر، والذي يقوم بقراءة ملف CSV وتحويل البيانات إلى صيغة بوست تليجرام، مع مراعاة معايير القبول المطلوبة.
 
-### الكود الأساسي (csv_processor.py)
+### ملف التشغيل الرئيسي (main.py)
 
 ```python
 import csv
-import os
+import sys
 
-class Product:
-    def __init__(self, name, price, link):
-        self.name = name
-        self.price = price
-        self.link = link
+def generate_post(row):
+    """تحويل صف البيانات إلى قالب بوست تليجرام"""
+    name = row.get('name', 'منتج غير معروف')
+    price = row.get('price', '0')
+    link = row.get('link', '#')
+    return f"📢 {name}\n💰 السعر: {price} ج.م\n🔗 رابط الشراء: {link}\n#عروض #تسوق"
 
-class CSVProcessor:
-    """Handles reading and validating supplier CSV files."""
-    
-    @staticmethod
-    def process(file_path):
-        if not os.path.exists(file_path):
-            raise FileNotFoundError("File not found.")
-        
-        products = []
+def process_csv(file_path):
+    """قراءة الملف ومعالجة البيانات"""
+    try:
         with open(file_path, mode='r', encoding='utf-8') as f:
             reader = csv.DictReader(f)
-            
-            if reader.fieldnames is None:
-                raise ValueError("File is empty or invalid.")
-                
-            required = {'name', 'price', 'link'}
-            if not required.issubset(set(reader.fieldnames)):
-                raise ValueError(f"Missing columns. Required: {required}")
-            
-            for row in reader:
-                if row.get('name') and row.get('price'):
-                    products.append(Product(row['name'], row['price'], row.get('link', '')))
-        
-        return products
+            posts = [generate_post(row) for row in reader]
+            return posts
+    except Exception as e:
+        return [f"خطأ في معالجة الملف: {e}"]
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print("الاستخدام: python main.py <path_to_csv>")
+    else:
+        file_path = sys.argv[1]
+        results = process_csv(file_path)
+        for i, post in enumerate(results, 1):
+            print(f"--- بوست رقم {i} ---")
+            print(post)
+            print("-" * 20)
 ```
 
-### ملف الاختبارات (test_processor.py)
+### ملف الاختبارات (test_main.py)
 
 ```python
-import unittest
 import os
 import csv
+from main import generate_post, process_csv
 
-# يتم تضمين الكود هنا لضمان استقلالية الاختبار في بيئة التنفيذ
-class TestCSVProcessor(unittest.TestCase):
-    def setUp(self):
-        self.test_file = "test_data.csv"
+def test_logic():
+    # اختبار توليد النص
+    row = {'name': 'ساعة', 'price': '500', 'link': 'http://test.com'}
+    expected = "📢 ساعة\n💰 السعر: 500 ج.م\n🔗 رابط الشراء: http://test.com\n#عروض #تسوق"
+    assert generate_post(row) == expected, "فشل اختبار توليد النص"
 
-    def tearDown(self):
-        if os.path.exists(self.test_file):
-            os.remove(self.test_file)
+    # اختبار معالجة الملف
+    test_file = "test_data.csv"
+    with open(test_file, 'w', encoding='utf-8') as f:
+        writer = csv.writer(f)
+        writer.writerow(['name', 'price', 'link'])
+        writer.writerow(['قلم', '10', 'http://pen.com'])
+    
+    results = process_csv(test_file)
+    assert len(results) == 1, "فشل اختبار قراءة الملف"
+    assert "قلم" in results[0], "فشل اختبار محتوى البيانات"
+    
+    os.remove(test_file)
+    print("جميع الاختبارات اجتازت بنجاح!")
 
-    def test_valid_csv(self):
-        with open(self.test_file, 'w', encoding='utf-8', newline='') as f:
-            writer = csv.writer(f)
-            writer.writerow(['name', 'price', 'link'])
-            writer.writerow(['Product1', '100', 'http://link.com'])
-        
-        products = CSVProcessor.process(self.test_file)
-        self.assertEqual(len(products), 1)
-        self.assertEqual(products[0].name, 'Product1')
-
-    def test_missing_columns(self):
-        with open(self.test_file, 'w', encoding='utf-8', newline='') as f:
-            writer = csv.writer(f)
-            writer.writerow(['name', 'price']) # Missing link
-            writer.writerow(['Product1', '100'])
-        
-        with self.assertRaises(ValueError):
-            CSVProcessor.process(self.test_file)
-
-    def test_empty_file(self):
-        with open(self.test_file, 'w', encoding='utf-8') as f:
-            pass
-        with self.assertRaises(ValueError):
-            CSVProcessor.process(self.test_file)
-
-if __name__ == '__main__':
-    unittest.main()
+if __name__ == "__main__":
+    test_logic()
 ```
