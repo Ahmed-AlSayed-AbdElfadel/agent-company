@@ -742,6 +742,32 @@
           "updated_at": "2026-12-29T08:47:16+00:00"
         }
       }
+    },
+    "proj-project-abad4f": {
+      "title": "لوحة طلبات: صفحة تعرض كل طلب وحالته والأجزاء المرفوضة، تفتح ",
+      "request": "لوحة طلبات: صفحة تعرض كل طلب وحالته والأجزاء المرفوضة، تفتح من الموبايل.",
+      "request_hash": "abad4ff2e26b",
+      "created_at": "2026-12-29T09:09:02+00:00",
+      "parts": {},
+      "design": {
+        "status": "waiting",
+        "file": "work/proj-project-abad4f/design/design.md",
+        "screens": 10,
+        "images": [
+          "work/proj-project-abad4f/design/screens/screen-1-1-phone.png",
+          "work/proj-project-abad4f/design/screens/screen-1-1-desktop.png",
+          "work/proj-project-abad4f/design/screens/screen-1-2-phone.png",
+          "work/proj-project-abad4f/design/screens/screen-1-3-phone.png",
+          "work/proj-project-abad4f/design/screens/screen-1-4-phone.png",
+          "work/proj-project-abad4f/design/screens/screen-2-1-phone.png",
+          "work/proj-project-abad4f/design/screens/screen-2-1-desktop.png",
+          "work/proj-project-abad4f/design/screens/screen-2-2-phone.png",
+          "work/proj-project-abad4f/design/screens/screen-2-3-phone.png",
+          "work/proj-project-abad4f/design/screens/screen-2-4-phone.png"
+        ],
+        "render": 3,
+        "at": "2026-12-29T09:09:23+00:00"
+      }
     }
   },
   "updated_at": "2026-12-29T08:47:16+00:00"
