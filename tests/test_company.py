@@ -271,6 +271,25 @@ class DeliberateFailure(Base):
 class DesignFirst(Base):
     """التصميم قبل البناء: أول تشغيل بيقف عند التصميم، والتاني بعد الموافقة يبني."""
 
+    def setUp(self) -> None:
+        super().setUp()
+        from company import render
+        self.render = render
+        self._real_render = render.render_screens
+        render.render_screens = lambda spec, out_dir: (
+            [{"screen": "شاشة 1", "file": "screen-1.png", "bytes": 9000}], [])
+
+    def tearDown(self) -> None:
+        self.render.render_screens = self._real_render
+        super().tearDown()
+
+    def test_design_without_images_fails(self):
+        self.render.render_screens = lambda spec, out_dir: ([], ["مفيش كروم على الجهاز"])
+        self.company.llm = FakeLLM(plan=plan_two_parts())
+        record = self.company.run_sync("اعمل برنامج صغير يحول سطر منتج لبوست")
+        self.assertEqual(record["status"], "failed")
+        self.assertIn("من غير صور", record["error"])
+
     def test_build_request_stops_at_design_until_approved(self):
         self.company.llm = FakeLLM(plan=plan_two_parts())
         first = self.company.run_sync("اعمل برنامج صغير يحول سطر منتج لبوست")
@@ -280,6 +299,8 @@ class DesignFirst(Base):
         self.assertTrue(design_file.exists())
         text = design_file.read_text(encoding="utf-8")
         self.assertIn("تصميم قبل البناء", text)
+        self.assertTrue(first.get("images"), first)
+        self.assertTrue(first["images"][0].endswith("screen-1.png"))
         # مفيش أي جزء اتنفّذ قبل الموافقة
         self.assertEqual(first.get("parts"), [])
 
