@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
-from . import agents, design as design_mod, gate, render as render_mod
+from . import agents, design as design_mod, gate, render as render_mod, wabi as wabi_mod
 from .seats import DEPARTMENTS, SEAT_BY_ID, SEATS
 from .workspace import WorkSpace
 
@@ -94,11 +94,14 @@ class Company:
 
     # ------------------------------------------------------------------ التشغيل الكامل
     def run_sync(self, request: str, run_id: str | None = None,
-                 recent: list[str] | None = None, approval: bool = False) -> dict:
+                 recent: list[str] | None = None, approval: bool = False,
+                 issue: int | None = None, wabi_replies: dict | None = None) -> dict:
         request = (request or "").strip()
         if not request:
             raise ValueError("الطلب فاضي.")
         run_id = run_id or self._new_run_id()
+        self._issue = issue
+        self._wabi_replies = wabi_replies or {}
         self._touched = set()
         self.db.start_run(run_id, request, self.cfg.mode, self.cfg.model)
         self.store.set_totals(running=True)
@@ -149,7 +152,7 @@ class Company:
         if state.get("status") == "approved":
             return None
         if state.get("status") == "waiting":
-            if state.get("images"):
+            if state.get("images") and state.get("render") == render_mod.VERSION:
                 return {"status": "design_ready", "deliverable": state.get("file", ""),
                         "images": state["images"],
                         "goal": "بانتظار موافقة أحمد على التصميم",
@@ -161,14 +164,16 @@ class Company:
             except (OSError, ValueError):
                 spec = {}
             images, problems = render_mod.render_screens(
-                spec, self.workspace.root / slug / "design" / "screens")
+                spec, self.workspace.root / slug / "design" / "screens",
+                app_name=(request.strip().splitlines()[0][:40] or "البرنامج"))
             if not images or problems:
                 return {"status": "failed",
                         "error": "التصميم من غير صور: " + " | ".join(problems[:3]),
                         "missing": problems or ["صور التصميم"]}
             paths = [f"work/{slug}/design/screens/{img['file']}" for img in images]
             self.workspace.set_design(slug, {"status": "waiting", "file": state.get("file", ""),
-                                             "screens": len(images), "images": paths})
+                                             "screens": len(images), "images": paths,
+                                             "render": render_mod.VERSION})
             return {"status": "design_ready", "deliverable": state.get("file", ""),
                     "images": paths, "goal": "بانتظار موافقة أحمد على التصميم",
                     "missing": ["موافقة أحمد على التصميم قبل البناء"]}
@@ -184,7 +189,8 @@ class Company:
         path = self.workspace.write_design(slug, markdown, data)
         # التصميم لازم يبقى صور حقيقية يشوفها أحمد، مش نص بس
         images, problems = render_mod.render_screens(
-            data, self.workspace.root / slug / "design" / "screens")
+            data, self.workspace.root / slug / "design" / "screens",
+            app_name=(request.strip().splitlines()[0][:40] or "البرنامج"))
         if not images or problems:
             reason = ("التصميم من غير صور: " + " | ".join(problems[:3])) if problems \
                 else "التصميم من غير صور: مفيش ولا صورة اتولدت."
@@ -192,7 +198,8 @@ class Company:
                     "missing": problems or ["صور التصميم"]}
         paths = [f"work/{slug}/design/screens/{img['file']}" for img in images]
         self.workspace.set_design(slug, {"status": "waiting", "file": path,
-                                         "screens": len(images), "images": paths})
+                                         "screens": len(images), "images": paths,
+                                         "render": render_mod.VERSION})
         return {"status": "design_ready", "deliverable": path, "images": paths,
                 "goal": "التصميم جاهز — مستني موافقة أحمد",
                 "missing": ["موافقة أحمد على التصميم قبل البناء"]}
@@ -251,14 +258,19 @@ class Company:
         deliverable, text = self._compose(run_id, request, goal, results, out_of_scope,
                                           project["slug"])
         queued = [r["title"] for r in results if r["verdict"] == "queued"]
+        handoffs = [r for r in results if r["verdict"] == "handoff"]
         missing = [r["title"] for r in results if r["verdict"] != "approved"] + out_of_scope
         assembly_issues = gate.check_assembly(results, text)
         blocking = gate.blocking(assembly_issues)
-        status = "done"
-        if missing:
-            status = "partial"
-        if blocking:
+        if handoffs and not [r for r in results if r["verdict"] == "approved"] \
+                and not [r for r in results if r["verdict"] not in ("approved", "handoff")]:
+            status = "waiting_wabi"
+        elif blocking:
             status = "failed"
+        elif missing:
+            status = "partial"
+        else:
+            status = "done"
         summary = ""
         try:
             summary = self._step(run_id, "writer", "بيكتب ملخص بسيط",
@@ -281,6 +293,8 @@ class Company:
                             + " | ".join(i.message for i in blocking))
         return {"status": status, "goal": goal, "parts": results, "missing": missing,
                 "queued": queued,
+                "handoffs": [{"title": h["title"], "message": h.get("handoff", "")}
+                             for h in handoffs],
                 "deliverable": deliverable.name, "plan": parts,
                 "assembly_issues": [i.as_dict() for i in assembly_issues],
                 "out_of_scope": out_of_scope}
@@ -288,6 +302,11 @@ class Company:
     def _run_part(self, run_id: str, index: int, part: dict, request: str) -> dict:
         title = str(part.get("title") or f"جزء {index + 1}")
         try:
+            reply = (self._wabi_replies or {}).get(str(part.get("id")))
+            if reply:
+                return self._review_external(run_id, index, part, request, title, reply)
+            if str(part.get("owner") or "company") == "wabi":
+                return self._wabi_handoff(index, part, request, title)
             return self._run_part_inner(run_id, index, part, request, title)
         except BudgetHold as exc:
             # السقف خلص: الجزء بيتأجل لدورة جاية، مش بيفشّل الشركة كلها
@@ -296,6 +315,53 @@ class Company:
                     "seat": self._seat_for(part)["id"], "verdict": "queued",
                     "reasons": [str(exc)], "score": 0, "attempts": 0, "text": "",
                     "chars": 0, "attempts_log": []}
+
+    def _wabi_handoff(self, index: int, part: dict, request: str, title: str) -> dict:
+        """الجزء بيتجهّز كرسالة لوابي، ومحدش بيحاول يعمله هنا."""
+        slug = self.workspace.project(request, title=request[:60])["slug"]
+        message = wabi_mod.handoff_message(part, request, self._repo_slug(), self._issue, slug)
+        folder = self.workspace.root / slug / str(part.get("id") or f"p{index + 1}")
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "handoff.md").write_text(message + "\n", encoding="utf-8")
+        return {"id": part.get("id") or f"p{index + 1}", "title": title,
+                "kind": part.get("kind"), "dept": part.get("dept"), "seat": "wabi",
+                "verdict": "handoff", "reasons": ["مستني رد وابي"], "score": 0,
+                "attempts": 0, "text": "", "chars": 0, "attempts_log": [],
+                "handoff": message, "folder": f"{slug}/{part.get('id')}"}
+
+    def _review_external(self, run_id: str, index: int, part: dict, request: str,
+                         title: str, text: str) -> dict:
+        """تسليم جاي من برّه (وابي): نفس الفحص، نفس التقييم، نفس المراجعة."""
+        issues = gate.check_output(part, text)
+        blocking = gate.blocking(issues)
+        final = {"id": part.get("id") or f"p{index + 1}", "title": title,
+                 "kind": part.get("kind"), "dept": part.get("dept"), "seat": "wabi",
+                 "verdict": "rejected", "reasons": [], "score": 0, "attempts": 1,
+                 "text": text, "chars": len(text), "attempts_log": [],
+                 "source": "wabi"}
+        if blocking:
+            final["reasons"] = [i.message for i in blocking]
+            return final
+        graded = self._step(run_id, self._grader_for(part), f"تقييم رد وابي: {title}",
+                            lambda: agents.grade(self.llm, part, text))
+        gdata = graded["data"]
+        review = self._step(run_id, "reviewer", f"مراجعة رد وابي: {title}",
+                            lambda: agents.review(self.llm, request, part, text, gdata,
+                                                  [i.message for i in issues]))
+        rdata = review["data"]
+        grade_ok = gdata["total"] > 0 and gdata["met"] == gdata["total"]
+        final["score"] = rdata["score"]
+        if rdata["verdict"] == "approve" and grade_ok:
+            final["verdict"] = "approved"
+        else:
+            final["reasons"] = ([f"المعيار اللي فشل: {c['criterion']}"
+                                 for c in gdata["criteria"] if not c.get("met")]
+                                + (rdata["reasons"] or []))
+        return final
+
+    def _repo_slug(self) -> str:
+        import os
+        return os.environ.get("GITHUB_REPOSITORY", "Ahmed-AlSayed-AbdElfadel/agent-company")
 
     def _run_part_inner(self, run_id: str, index: int, part: dict, request: str,
                         title: str) -> dict:
@@ -411,16 +477,22 @@ class Company:
         approved = [r for r in results if r["verdict"] == "approved"]
         queued_parts = [r for r in results if r["verdict"] == "queued"]
         rejected = [r for r in results if r["verdict"] not in ("approved", "queued")]
-        status = ("تم بالكامل ✅" if not (rejected or queued_parts) else
-                  ("جزئي ⚠️ — فيه أجزاء اتأجلت أو اترفضت" if approved else
-                   "فشل ❌ — مفيش جزء اتقبل"))
+        waiting = [r for r in results if r["verdict"] == "handoff"]
+        if not (rejected or queued_parts or waiting):
+            label = "تم بالكامل ✅"
+        elif approved:
+            label = "جزئي ⚠️ — فيه أجزاء اتأجلت أو اترفضت أو مستنية"
+        elif waiting and not rejected:
+            label = "مستني وابي ⏳"
+        else:
+            label = "فشل ❌ — مفيش جزء اتقبل"
         dept_names = {d["id"]: d["name"] for d in DEPARTMENTS}
         lines = [
             f"# تسليم الشركة — {request.strip().splitlines()[0][:80]}",
             "",
             f"**الطلب:** {request.strip()}",
             f"**الهدف:** {goal}",
-            f"**الحالة:** {status}",
+            f"**الحالة:** {label}",
             f"**الوقت:** {now_iso()}",
             f"**الوضع:** {'تجربة بدون مفتاح' if self.cfg.dry_run else 'متصل بـ ' + self.cfg.model}",
             f"**فولدر الشغل:** `work/{project_slug}/` (فولدر لكل جزء + اختبار + فهرس)",
