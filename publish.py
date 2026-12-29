@@ -424,8 +424,13 @@ def main() -> int:
 
     try:
         text = notify.report_text(record, label=label, waiting=waiting_items(), repo=REPO)
-        sent, why = notify.send(text)
-        say("التقرير اتبعت على تليجرام" if sent else f"تقرير تليجرام: {why}")
+        sent, why, message_id = notify.send(text)
+        say(f"التقرير اتبعت على تليجرام — message_id {message_id}" if sent
+            else f"تقرير تليجرام: {why}")
+        write_json(WORK / "last-report.json", {
+            "at": now_iso(), "sent": sent, "message_id": message_id, "why": why,
+            "run_id": record.get("id"), "status": record.get("status"),
+            "text": text})
     except Exception as exc:  # noqa: BLE001
         say(f"تقرير تليجرام وقع: {exc}")
 
