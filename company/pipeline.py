@@ -409,6 +409,9 @@ class Company:
                                             getattr(self, "_effective_request", request),
                                             attempt, feedback, previous))
             text = work["data"]["text"]
+            # الكود المقطوع بنكمّله بدل ما نرفضه ونعيد من الأول
+            if (part.get("kind") or "") == "code":
+                text = self._extend_code(text, part)
             self.store.add_handoff("orchestrator", seat["id"], title)
             issues = gate.check_output(part, text)
             blocking = gate.blocking(issues)
@@ -459,6 +462,25 @@ class Company:
         return final
 
     # ------------------------------------------------------------------ الكراسي
+    def _extend_code(self, text: str, part: dict, tries: int = 2) -> str:
+        """لو الكود اتقطع (بلوك مفتوح من غير قفل) بنطلب باقيه ونكمّله."""
+        for _ in range(tries):
+            if text.count("```") % 2 == 0:
+                break
+            code = gate.extract_code(text)
+            if not code.strip():
+                break
+            more = self._step(part.get("id") or "part", "writer", "بيكمّل الكود المقطوع",
+                              lambda: agents.continue_code(self.llm, part, code))["data"]["text"]
+            more = more.strip()
+            if more.startswith("```"):
+                more = more.strip("`").replace("python", "", 1).strip()
+            if not more:
+                break
+            code = code.rstrip("\n") + "\n" + more
+            text = "```python\n" + code.rstrip("\n") + "\n```\n"
+        return text
+
     def _write_part_code(self, part: dict, text: str) -> None:
         """كود الجزء اللي اتقبل بيتكتب ملف حقيقي في مجلد المشروع."""
         if (part.get("kind") or "") != "code":
