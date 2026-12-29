@@ -81,6 +81,23 @@
 | إجراءات بوابة التصميم الأول وتوثيقها | proj-project-5bb74c/part_1 | ux | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-5bb74c/part_1/test_part.py |
 | إعداد التقرير النهائي لبوابة التصميم الأول | proj-project-5bb74c/part_2 | ux | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-5bb74c/part_2/test_part.py |
 
+## proj-project-68f1dc — تقرير يومي مختصر: إيه اللي اتعمل، إيه اللي اترفض وليه، وإيه 
+
+الطلب: تقرير يومي مختصر: إيه اللي اتعمل، إيه اللي اترفض وليه، وإيه المستني قرار.
+
+| الجزء | الفولدر | الوكيل | الحالة | ملفات | اختبار |
+|-------|---------|--------|--------|-------|--------|
+| قالب التقرير اليومي وتجميع البيانات | proj-project-68f1dc/part_1 | growth | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-68f1dc/part_1/test_part.py |
+| استخراج حالة الطلبات والأجزاء المرفوضة من لوحة الطلبات | proj-project-68f1dc/part_2 | analyst | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-68f1dc/part_2/test_part.py |
+| كود سكريبت لتوليد التقرير اليومي وتصديره | proj-project-68f1dc/part_3 | backend | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-68f1dc/part_3/test_part.py |
+
+## proj-project-abad4f — لوحة طلبات: صفحة تعرض كل طلب وحالته والأجزاء المرفوضة، تفتح 
+
+الطلب: لوحة طلبات: صفحة تعرض كل طلب وحالته والأجزاء المرفوضة، تفتح من الموبايل.
+
+| الجزء | الفولدر | الوكيل | الحالة | ملفات | اختبار |
+|-------|---------|--------|--------|-------|--------|
+
 ## proj-project-e82670 — بحث من جيت هب: الشركة تدوّر على مشاريع مفتوحة شبه اللي بتعمل
 
 الطلب: بحث من جيت هب: الشركة تدوّر على مشاريع مفتوحة شبه اللي بتعمله وتاخد منها أفكار أو كود مفيد.

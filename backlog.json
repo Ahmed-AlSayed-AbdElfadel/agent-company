@@ -83,8 +83,11 @@
   {
     "id": "b11",
     "request": "تقرير يومي مختصر: إيه اللي اتعمل، إيه اللي اترفض وليه، وإيه المستني قرار.",
-    "status": "pending",
-    "note": ""
+    "status": "in_progress",
+    "note": "",
+    "run_id": "run-20261229-091939-1f0d",
+    "deliverable": "outputs/run-20261229-091939-1f0d.md",
+    "finished_at": "2026-12-29T09:19:51+00:00"
   },
   {
     "id": "b12",
