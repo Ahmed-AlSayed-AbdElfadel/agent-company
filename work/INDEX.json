@@ -7,22 +7,7 @@
       "created_at": "2026-12-29T00:25:21+00:00",
       "parts": {
         "part_1": {
-          "title": "وحدة قراءة ومعالجة ملفات الـ CSV",
-          "agent": "data_eng",
-          "dept": "engineering",
-          "kind": "code",
-          "status": "approved",
-          "files": {
-            "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
-            "part.spec.json": "مواصفة الجزء: معايير القبول والنوع واللغة",
-            "part.meta.json": "حالة الجزء: مين عمله، المحاولات، نتيجة المراجعة",
-            "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
-          },
-          "test": "proj-c-c5cda5/part_1/test_part.py",
-          "updated_at": "2026-12-29T03:11:23+00:00"
-        },
-        "part_2": {
-          "title": "وحدة توليد وتنسيق بوستات تليجرام",
+          "title": "إعداد هيكل المشروع وكود قراءة ومعالجة ملفات CSV",
           "agent": "software_eng",
           "dept": "engineering",
           "kind": "code",
@@ -33,8 +18,23 @@
             "part.meta.json": "حالة الجزء: مين عمله، المحاولات، نتيجة المراجعة",
             "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
           },
+          "test": "proj-c-c5cda5/part_1/test_part.py",
+          "updated_at": "2026-12-29T03:30:21+00:00"
+        },
+        "part_2": {
+          "title": "تطوير كود واجهة رفع الملف (Upload Screen)",
+          "agent": "app_eng",
+          "dept": "engineering",
+          "kind": "code",
+          "status": "rejected",
+          "files": {
+            "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
+            "part.spec.json": "مواصفة الجزء: معايير القبول والنوع واللغة",
+            "part.meta.json": "حالة الجزء: مين عمله، المحاولات، نتيجة المراجعة",
+            "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
+          },
           "test": "proj-c-c5cda5/part_2/test_part.py",
-          "updated_at": "2026-12-29T03:11:23+00:00"
+          "updated_at": "2026-12-29T03:30:21+00:00"
         },
         "part_csv_parser": {
           "title": "وحدة قراءة ومعالجة ملفات الـ CSV",
@@ -202,8 +202,8 @@
           "updated_at": "2026-12-29T02:14:15+00:00"
         },
         "part_3": {
-          "title": "واجهة سطح المكتب (GUI) للرفع والمراجعة",
-          "agent": "backend",
+          "title": "تطوير كود واجهة مراجعة المنشورات وإدارتها (Review Screen)",
+          "agent": null,
           "dept": "engineering",
           "kind": "code",
           "status": "rejected",
@@ -214,7 +214,7 @@
             "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
           },
           "test": "proj-c-c5cda5/part_3/test_part.py",
-          "updated_at": "2026-12-29T03:11:23+00:00"
+          "updated_at": "2026-12-29T03:30:21+00:00"
         },
         "part_1_csv_parser": {
           "title": "وحدة قراءة ومعالجة ملفات الـ CSV",
@@ -345,5 +345,5 @@
       }
     }
   },
-  "updated_at": "2026-12-29T03:11:23+00:00"
+  "updated_at": "2026-12-29T03:30:21+00:00"
 }

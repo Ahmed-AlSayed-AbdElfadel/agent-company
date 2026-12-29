@@ -1,11 +1,11 @@
 {
-  "seat": "backend",
+  "seat": null,
   "verdict": "rejected",
-  "attempts": 2,
-  "score": 0,
+  "attempts": 0,
+  "score": null,
   "reasons": [
-    "اختبارات الكود فشلت:   File \"/tmp/tmpwu9afkzt/part.py\", line 15, in __init__ /     self.notebook = ttk.Notebook(self.root) /                     ^^^^^^^^^^^^ / AttributeError: type object '_W' has no attribute 'Notebook'"
+    "RateLimited: كل الموديلات المجانية مشغولة دلوقتي. جرّب تاني بعد شوية."
   ],
   "kind": "code",
-  "updated_at": "2026-12-29T03:11:23+00:00"
+  "updated_at": "2026-12-29T03:30:21+00:00"
 }

@@ -34,3 +34,6 @@
 | 2026-12-29T03:11:23+00:00 | proj-c-c5cda5 | part_1 | part.md، part.spec.json، part.meta.json | اتكتب (محاولات 2) | عدّى كل البوابات |
 | 2026-12-29T03:11:23+00:00 | proj-c-c5cda5 | part_2 | part.md، part.spec.json، part.meta.json | اتكتب (محاولات 1) | عدّى كل البوابات |
 | 2026-12-29T03:11:23+00:00 | proj-c-c5cda5 | part_3 | part.md، part.spec.json، part.meta.json | اتكتب واترفض (محاولات 2) | اختبارات الكود فشلت:   File "/tmp/tmpwu9afkzt/part.py", line 15, in __init__ /     self.notebook = ttk.Notebook(self.root) /                     ^^^^^^^^^^^^ /  |
+| 2026-12-29T03:30:21+00:00 | proj-c-c5cda5 | part_1 | part.md، part.spec.json، part.meta.json | اتكتب (محاولات 3) | عدّى كل البوابات |
+| 2026-12-29T03:30:21+00:00 | proj-c-c5cda5 | part_2 | part.md، part.spec.json، part.meta.json | اتكتب واترفض (محاولات 3) | اختبارات الكود فشلت: ---------------------------------------------------------------------- / Ran 3 tests in 0.002s /  / FAILED (errors=3) |
+| 2026-12-29T03:30:21+00:00 | proj-c-c5cda5 | part_3 | part.md، part.spec.json، part.meta.json | اتكتب واترفض (محاولات 0) | RateLimited: كل الموديلات المجانية مشغولة دلوقتي. جرّب تاني بعد شوية. |

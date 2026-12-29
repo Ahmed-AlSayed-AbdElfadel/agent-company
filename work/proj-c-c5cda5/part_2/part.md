@@ -1,74 +1,86 @@
 ```python
+import tkinter as tk
+from tkinter import filedialog, ttk, messagebox
+import threading
+import time
+
+class UploadScreenApp(tk.Tk):
+    def __init__(self):
+        super().__init__()
+        self.title("Supplier Price List Upload")
+        self.geometry("500x350")
+        self.create_widgets()
+
+    def create_widgets(self):
+        tk.Label(self, text="Upload Supplier Price List", font=("Arial", 14, "bold")).pack(pady=10)
+        
+        # Drop zone area
+        self.drop_zone = tk.Frame(self, bd=2, relief="dashed", width=400, height=100, bg="#f0f0f0")
+        self.drop_zone.pack_propagate(False)
+        self.drop_zone.pack(pady=10)
+        tk.Label(self.drop_zone, text="Drag & Drop CSV here", bg="#f0f0f0").pack(expand=True)
+        
+        self.browse_btn = tk.Button(self, text="Browse File", command=self.browse_file)
+        self.browse_btn.pack(pady=5)
+        
+        self.progress = ttk.Progressbar(self, orient="horizontal", length=400, mode="determinate")
+        self.progress.pack(pady=15)
+        
+        self.status_label = tk.Label(self, text="Status: Waiting for file", fg="blue")
+        self.status_label.pack()
+
+    def browse_file(self):
+        file_path = filedialog.askopenfilename(filetypes=[("CSV Files", "*.csv")])
+        if not file_path:
+            return
+        self.process_file(file_path)
+
+    def process_file(self, file_path):
+        if not file_path.lower().endswith(".csv"):
+            self.status_label.config(text="Status: Error - Invalid file format", fg="red")
+            messagebox.showerror("Error", "Please select a valid CSV file.")
+            return
+            
+        self.status_label.config(text="Status: Processing...", fg="orange")
+        threading.Thread(target=self._run_progress_logic, daemon=True).start()
+
+    def _run_progress_logic(self):
+        for i in range(1, 101):
+            time.sleep(0.02)
+            self.progress["value"] = i
+        self.status_label.config(text="Status: Success! File uploaded.", fg="green")
+        messagebox.showinfo("Success", "File processed successfully.")
+
+if __name__ == "__main__":
+    app = UploadScreenApp()
+    app.mainloop()
+```
+
+```python
 import unittest
+from tkinter import Tk
+import os
 
-
-class TelegramPostGenerator:
-    """وحدة توليد وتنسيق بوستات تليجرام بناءً على التصميم المعتمد."""
-
-    MAX_LENGTH = 4096  # الحد الأقصى لطول الرسالة في تليجرام
-
-    def __init__(self, template=None):
-        # القالب الثابت حسب التصميم المعتمد في الشاشة الثانية
-        self.template = (
-            template
-            or "اسم المنتج: {name}\nالسعر: {price} ج.م\nرابط الشراء: {link}"
-        )
-
-    def generate_post(self, product_data: dict) -> str:
-        """تحويل بيانات المنتج إلى بوست تليجرام منسق مع التحقق من الحدود."""
-        name = product_data.get("name", "منتج بدون اسم")
-        price = product_data.get("price", "0")
-        link = product_data.get("link", "غير متوفر")
-
-        post_text = self.template.format(name=name, price=price, link=link)
-
-        if len(post_text) > self.MAX_LENGTH:
-            raise ValueError("النص الناتج يتجاوز الحد الأقصى المسموح به في تليجرام")
-
-        return post_text
-
-
-class TestTelegramPostGenerator(unittest.TestCase):
-    """اختبارات وحدوية لوحدة توليد وتنسيق البوستات."""
-
+class TestUploadScreen(unittest.TestCase):
     def setUp(self):
-        self.generator = TelegramPostGenerator()
+        self.app = UploadScreenApp()
 
-    def test_generate_standard_post(self):
-        product = {
-            "name": "شاشة سمارت 32 بوصة",
-            "price": "3500",
-            "link": "https://example.com/item/1",
-        }
-        expected = (
-            "اسم المنتج: شاشة سمارت 32 بوصة\n"
-            "السعر: 3500 ج.م\n"
-            "رابط الشراء: https://example.com/item/1"
-        )
-        result = self.generator.generate_post(product)
-        self.assertEqual(result, expected)
+    def tearDown(self):
+        self.app.destroy()
 
-    def test_generate_missing_fields(self):
-        product = {}
-        expected = (
-            "اسم المنتج: منتج بدون اسم\n"
-            "السعر: 0 ج.م\n"
-            "رابط الشراء: غير متوفر"
-        )
-        result = self.generator.generate_post(product)
-        self.assertEqual(result, expected)
+    def test_browse_button_exists(self):
+        # Verify button exists and is configured correctly
+        self.assertTrue(any(isinstance(w, tk.Button) for w in self.app.winfo_children()))
 
-    def test_telegram_length_limit(self):
-        # التأكد من عدم تجاوز الحد الأقصى
-        long_name = "أ" * 5000
-        product = {
-            "name": long_name,
-            "price": "100",
-            "link": "https://example.com",
-        }
-        with self.assertRaises(ValueError):
-            self.generator.generate_post(product)
+    def test_invalid_file_handling(self):
+        # Simulate logic check for non-csv file
+        invalid_file = "test.txt"
+        self.app.process_file(invalid_file)
+        self.assertEqual(self.app.status_label.cget("text"), "Status: Error - Invalid file format")
 
+    def test_progress_bar_initial_state(self):
+        # Verify progress bar starts at 0
+        self.assertEqual(self.app.progress["value"], 0)
 
 if __name__ == "__main__":
     unittest.main()
