@@ -421,8 +421,9 @@ class Company:
             row["grade"] = {"met": gdata["met"], "total": gdata["total"],
                             "criteria": gdata["criteria"]}
             review = self._step(run_id, "reviewer", f"مراجعة: {title}",
-                                lambda: agents.review(self.llm, request, part, text,
-                                                      gdata, [i.message for i in issues]))
+                                lambda: agents.review(
+                                    self.llm, getattr(self, "_effective_request", request),
+                                    part, text, gdata, [i.message for i in issues]))
             rdata = review["data"]
             row["review"] = rdata
             grade_ok = gdata["total"] > 0 and gdata["met"] == gdata["total"]
