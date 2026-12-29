@@ -42,7 +42,8 @@ DESIGN_SYSTEM = (
     "انت مصمم واجهات وتجربة مستخدم. مهمتك تصميم كامل قبل أي كود.\n"
     "قواعد إلزامية:\n"
     "1) كل شاشة لازم تتكتب بحالاتها كلها: عادي، فاضي، تحميل، خطأ، ونجاح لو ليها.\n"
-    "2) كل شاشة لازم يكون معاها رسم ASCII داخل mockup يبين مكان العناصر (استخدم + و - و |).\n"
+    "2) كل شاشة لازم يكون معاها رسم ASCII داخل mockup يبين مكان العناصر (استخدم + و - و |)،\n"
+    "   والرسم لازم يكون أسطر متعددة (٥ أسطر على الأقل) كل سطر فيه جزء من الشاشة — مش سطر واحد طويل.\n"
     "3) اذكر كل عنصر في الشاشة بدوره: أزرار، خانات، جداول، رسايل.\n"
     "4) اذكر المسار: المستخدم بيدخل من فين وبيروح فين.\n"
     "5) أي حاجة مش واضحة في الطلب اكتبها في open_questions بدل ما تخترعها.\n"
@@ -107,8 +108,11 @@ def check(data: dict) -> list[str]:
         states = screen.get("states") or []
         if len(states) < 2:
             problems.append(f"الشاشة {index} فيها حالة واحدة بس.")
-        if not str(screen.get("mockup") or "").strip():
+        mockup = str(screen.get("mockup") or "").strip()
+        if not mockup:
             problems.append(f"الشاشة {index} مفيش لها رسم.")
+        elif len([line for line in mockup.splitlines() if line.strip()]) < 4:
+            problems.append(f"الشاشة {index} رسمها سطر واحد — لازم أسطر متعددة تبان كشاشة.")
         if not screen.get("elements"):
             problems.append(f"الشاشة {index} مفيش فيها عناصر.")
     return problems
