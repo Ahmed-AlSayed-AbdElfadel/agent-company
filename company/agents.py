@@ -64,6 +64,7 @@ PLAN_SCHEMA = {
                     "min_items": {"type": "integer"},
                     "lang": {"type": "string", "enum": ["ar", "en", "mixed"]},
                     "run_tests": {"type": "boolean"},
+                    "owner": {"type": "string", "enum": ["company", "wabi"]},
                 },
                 "required": ["id", "title", "dept", "kind", "brief", "acceptance", "lang"],
             },
@@ -88,6 +89,7 @@ PLAN_SYSTEM = (
     "6) لو الجزء كود، خلي run_tests=true لو محتاج اختبارات تتشغّل.\n"
     "7) اكتب brief تفصيلي لكل جزء (سطرين على الأقل): إيه المطلوب بالظبط، ومين اللي بيقراه، وأي قيود.\n"
     "8) لو الطلب فيه جزء مستحيل أو محتاج معلومة مش موجودة، حطه في out_of_scope بدل ما تخترع.\n"
+    "8ب) لو الطلب بيقول إن جزء معين يتسند لوابي، حدّد owner=\"wabi\" للجزء ده.\n"
     "9) ممنوع تخترع أرقام أو أسماء أو مصادر. اللي مش معروف يتكتب إنه محتاج تأكيد.\n"
     "ردّك JSON فقط بالشكل المطلوب."
 )
@@ -146,6 +148,8 @@ def plan_repair(llm, request: str, bad_plan: dict, issues: list[str]) -> dict:
 # ================================================================ الشغل
 
 WORK_SYSTEM = (
+    "قاعدة إلزامية: أي كود لازم يبقى جوه بلوك ``` ولازم تقفل البلوك في الآخر. "
+    "لو الكود طويل، اكتب أهم الأجزاء كاملة واقفل البلوك — الكود المقطوع مرفوض.\n"
     "انت موظف في شركة وكلاء، ومهمتك تنتج التسليم نفسه — مش تشرح إزاي تعمله.\n"
     "قواعد:\n"
     "1) اكتب التسليم كامل جاهز للاستخدام فورًا. ممنوع مقدمة عن نفسك أو اعتذار أو «تحت أمرك».\n"
@@ -184,7 +188,7 @@ def work(llm, seat: dict, part: dict, request: str, attempt: int = 1,
         lines.append("اكتب نسخة جديدة تصلّح كل سبب من الأسباب دي.")
     out = llm.complete("writer", _seat_persona(seat) + WORK_SYSTEM + _extra("writer"),
                        "\n\n".join(lines), dry_fn=lambda: "",
-                       temperature=0.5, max_output_tokens=1800)
+                       temperature=0.5, max_output_tokens=4000)
     return {"data": {"text": out["text"].strip()}, "raw": out["text"],
             "summary": f"{part.get('title')} (محاولة {attempt})", "usage": out}
 
