@@ -144,6 +144,23 @@ def close_issue(number: int, note: str = "") -> None:
         say(f"issue #{number} اتقفل: {note}")
 
 
+APPROVAL_WORDS = ("موافق", "وافقت", "اعتمد", "تمام اعمل", "ماشي اعمل", "approve", "approved")
+
+
+def has_approval(number: int) -> bool:
+    """أحمد (أو متعاون) كتب موافقة في تعليق على الطلب؟"""
+    comments = gh(f"/issues/{number}/comments?per_page=100")
+    if not isinstance(comments, list):
+        return False
+    for item in comments:
+        if (item.get("author_association") or "") not in ALLOWED:
+            continue
+        body = (item.get("body") or "").lower()
+        if any(word in body for word in APPROVAL_WORDS):
+            return True
+    return False
+
+
 def blob_url(name: str) -> str:
     return f"https://github.com/{REPO}/blob/{BRANCH}/outputs/{name}"
 
@@ -227,11 +244,12 @@ def run_review(cfg: Config) -> int:
     return 0
 
 
-def run_task(cfg: Config, store: StateStore, db: DB, request: str, label: str) -> dict:
+def run_task(cfg: Config, store: StateStore, db: DB, request: str, label: str,
+             approval: bool = False) -> dict:
     company = Company(cfg, store, db, LLM(cfg), OUTPUTS, WORK)
     recent = [r.get("request", "")[:80] for r in (store.data.get("recent_requests") or [])][:3]
     started = time.time()
-    record = company.run_sync(request, recent=recent)
+    record = company.run_sync(request, recent=recent, approval=approval)
     record["seconds"] = int(time.time() - started)
     say(f"خلص: {record.get('status')} — {label} ({record['seconds']} ثانية)")
     return record
@@ -295,16 +313,18 @@ def main() -> int:
         return skip("مفيش طلبات مستنية", store)
 
     db = DB(DB_PATH)
+    approval = False
     if issue_task:
         label = f"issue #{issue_task['number']}: {issue_task['title']}"
         request = issue_task["request"]
+        approval = has_approval(issue_task["number"])
     else:
         task = pending[0]
         label = f"task {task.get('id')}: {str(task.get('request'))[:60]}"
         request = str(task.get("request") or "")
 
     try:
-        record = run_task(cfg, store, db, request, label)
+        record = run_task(cfg, store, db, request, label, approval)
     except Exception as exc:  # noqa: BLE001 - أي عطل لازم يظهر في الطلب وفي الحالة
         record = {"id": "run-" + datetime.now().strftime("%Y%m%d-%H%M%S"),
                   "request": request, "status": "failed",
@@ -316,6 +336,8 @@ def main() -> int:
         comment_issue(issue_task["number"], report_body(record, label))
         if record.get("status") in ("done", "partial"):
             close_issue(issue_task["number"], record.get("status", ""))
+        elif record.get("status") == "design_ready":
+            say("التصميم جاهز — الطلب مستني موافقة، مش بيتقفل.")
         tasks.append({"id": f"issue-{issue_task['number']}", "source": "issue",
                       "issue": issue_task["number"], "request": request[:500],
                       "status": record.get("status"), "run_id": record.get("id"),
