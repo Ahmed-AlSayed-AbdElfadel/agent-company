@@ -49,9 +49,15 @@ class Config:
         ladder = [m.strip() for m in os.environ.get("MODEL_LADDER", "").split(",") if m.strip()]
         self.model_ladder = ladder or list(dict.fromkeys([self.model, cheap]))
         self.groq_api_key = os.environ.get("GROQ_API_KEY", "").strip()
+        # GitHub Models: بيستخدم توكن الريبو نفسه — بديل مجاني بسقف منفصل عن جيميني
+        self.github_token = (os.environ.get("GH_MODELS_TOKEN", "").strip()
+                             or os.environ.get("GITHUB_TOKEN", "").strip())
+        self.github_model = (os.environ.get("GH_MODELS_MODEL", "").strip()
+                             or "openai/gpt-4o-mini")
         self.groq_model = os.environ.get("GROQ_MODEL", "").strip() or "llama-3.3-70b-versatile"
         # من غير مفتاح = وضع تجربة دايمًا، حتى لو DRY_RUN=0
-        self.dry_run = (not self.api_key) or _flag("DRY_RUN")
+        # وضع التجربة بس لو مفيش أي مزوّد خالص (جيميني أو بديل)
+        self.dry_run = ((not self.api_key) and (not self.github_token)) or _flag("DRY_RUN")
         self.host = os.environ.get("HOST", "0.0.0.0").strip() or "0.0.0.0"
         try:
             self.port = int(os.environ.get("PORT", "8000"))
