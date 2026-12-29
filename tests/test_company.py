@@ -443,6 +443,23 @@ class TruncatedCode(unittest.TestCase):
         self.assertIn("مقطوع", issues[0].message)
 
 
+class CodeLanguage(unittest.TestCase):
+    def test_code_part_is_not_judged_by_arabic_ratio(self):
+        code = "```python\ndef add(a, b):\n    return a + b\n```\n"
+        issues = gate.check_output({"kind": "code", "lang": "ar"}, code)
+        self.assertFalse([i for i in issues if i.code == "language"])
+
+
+class LanguageAlign(unittest.TestCase):
+    def test_arabic_request_forces_arabic_parts(self):
+        import types
+        pipe = pipeline_mod.Company.__new__(pipeline_mod.Company)
+        pipe._effective_request = "عايز برنامج صغير يقرأ ملف أسعار ويطلع بوستات تليجرام"
+        parts = [{"id": "a", "lang": "en"}, {"id": "b", "lang": "ar"}]
+        pipe._align_language(parts)
+        self.assertEqual([p["lang"] for p in parts], ["ar", "ar"])
+
+
 class GuiHeadless(unittest.TestCase):
     """كود الواجهة لازم يتفحص من غير شاشة (ستَب tkinter)."""
 
