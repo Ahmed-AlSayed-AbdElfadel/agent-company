@@ -453,7 +453,7 @@ def probe_models(cfg) -> dict:
               "probes": probes, "media": media,
               "winner": working[0] if working else "",
               "list_error": (listing.get("error") or {}).get("message")}
-    write_json(BASE / "data" / "models.json", result)
+    write_json(BASE / "work" / "models.json", result)
     return {"count": len(names), "winner": result["winner"], "media": media,
             "working": working,
             "rejected": {n: (r.get("http") or r.get("skipped") or r.get("error"))
@@ -465,7 +465,7 @@ def run_providers() -> int:
     from company import fallbacks
     cfg = Config()
     results = fallbacks.probe(cfg.github_token, cfg.github_model)
-    write_json(BASE / "data" / "providers.json", {"at": now_iso(), "results": results})
+    write_json(BASE / "work" / "providers.json", {"at": now_iso(), "results": results})
     for item in results:
         say(f"{item['provider']}: " + ("شغال — " + item.get("sample", "")
                                       if item["ok"] else "فشل — " + item.get("error", "")))
@@ -529,7 +529,7 @@ def _main() -> int:
     if mode == "providers":
         return run_providers()
 
-    models_file = BASE / "data" / "models.json"
+    models_file = BASE / "work" / "models.json"
     fresh = False
     try:
         old = json.loads(models_file.read_text(encoding="utf-8"))
@@ -673,7 +673,7 @@ def _record_crash(exc: BaseException) -> None:
     """العطل البرمجي بيتكتب في الريبو مع السبب، عشان يبان من غير ما حد يفتح اللوج."""
     try:
         detail = "".join(traceback.format_exception(type(exc), exc, exc.__traceback__))
-        write_json(BASE / "data" / "last-error.json",
+        write_json(BASE / "work" / "last-error.json",
                    {"at": now_iso(), "type": type(exc).__name__, "error": str(exc)[:800],
                     "traceback": detail[-4000:]})
         store = StateStore(STATE, "run", "")
