@@ -1,5 +1,5 @@
 {
-  "model": "gemini-3-flash-preview",
+  "model": "gemini-3.5-flash-lite",
   "candidates": 1,
   "caps": {
     "per_request": 6000,
@@ -8,7 +8,7 @@
   },
   "daily_review": true,
   "dry_run": false,
-  "updated_at": "2026-12-29T09:46:00+02:00",
-  "updated_by": "إنستنكت (تبديل الموديل بعد نداء حقيقي)",
-  "model_previous": "gemini-3.5-flash-lite"
+  "updated_at": "2026-12-29T10:10:00+02:00",
+  "updated_by": "إنستنكت (رجوع مؤقت: الموديل الجديد وقع الدورة)",
+  "model_previous": "gemini-3-flash-preview"
 }
