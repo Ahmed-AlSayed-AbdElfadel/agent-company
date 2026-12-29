@@ -436,8 +436,10 @@ def main() -> int:
             body += "\n\n_(اتشالوا من التعليق لأنهم مش بيفتحوا: " + \
                     "، ".join(dropped[:3]) + ")_"
         comment_issue(issue_task["number"], body)
-        if record.get("status") in ("done", "partial"):
+        if record.get("status") == "done":
             close_issue(issue_task["number"], record.get("status", ""))
+        elif record.get("status") == "partial":
+            say("الطلب لسه ناقص — هيفضل مفتوح لحد ما يتم.")
         elif record.get("status") == "design_ready":
             say("التصميم جاهز — الطلب مستني موافقة، مش بيتقفل.")
         tasks.append({"id": f"issue-{issue_task['number']}", "source": "issue",
@@ -503,11 +505,28 @@ def main() -> int:
     return 0 if record.get("status") in ("done", "partial", "blocked", "design_ready") else 1
 
 
+def _record_crash(exc: BaseException) -> None:
+    """العطل البرمجي بيتكتب في الريبو مع السبب، عشان يبان من غير ما حد يفتح اللوج."""
+    try:
+        detail = "".join(traceback.format_exception(type(exc), exc, exc.__traceback__))
+        write_json(BASE / "data" / "last-error.json",
+                   {"at": now_iso(), "type": type(exc).__name__, "error": str(exc)[:800],
+                    "traceback": detail[-4000:]})
+        store = StateStore(STATE, "run", "")
+        store.update(lambda state: state.__setitem__(
+            "last_error", {"at": now_iso(), "type": type(exc).__name__,
+                           "error": str(exc)[:400]}))
+        say(f"عطل برمجي: {type(exc).__name__}: {exc}")
+    except Exception:  # noqa: BLE001 - لو التسجيل نفسه وقع مش هعمل حاجة
+        pass
+
+
 if __name__ == "__main__":
     try:
         raise SystemExit(main())
     except SystemExit:
         raise
-    except Exception:  # noqa: BLE001 - أي عطل برمجي لازم يبان أحمر
+    except Exception as exc:  # noqa: BLE001 - أي عطل برمجي لازم يبان أحمر
         traceback.print_exc()
+        _record_crash(exc)
         raise SystemExit(1)
