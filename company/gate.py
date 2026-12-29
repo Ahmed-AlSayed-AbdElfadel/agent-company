@@ -243,6 +243,10 @@ def check_code(part: dict, text: str) -> list[Issue]:
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "part.py"
         path.write_text(code, encoding="utf-8")
+        # الملف الرئيسي بيتحط كمان باسم main.py عشان أي جزء بيستورده يلاقيه
+        label = (str(part.get("id") or "") + " " + str(part.get("title") or "")).lower()
+        if "main" in label or "رئيسي" in label or "cli" in label:
+            (Path(tmp) / "main.py").write_text(code, encoding="utf-8")
         # ملفات الأجزاء التانية من نفس المشروع لازم تبقى موجودة عشان الاستيراد يشتغل
         for sibling in (part.get("__siblings__") or []):
             try:
