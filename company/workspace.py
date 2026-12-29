@@ -134,7 +134,7 @@ class WorkSpace:
         (folder / "design.md").write_text(markdown.rstrip() + "\n", encoding="utf-8")
         (folder / "design.spec.json").write_text(
             json.dumps(spec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        return f"{slug}/design/design.md"
+        return f"work/{slug}/design/design.md"
 
     # ------------------------------------------------------------------ كتابة جزء
     def write_part(self, slug: str, part: dict, text: str, meta: dict) -> dict:
