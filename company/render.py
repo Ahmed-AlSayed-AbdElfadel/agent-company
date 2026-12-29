@@ -1,17 +1,19 @@
-"""رسم التصميم: من مواصفة الشاشات لصور PNG حقيقية يشوفها أحمد.
+"""رسم التصميم: من مواصفة الشاشات لصور حقيقية لشكل البرنامج.
 
-الطريق: كل شاشة تتحول HTML حقيقي (RTL، عناصر فعلية، كل الحالات)، وبعدين
-كروم هيدلس بيصوّرها PNG. مفيش أي مكتبة خارجية: بنستخدم كروم اللي على الجهاز،
-ولو مش موجود نجرب chromium، ولو الاتنين مش موجودين بنقولها صريح ونفشل.
+كل شاشة بتترسم كتطبيق حقيقي (هيدر، سايدبار، محتوى بعناصر بمقاسات معقولة، بيانات
+عربية واقعية)، وكل حالة (عادي/فاضي/تحميل/خطأ/نجاح) بتترسم لوحدها كصورة.
 
-تصميم من غير صور = تصميم ناقص، زي مخرج فاضي بالظبط.
+قاعدتان مهمتان:
+- الصورة اللي بتطلع للمراجعة هي الصورة على الموبايل (٣٩٠ بكسل) وكمان الديسكتوب.
+- الشاشة اللي معظمها فاضي بترفض: بنقيس نسبة اللي اترسم فعلًا على الصورة.
 """
 from __future__ import annotations
 
 import html
-import os
 import shutil
+import struct
 import subprocess
+import zlib
 from pathlib import Path
 
 BROWSERS = (
@@ -21,85 +23,201 @@ BROWSERS = (
     ("chromium-browser", ["--headless", "--disable-gpu", "--no-sandbox", "--hide-scrollbars"]),
 )
 
+VERSION = 2
+
+PHONE = (390, 844)
+DESKTOP = (1280, 860)
+
+# أقل نسبة رسم مقبولة للشاشة العادية (شاشة شبه فاضية = تصميم مرفوض)
+MIN_INK = 0.10
+
+STATE_KEYS = {
+    "عادي": "normal", "طبيعي": "normal", "normal": "normal", "افتراضي": "normal",
+    "فاضي": "empty", "فارغ": "empty", "empty": "empty", "لا يوجد": "empty",
+    "تحميل": "loading", "loading": "loading", "جاري": "loading",
+    "خطأ": "error", "error": "error", "فشل": "error",
+    "نجاح": "success", "success": "success", "تم": "success",
+}
+
+SAMPLE_ROWS = (
+    ("شنطة كتف جلد طبيعي", "TS-1042", "450 ج.م", "جاهز"),
+    ("حزام جلد كلاسيك", "TS-2210", "180 ج.م", "جاهز"),
+    ("محفظة رجالي", "TS-3301", "260 ج.م", "مراجعة"),
+    ("شنطة لابتوب 15 بوصة", "TS-1180", "690 ج.م", "جاهز"),
+)
+
 STYLE = """
-:root { color-scheme: light; }
-* { box-sizing: border-box; }
-body { margin:0; font-family: "Segoe UI", "Noto Naskh Arabic", Tahoma, sans-serif;
-       background:#0f1220; color:#0b1020; }
-.wrap { padding:24px; }
-.app { background:#f7f8fc; border-radius:18px; overflow:hidden;
-       box-shadow:0 20px 60px rgba(0,0,0,.45); }
-.titlebar { background:linear-gradient(90deg,#1f2544,#3b2f6b); color:#fff;
-            padding:18px 24px; display:flex; align-items:center; gap:14px; }
-.dot { width:10px; height:10px; border-radius:50%; background:#8b7cff; }
-.titlebar h1 { font-size:20px; margin:0; font-weight:600; }
-.titlebar .purpose { font-size:13px; opacity:.8; margin-inline-start:auto; }
-.body { display:grid; grid-template-columns: 260px 1fr; min-height:520px; }
-.states { background:#eceefb; padding:18px; border-inline-end:1px solid #dcdfef; }
-.states h2 { font-size:13px; text-transform:uppercase; letter-spacing:.08em;
-             color:#5b5f7a; margin:0 0 10px; }
-.chip { display:block; background:#fff; border:1px solid #d9dcf0; border-radius:10px;
-        padding:9px 12px; margin-bottom:8px; font-size:14px; }
-.chip.active { border-color:#6b5bff; box-shadow:0 0 0 2px rgba(107,91,255,.18); }
-.canvas { padding:26px; background:#fff; }
-.canvas h3 { margin:0 0 16px; font-size:17px; color:#1f2544; }
-.row { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
-button { background:#6b5bff; color:#fff; border:0; border-radius:10px;
-         padding:11px 18px; font-size:14px; font-family:inherit; }
-button.ghost { background:#eef0ff; color:#3b2f6b; }
-input { border:1px solid #d9dcf0; border-radius:10px; padding:11px 14px;
-        font-size:14px; min-width:260px; font-family:inherit; background:#fff; }
-table { width:100%; border-collapse:collapse; font-size:14px; }
-th, td { text-align:right; padding:10px 12px; border-bottom:1px solid #eceefb; }
-th { color:#5b5f7a; font-weight:600; background:#fafbff; }
-.card { border:1px solid #eceefb; border-radius:12px; padding:14px; margin-bottom:10px;
-        background:#fafbff; font-size:14px; }
-.mock { background:#0f1220; color:#c9d1ff; border-radius:12px; padding:16px;
-        font-family: ui-monospace, Menlo, monospace; font-size:12px; white-space:pre;
-        direction:ltr; overflow:hidden; margin-top:16px; }
-.foot { margin-top:18px; font-size:12px; color:#7a7f9a; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,sans-serif;background:#eef1f8;
+     color:#141a2e;-webkit-font-smoothing:antialiased}
+.app{min-height:100vh;display:flex;flex-direction:column}
+.top{background:#151b33;color:#fff;padding:14px 18px;display:flex;align-items:center;gap:10px}
+.logo{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#7c6bff,#3fb6ff)}
+.brand{font-size:15px;font-weight:700}
+.crumb{font-size:12px;color:#9aa3c7;margin-inline-start:auto}
+.shell{flex:1;display:flex;min-height:0}
+.side{width:180px;background:#fff;border-inline-end:1px solid #e2e6f2;padding:14px 10px}
+.side .item{padding:9px 12px;border-radius:9px;font-size:13px;color:#4a5170;margin-bottom:4px}
+.side .item.on{background:#eef0ff;color:#3b2f6b;font-weight:600}
+.main{flex:1;padding:16px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.head{display:flex;align-items:center;gap:10px}
+.head h1{font-size:18px}
+.head .sub{font-size:12px;color:#6b7290}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-size:14px;font-family:inherit;
+     background:#6b5bff;color:#fff;font-weight:600}
+.btn.ghost{background:#fff;color:#3b2f6b;border:1px solid #d7dcf0}
+.btn.wide{width:100%}
+.card{background:#fff;border:1px solid #e4e8f4;border-radius:14px;padding:14px}
+.drop{border:2px dashed #c3c9e6;border-radius:14px;background:#fafbff;min-height:170px;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+      text-align:center;padding:18px}
+.drop .icon{width:46px;height:46px;border-radius:12px;background:#eef0ff;display:flex;
+            align-items:center;justify-content:center;font-size:22px}
+.drop .hint{font-size:12px;color:#6b7290}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:right;padding:11px 10px;border-bottom:1px solid #eef1f8}
+th{color:#6b7290;font-size:12px;background:#fafbff}
+.pill{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;background:#e9fbf3;color:#0f7a54}
+.pill.warn{background:#fff4e5;color:#a4620a}
+.bar{height:8px;border-radius:99px;background:#e8ecf8;overflow:hidden}
+.bar i{display:block;height:100%;width:62%;background:#6b5bff}
+.alert{border-radius:12px;padding:12px 14px;font-size:13px;display:flex;gap:10px;align-items:center}
+.alert.err{background:#fdecec;color:#a11b1b;border:1px solid #f6c9c9}
+.alert.ok{background:#e9fbf3;color:#0f7a54;border:1px solid #bfeeda}
+.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+       gap:12px;text-align:center;padding:30px;color:#5b6280}
+.empty .big{width:64px;height:64px;border-radius:18px;background:#eef0ff;display:flex;
+            align-items:center;justify-content:center;font-size:28px}
+.sk{background:linear-gradient(90deg,#e9edf8,#f5f7fd,#e9edf8);border-radius:8px;height:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.mini{background:#fff;border:1px solid #e4e8f4;border-radius:12px;padding:12px;font-size:13px}
+.mini b{display:block;font-size:14px;margin-bottom:4px}
+.foot{font-size:11px;color:#8b93b0;text-align:center;padding:6px}
+.doc{width:34px;height:42px;border-radius:6px;background:#dfe4fb;position:relative}
+.doc:before,.doc:after{content:"";position:absolute;left:7px;right:7px;height:3px;
+                      background:#8f9bd6;border-radius:2px}
+.doc:before{top:13px}.doc:after{top:22px}
+.dot{width:22px;height:22px;border-radius:50%;flex:0 0 auto}
+.dot.err{background:#e05a5a}.dot.ok{background:#25a97a}.dot.load{background:#8f9bd6}
+.ghostbox{width:64px;height:64px;border-radius:18px;border:2px dashed #c3c9e6;background:#f7f9ff}
+@media (max-width:640px){
+  .side{display:none}
+  .main{padding:12px;gap:10px}
+  .head{flex-direction:column;align-items:stretch}
+  .head h1{font-size:17px}
+  .head .sub{font-size:11px}
+  .head .row .btn{width:100%}
+  .btn{width:100%;padding:12px 14px}
+  .row{gap:8px}
+  .drop{min-height:150px;padding:14px}
+  table{font-size:12px}
+  th,td{padding:9px 6px}
+  .top{padding:12px 14px}
+  .brand{font-size:14px}
+  .crumb{display:none}
+}
 """
+
+
+def _state_key(state: str) -> str:
+    text = str(state).strip()
+    for word, key in STATE_KEYS.items():
+        if word in text:
+            return key
+    return "normal"
 
 
 def _control(element: str) -> str:
     text = html.escape(str(element))
     low = str(element)
-    if any(word in low for word in ("زر", "زرار", "button", "اعتماد", "تنفيذ", "نشر", "تعديل")):
-        ghost = " ghost" if any(word in low for word in ("تخطي", "إلغاء", "رجوع", "تعديل")) else ""
-        return f'<button class="{ghost.strip()}">{text}</button>'
-    if any(word in low for word in ("خانة", "إدخال", "بحث", "input", "مسار", "ملف")):
-        return f'<input placeholder="{text}" />'
-    if any(word in low for word in ("جدول", "قائمة", "قايمة", "table", "list")):
+    if any(w in low for w in ("منطقة", "سحب", "إفلات", "drop")):
+        return (f'<div class="drop"><div class="doc"></div>'
+                f'<div style="font-size:14px;font-weight:600">{text}</div>'
+                f'<div class="hint">اسحب الملف هنا أو اضغط للاختيار · CSV حتى ٥ ميجا</div>'
+                f'<button class="btn">اختر ملف</button></div>')
+    if any(w in low for w in ("شريط", "تقدم", "progress")):
+        return f'<div class="card"><div style="font-size:12px;color:#6b7290;margin-bottom:8px">{text} — 62%</div><div class="bar"><i></i></div></div>'
+    if any(w in low for w in ("رسالة خطأ", "خطأ")):
+        return f'<div class="alert err"><span class="dot err"></span><span>{text}</span></div>'
+    if any(w in low for w in ("رسالة نجاح", "نجاح")):
+        return f'<div class="alert ok"><span class="dot ok"></span><span>{text}</span></div>'
+    if any(w in low for w in ("جدول", "قائمة", "قايمة", "منتجات", "table")):
         rows = "".join(
-            f"<tr><td>صف {index}</td><td>قيمة {index}</td><td>جاهز</td></tr>"
-            for index in range(1, 4))
-        return ("<table><thead><tr><th>العنصر</th><th>القيمة</th><th>الحالة</th></tr></thead>"
-                f"<tbody>{rows}</tbody></table>")
-    return f'<div class="card">{text}</div>'
+            f"<tr><td>{name}</td><td>{code}</td><td>{price}</td>"
+            f"<td><span class='pill{' warn' if status != 'جاهز' else ''}'>{status}</span></td></tr>"
+            for name, code, price, status in SAMPLE_ROWS)
+        return ("<div class='card'><table><thead><tr><th>المنتج</th><th>الكود</th>"
+                f"<th>السعر</th><th>الحالة</th></tr></thead><tbody>{rows}</tbody></table></div>")
+    if any(w in low for w in ("معاينة", "preview", "بوست", "نص")):
+        return ("<div class='card' style='background:#f7f9ff'>"
+                "<div style='font-size:12px;color:#6b7290;margin-bottom:6px'>معاينة البوست</div>"
+                "<div style='font-size:13px;line-height:1.9'>TS — شنطة كتف جلد طبيعي<br>"
+                "المقاس: ٣٠×٢٠ سم · اللون: أسود<br>السعر: 450 ج.م<br>الكود: TS-1042<br>"
+                "متاحة للطلب، والتوصيل خلال ٣ أيام.</div></div>")
+    if any(w in low for w in ("خانة", "إدخال", "بحث", "input")):
+        return f'<input placeholder="{text}" style="border:1px solid #d7dcf0;border-radius:10px;padding:11px 14px;font-size:14px;font-family:inherit;width:100%" />'
+    if any(w in low for w in ("زر", "زرار", "button", "اعتماد", "تعديل", "تخطي", "نشر")):
+        ghost = " ghost" if any(w in low for w in ("تخطي", "إلغاء", "رجوع", "تعديل")) else ""
+        return f'<button class="btn{ghost}">{text}</button>'
+    if any(w in low for w in ("قايمة", "جانب", "side")):
+        return ""
+    return f'<div class="mini"><b>{text}</b><span style="color:#6b7290">جاهز للاستخدام</span></div>'
 
 
-def screen_html(screen: dict, index: int, total: int) -> str:
-    name = html.escape(str(screen.get("name") or f"شاشة {index}"))
+def _body(state_key: str, screen: dict) -> str:
+    elements = screen.get("elements") or []
+    controls = "".join(_control(item) for item in elements)
+    if state_key == "empty":
+        return ('<div class="empty"><div class="ghostbox"></div>'
+                '<div style="font-size:16px;font-weight:700">مفيش حاجة هنا لسه</div>'
+                '<div style="font-size:13px">ابدأ بإضافة أول عنصر، وكل اللي تضيفه هيظهر هنا.</div>'
+                '<button class="btn">أضف أول عنصر</button></div>')
+    if state_key == "loading":
+        skeletons = "".join(
+            f'<div class="card"><div class="sk" style="width:{w}%"></div>'
+            f'<div class="sk" style="width:40%;margin-top:8px;height:10px"></div></div>'
+            for w in (70, 85, 60))
+        return ('<div class="card" style="display:flex;align-items:center;gap:10px">'
+                '<span class="dot load"></span><span style="font-size:13px">بنجهّز البيانات…</span></div>'
+                + skeletons)
+    if state_key == "error":
+        return ('<div class="alert err"><span class="dot err"></span>'
+                '<span>حصلت مشكلة وإحنا بنجيب البيانات. اتأكد من الاتصال وجرّب تاني.</span>'
+                '<button class="btn ghost" style="margin-inline-start:auto">جرّب تاني</button></div>'
+                + controls)
+    if state_key == "success":
+        return ('<div class="alert ok"><span class="dot ok"></span>'
+                '<span>تم بنجاح. كل حاجة اتحدثت وهيظهر هنا على طول.</span></div>' + controls)
+    return controls
+
+
+def screen_html(screen: dict, state: str, siblings: list[str], app_name: str) -> str:
+    name = html.escape(str(screen.get("name") or "شاشة"))
     purpose = html.escape(str(screen.get("purpose") or ""))
-    states = [str(s) for s in (screen.get("states") or [])]
-    chips = "".join(
-        f'<span class="chip{" active" if position == 0 else ""}">{html.escape(state)}</span>'
-        for position, state in enumerate(states))
-    controls = "".join(_control(element) for element in (screen.get("elements") or []))
-    mockup = html.escape(str(screen.get("mockup") or ""))
-    return f"""<!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>{name}</title>
-<style>{STYLE}</style></head><body><div class="wrap"><div class="app">
-<div class="titlebar"><span class="dot"></span><h1>{name}</h1>
-<span class="purpose">{purpose}</span></div>
-<div class="body">
-  <div class="states"><h2>الحالات</h2>{chips}</div>
-  <div class="canvas"><h3>شكل الشاشة</h3><div class="row">{controls}</div>
-  <div class="mock">{mockup}</div>
-  <div class="foot">شاشة {index} من {total} — تصميم قبل البناء</div>
+    key = _state_key(state)
+    nav = "".join(
+        f'<div class="item{" on" if item == str(screen.get("name")) else ""}">{html.escape(item)}</div>'
+        for item in siblings)
+    return f"""<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>{name} — {html.escape(state)}</title><style>{STYLE}</style></head><body>
+<div class="app">
+  <div class="top"><div class="logo"></div><div class="brand">{html.escape(app_name)}</div>
+    <div class="crumb">{name} · {html.escape(state)}</div></div>
+  <div class="shell">
+    <div class="side">{nav}</div>
+    <div class="main">
+      <div class="head"><div><h1>{name}</h1><div class="sub">{purpose}</div></div>
+        <div style="margin-inline-start:auto" class="row">
+          <button class="btn ghost">إعدادات</button><button class="btn">حفظ</button></div></div>
+      {_body(key, screen)}
+      <div class="foot">تصميم قبل البناء — {html.escape(state)}</div>
+    </div>
   </div>
-</div></div></div></body></html>"""
+</div></body></html>"""
 
+
+# ------------------------------------------------------------------ التصوير والقياس
 
 def browser_command() -> list[str] | None:
     for name, flags in BROWSERS:
@@ -109,43 +227,128 @@ def browser_command() -> list[str] | None:
     return None
 
 
-def render_html(page_path: Path, png_path: Path) -> tuple[bool, str]:
-    """بيصوّر صفحة HTML لـPNG. بيرجع (نجح؟، السبب لو فشل)."""
+def render_page(page: Path, png: Path, width: int, height: int) -> tuple[bool, str]:
     command = browser_command()
     if command is None:
         return False, "مفيش كروم ولا chromium على الجهاز، فمش قادر أحوّل التصميم لصور."
-    png_path.parent.mkdir(parents=True, exist_ok=True)
-    args = command + [
-        f"--screenshot={png_path}",
-        "--window-size=1280,860",
-        "--virtual-time-budget=1200",
-        f"file://{page_path}",
-    ]
+    png.parent.mkdir(parents=True, exist_ok=True)
+    args = command + [f"--screenshot={png}", f"--window-size={width},{height}",
+                      "--virtual-time-budget=1500", f"file://{page}"]
     try:
         proc = subprocess.run(args, capture_output=True, text=True, timeout=120)
     except (OSError, subprocess.TimeoutExpired) as exc:
         return False, f"كروم مش عارف يصوّر: {exc}"
-    if not png_path.exists() or png_path.stat().st_size < 2000:
+    if not png.exists() or png.stat().st_size < 1500:
         tail = ((proc.stderr or "") + (proc.stdout or "")).strip().splitlines()[-2:]
         return False, "الصورة متولدتش: " + " / ".join(tail)
     return True, ""
 
 
-def render_screens(spec: dict, out_dir: Path) -> tuple[list[dict], list[str]]:
-    """بيرسم كل شاشة. بيرجع (قايمة الصور، المشاكل)."""
+def _png_pixels(path: Path) -> tuple[int, int, bytes] | None:
+    """فك PNG بسيط (8 بت، مش متشابك) عشان نقيس نسبة اللي اترسم."""
+    raw = path.read_bytes()
+    if raw[:8] != b"\x89PNG\r\n\x1a\n":
+        return None
+    pos, width, height, depth, color, data = 8, 0, 0, 8, 2, bytearray()
+    while pos < len(raw):
+        length = struct.unpack(">I", raw[pos:pos + 4])[0]
+        kind = raw[pos + 4:pos + 8]
+        chunk = raw[pos + 8:pos + 8 + length]
+        if kind == b"IHDR":
+            width, height, depth, color = struct.unpack(">IIBB", chunk[:10])
+            if depth != 8 or color not in (2, 6):
+                return None
+        elif kind == b"IDAT":
+            data += chunk
+        elif kind == b"IEND":
+            break
+        pos += 12 + length
+    try:
+        pixels = zlib.decompress(bytes(data))
+    except zlib.error:
+        return None
+    channels = 4 if color == 6 else 3
+    stride = width * channels
+    out = bytearray(stride * height)
+    previous = bytearray(stride)
+    offset = 0
+    for row in range(height):
+        if offset >= len(pixels):
+            break
+        filter_type = pixels[offset]
+        offset += 1
+        line = bytearray(pixels[offset:offset + stride])
+        offset += stride
+        if filter_type == 1:
+            for i in range(channels, stride):
+                line[i] = (line[i] + line[i - channels]) & 0xFF
+        elif filter_type == 2:
+            for i in range(stride):
+                line[i] = (line[i] + previous[i]) & 0xFF
+        elif filter_type == 3:
+            for i in range(stride):
+                left = line[i - channels] if i >= channels else 0
+                line[i] = (line[i] + ((left + previous[i]) >> 1)) & 0xFF
+        elif filter_type == 4:
+            for i in range(stride):
+                a = line[i - channels] if i >= channels else 0
+                b = previous[i]
+                c = previous[i - channels] if i >= channels else 0
+                p = a + b - c
+                pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
+                pr = a if (pa <= pb and pa <= pc) else (b if pb <= pc else c)
+                line[i] = (line[i] + pr) & 0xFF
+        out[row * stride:(row + 1) * stride] = line
+        previous = line
+    return width, height, bytes(out)
+
+
+def ink_ratio(path: Path) -> float:
+    """نسبة البكسلات اللي مش لون الخلفية — مقياس إن الشاشة فيها محتوى فعلًا."""
+    decoded = _png_pixels(path)
+    if not decoded:
+        return 0.0
+    width, height, pixels = decoded
+    channels = 3 if len(pixels) == width * height * 3 else 4
+    background = (238, 241, 248)
+    marked = 0
+    total = width * height
+    for index in range(0, total, 7):  # كل سبع بكسل كفاية للقياس
+        offset = index * channels
+        if abs(pixels[offset] - background[0]) > 8 or \
+           abs(pixels[offset + 1] - background[1]) > 8 or \
+           abs(pixels[offset + 2] - background[2]) > 8:
+            marked += 1
+    return marked / max(1, len(range(0, total, 7)))
+
+
+def render_screens(spec: dict, out_dir: Path, app_name: str = "برنامج أحمد") -> tuple[list[dict], list[str]]:
+    """بيرسم كل شاشة في كل حالة: موبايل دايمًا + ديسكتوب للحالة العادية."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     screens = spec.get("screens") or []
+    siblings = [str(s.get("name") or f"شاشة {i}") for i, s in enumerate(screens, 1)]
     images: list[dict] = []
     problems: list[str] = []
     for index, screen in enumerate(screens, 1):
-        page = out_dir / f"screen-{index}.html"
-        page.write_text(screen_html(screen, index, len(screens)), encoding="utf-8")
-        png = out_dir / f"screen-{index}.png"
-        ok, why = render_html(page, png)
-        if ok:
-            images.append({"screen": screen.get("name") or f"شاشة {index}",
-                           "file": str(png.name), "bytes": png.stat().st_size})
-        else:
-            problems.append(f"الشاشة {index} ({screen.get('name')}): {why}")
+        states = [str(s) for s in (screen.get("states") or ["عادي"])]
+        for state_index, state in enumerate(states, 1):
+            key = _state_key(state)
+            page = out_dir / f"screen-{index}-{state_index}.html"
+            page.write_text(screen_html(screen, state, siblings, app_name), encoding="utf-8")
+            for label, (width, height) in (("phone", PHONE), ("desktop", DESKTOP)):
+                if label == "desktop" and key != "normal":
+                    continue
+                png = out_dir / f"screen-{index}-{state_index}-{label}.png"
+                ok, why = render_page(page, png, width, height)
+                if not ok:
+                    problems.append(f"الشاشة {index} ({state}): {why}")
+                    continue
+                ink = ink_ratio(png)
+                images.append({"screen": screen.get("name") or f"شاشة {index}",
+                               "state": state, "size": label, "file": png.name,
+                               "bytes": png.stat().st_size, "ink": round(ink, 3)})
+                if key == "normal" and ink < MIN_INK:
+                    problems.append(
+                        f"الشاشة {index} ({state}) شبه فاضية: التغطية {ink:.0%} والحد الأدنى {MIN_INK:.0%}.")
     return images, problems
