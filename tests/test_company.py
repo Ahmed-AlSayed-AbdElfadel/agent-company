@@ -443,6 +443,64 @@ class TruncatedCode(unittest.TestCase):
         self.assertIn("مقطوع", issues[0].message)
 
 
+class FallbackChain(unittest.TestCase):
+    """سقف مزوّد ما يوقفش الشركة: لازم يكمّل على البديل اللي بعده."""
+
+    def _llm(self, adapters):
+        from types import SimpleNamespace
+        from company.llm import LLM
+        cfg = SimpleNamespace(api_key="", dry_run=False, model_ladder=[], model="m",
+                              max_output_tokens=500, github_token="", github_model="x",
+                              groq_api_key="", groq_model="", step_delay=0)
+        cfg.model_for = lambda key: ""
+        cfg.max_output_tokens = 500
+        llm = LLM(cfg)
+        llm.fallbacks = adapters
+        llm.groq = SimpleNamespace(available=lambda: False)
+        return llm
+
+    def test_first_provider_fails_second_answers(self):
+        class Broken:
+            name = "broken"
+
+            def complete(self, *a, **k):
+                raise RuntimeError("سقف خلص")
+
+        class Works:
+            name = "works"
+
+            def complete(self, *a, **k):
+                return "تم"
+
+        out = self._llm([Broken(), Works()]).complete("writer", "s", "p")
+        self.assertEqual(out["text"], "تم")
+        self.assertEqual(out["model"], "works")
+
+    def test_all_providers_down_is_a_clear_error(self):
+        from company.llm import RateLimited
+
+        class Broken:
+            name = "broken"
+
+            def complete(self, *a, **k):
+                raise RuntimeError("سقف خلص")
+
+        with self.assertRaises(RateLimited) as ctx:
+            self._llm([Broken()]).complete("writer", "s", "p")
+        self.assertIn("كل الموديلات", str(ctx.exception))
+
+
+class StripTests(unittest.TestCase):
+    def test_tests_are_removed_from_the_shipped_file(self):
+        code = ("import csv\n\ndef parse(p):\n    return p\n\n"
+                "import unittest\n\nclass TestX(unittest.TestCase):\n    pass\n")
+        self.assertEqual(gate.strip_tests(code), "import csv\n\ndef parse(p):\n    return p\n")
+
+    def test_code_without_tests_is_untouched(self):
+        code = "def f():\n    return 1\n"
+        self.assertEqual(gate.strip_tests(code), code)
+
+
 class CodeLanguage(unittest.TestCase):
     def test_code_part_is_not_judged_by_arabic_ratio(self):
         code = "```python\ndef add(a, b):\n    return a + b\n```\n"
