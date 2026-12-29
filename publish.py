@@ -303,7 +303,13 @@ def main() -> int:
         label = f"task {task.get('id')}: {str(task.get('request'))[:60]}"
         request = str(task.get("request") or "")
 
-    record = run_task(cfg, store, db, request, label)
+    try:
+        record = run_task(cfg, store, db, request, label)
+    except Exception as exc:  # noqa: BLE001 - أي عطل لازم يظهر في الطلب وفي الحالة
+        record = {"id": "run-" + datetime.now().strftime("%Y%m%d-%H%M%S"),
+                  "request": request, "status": "failed",
+                  "error": f"{type(exc).__name__}: {exc}", "parts": [], "missing": []}
+        say(f"التشغيل وقع: {record['error']}")
 
     # تسجيل النتيجة
     if issue_task:
