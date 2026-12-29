@@ -17,7 +17,7 @@ from . import agents, design as design_mod, gate, render as render_mod, wabi as 
 from .seats import DEPARTMENTS, SEAT_BY_ID, SEATS
 from .workspace import WorkSpace
 
-MAX_ATTEMPTS = 2
+MAX_ATTEMPTS = 3
 MAX_PARTS = 20
 
 
