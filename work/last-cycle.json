@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-29T07:34:15+00:00",
+  "mode": "run",
+  "reason": "",
+  "code": 0,
+  "has_key": true,
+  "github_token": true,
+  "providers": [
+    "github-models",
+    "pollinations"
+  ],
+  "models": {
+    "count": 39,
+    "winner": "gemini-3-flash-preview",
+    "working": [
+      "gemini-3-flash-preview"
+    ],
+    "rejected": {
+      "gemini-3.8-flash": 503,
+      "gemini-3.6-flash": 503,
+      "gemini-3.1-flash-lite": "مش محتاجينه — اللي قبله رد فعلًا",
+      "gemini-4-hydrogen": "مش محتاجينه — اللي قبله رد فعلًا",
+      "gemini-helium": "مش محتاجينه — اللي قبله رد فعلًا",
+      "gemma-4-26b-a4b-it": "مش محتاجينه — اللي قبله رد فعلًا",
+      "gemma-4-31b-it": "مش محتاجينه — اللي قبله رد فعلًا",
+      "gemini-flash-latest": "مش محتاجينه — اللي قبله رد فعلًا",
+      "gemini-flash-lite-latest": "مش محتاجينه — اللي قبله رد فعلًا",
+      "gemini-pro-latest": "مش محتاجينه — اللي قبله رد فعلًا",
+      "gemini-2.5-pro": "مش محتاجينه — اللي قبله رد فعلًا",
+      "gemini-2.5-flash": "مش محتاجينه — اللي قبله رد فعلًا",
+      "gemini-2.5-flash-lite": "مش محتاجينه — اللي قبله رد فعلًا"
+    }
+  },
+  "finished_at": "2026-12-29T07:41:13+00:00"
+}

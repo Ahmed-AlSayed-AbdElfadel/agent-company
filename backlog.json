@@ -29,8 +29,11 @@
   {
     "id": "b05",
     "request": "وكيل تصميم واجهات: يطلع HTML/CSS/JS شغال للشاشات بدل الوصف، ويتراجع بنفس البوابات.",
-    "status": "pending",
-    "note": ""
+    "status": "in_progress",
+    "note": "",
+    "run_id": "run-20261229-073420-d2ba",
+    "deliverable": "outputs/run-20261229-073420-d2ba.md",
+    "finished_at": "2026-12-29T07:41:13+00:00"
   },
   {
     "id": "b06",

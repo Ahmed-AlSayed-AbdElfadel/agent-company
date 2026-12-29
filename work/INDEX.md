@@ -42,6 +42,17 @@
 | منطق واجهة المستخدم | proj-c-c5cda5/ui_logic | android | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/ui_logic/test_part.py |
 | كود واجهة شاشة رفع الملف | proj-c-c5cda5/upload_screen_code | android | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/upload_screen_code/test_part.py |
 
+## proj-html-css-js-6dbc42 — وكيل تصميم واجهات: يطلع HTML/CSS/JS شغال للشاشات بدل الوصف، 
+
+الطلب: وكيل تصميم واجهات: يطلع HTML/CSS/JS شغال للشاشات بدل الوصف، ويتراجع بنفس البوابات.
+
+| الجزء | الفولدر | الوكيل | الحالة | ملفات | اختبار |
+|-------|---------|--------|--------|-------|--------|
+| هيكل الواجهة الأساسي HTML | proj-html-css-js-6dbc42/part_1 | frontend | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-html-css-js-6dbc42/part_1/test_part.py |
+| تصميم وتنسيق CSS للشاشة | proj-html-css-js-6dbc42/part_2 | ux | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-html-css-js-6dbc42/part_2/test_part.py |
+| برمجية التفاعل JavaScript وبوابة التصريح | proj-html-css-js-6dbc42/part_3 | windows | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-html-css-js-6dbc42/part_3/test_part.py |
+| ملف التشغيل الرئيسي CLI للواجهة | proj-html-css-js-6dbc42/part_4 | frontend | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-html-css-js-6dbc42/part_4/test_part.py |
+
 ## proj-project-00f09a — محرر جراحي: اتأكد إن أي تعديل على جزء بيمس ملف الجزء بس، واك
 
 الطلب: محرر جراحي: اتأكد إن أي تعديل على جزء بيمس ملف الجزء بس، واكتب اختبار يثبت إن باقي الملفات ما اتلمستش.
