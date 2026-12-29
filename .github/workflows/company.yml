@@ -66,6 +66,7 @@ jobs:
           MODE: ${{ inputs.mode || 'run' }}
           RUNS_PER_DAY: '24'
           RUN_TIMEOUT: '240'
+          MODEL_LADDER: 'gemini-3.5-flash-lite,gemini-3.1-flash-lite'
         run: python3 publish.py
 
       # الحالة لازم تتسجل حتى لو التشغيل فشل، عشان الصفحة تعكس الحقيقة.
@@ -80,5 +81,16 @@ jobs:
           git config user.name "agent-company"
           git config user.email "agent-company@users.noreply.github.com"
           git add -A
-          git commit -m "company: $(date -u +%Y-%m-%dT%H:%MZ) — دورة شغل"
-          git push || (git pull --rebase --autostash && git push)
+          git commit -m "company: $(date -u +%Y-%m-%dT%H:%MZ) — دورة شغل" || true
+          # ممكن حد تاني يدفع في نفس اللحظة: بنحاول ٤ مرات، وبنقدّم نسخة التشغيل
+          for i in 1 2 3 4; do
+            if git push origin HEAD:main; then
+              echo "اتدفع."
+              exit 0
+            fi
+            echo "محاولة الدفع $i فشلت — بسحب التغييرات وأجرب تاني"
+            git pull --rebase --autostash -X theirs origin main || git rebase --abort || true
+            sleep 4
+          done
+          echo "الدفع فشل ٤ مرات — التغيير مش مرفوع"
+          exit 1
