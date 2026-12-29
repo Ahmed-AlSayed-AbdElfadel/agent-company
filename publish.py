@@ -278,7 +278,11 @@ def usage_today(store: StateStore) -> dict:
     return usage
 
 
+CYCLE: dict = {}
+
+
 def skip(reason: str, store: StateStore | None = None) -> int:
+    CYCLE["reason"] = reason
     say(f"مفيش شغل: {reason}")
     if store is not None:
         store.update(lambda state: state["company"].__setitem__("last_skip", {
@@ -369,6 +373,27 @@ def run_providers() -> int:
 
 
 def main() -> int:
+    """كل دورة بتسيب أثر في work/last-cycle.json: عشان مفيش دورة صامتة."""
+    CYCLE.clear()
+    CYCLE.update({"at": now_iso(), "mode": os.environ.get("MODE", "") or "run",
+                  "reason": "", "code": None})
+    try:
+        code = _main()
+        CYCLE["code"] = code
+        return code
+    except BaseException as exc:  # noqa: BLE001 - نسجّل العطل وبعدين نرميه
+        CYCLE["code"] = "error"
+        CYCLE["reason"] = CYCLE.get("reason") or f"{type(exc).__name__}: {exc}"[:300]
+        raise
+    finally:
+        CYCLE["finished_at"] = now_iso()
+        try:
+            write_json(BASE / "work" / "last-cycle.json", CYCLE)
+        except Exception:  # noqa: BLE001 - السجل ما يوقفش الدورة
+            pass
+
+
+def _main() -> int:
     if "--selfcheck" in sys.argv or os.environ.get("MODE") == "selfcheck":
         return run_selfcheck()
 
@@ -378,7 +403,12 @@ def main() -> int:
     demo = os.environ.get("DEMO", "").strip() in ("1", "true", "yes")
     mode = os.environ.get("MODE", "").strip().lower() or "run"
 
-    if not cfg.api_key and not demo:
+    CYCLE.update({"mode": mode, "has_key": bool(cfg.api_key),
+                  "github_token": bool(cfg.github_token),
+                  "providers": [a.name for a in getattr(LLM(cfg), "fallbacks", [])]})
+
+    if not cfg.api_key and not demo and not cfg.github_token:
+        CYCLE["reason"] = "مفيش أي مزوّد: لا GEMINI_API_KEY ولا توكن GitHub"
         say("مفيش GEMINI_API_KEY في سيكرتس الريبو — مفيش شغل حقيقي، ومش هعمل حاجة.")
         return 0
 
