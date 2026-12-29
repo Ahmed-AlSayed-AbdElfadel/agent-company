@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import time
 import traceback
@@ -178,6 +179,42 @@ def has_approval(number: int) -> bool:
         if any(word in body for word in APPROVAL_WORDS):
             return True
     return False
+
+
+def link_alive(url: str) -> bool:
+    """هل اللينك بيفتح فعلًا؟ (رابط 404 بيوصل لأحمد كإن الشركة بايظة)."""
+    try:
+        request = urllib.request.Request(url, method="HEAD",
+                                         headers={"User-Agent": "agent-company"})
+        with urllib.request.urlopen(request, timeout=15) as response:
+            return 200 <= response.status < 400
+    except urllib.error.HTTPError as exc:
+        return 200 <= exc.code < 400
+    except (urllib.error.URLError, TimeoutError):
+        return False
+
+
+LINK_RE = re.compile(r"https://github\.com/[^\s)\]\"]+")
+
+
+def verify_links(body: str) -> tuple[str, list[str]]:
+    """بيفحص كل لينك في نص التعليق: يصلّح المسار لو موجود في مكان تاني، ويشيل الميت."""
+    dropped: list[str] = []
+    fixed = body
+    for url in sorted(set(LINK_RE.findall(body))):
+        if link_alive(url):
+            continue
+        alternative = None
+        if "/blob/" in url and "/outputs/" in url:
+            candidate = url.replace("/outputs/", "/work/")
+            if link_alive(candidate):
+                alternative = candidate
+        if alternative:
+            fixed = fixed.replace(url, alternative)
+        else:
+            fixed = fixed.replace(url, "")
+            dropped.append(url)
+    return fixed, dropped
 
 
 def waiting_items() -> list[str]:
@@ -382,7 +419,11 @@ def main() -> int:
 
     # تسجيل النتيجة
     if issue_task:
-        comment_issue(issue_task["number"], report_body(record, label))
+        body, dropped = verify_links(report_body(record, label))
+        if dropped:
+            body += "\n\n_(اتشالوا من التعليق لأنهم مش بيفتحوا: " + \
+                    "، ".join(dropped[:3]) + ")_"
+        comment_issue(issue_task["number"], body)
         if record.get("status") in ("done", "partial"):
             close_issue(issue_task["number"], record.get("status", ""))
         elif record.get("status") == "design_ready":
