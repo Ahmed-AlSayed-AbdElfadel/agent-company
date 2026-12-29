@@ -1,0 +1,87 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>شاشة مراجعة المنشورات (Review Screen) — نجاح</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,sans-serif;background:#eef1f8;
+     color:#141a2e;-webkit-font-smoothing:antialiased}
+.app{min-height:100vh;display:flex;flex-direction:column}
+.top{background:#151b33;color:#fff;padding:14px 18px;display:flex;align-items:center;gap:10px}
+.logo{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#7c6bff,#3fb6ff)}
+.brand{font-size:15px;font-weight:700}
+.crumb{font-size:12px;color:#9aa3c7;margin-inline-start:auto}
+.shell{flex:1;display:flex;min-height:0}
+.side{width:180px;background:#fff;border-inline-end:1px solid #e2e6f2;padding:14px 10px}
+.side .item{padding:9px 12px;border-radius:9px;font-size:13px;color:#4a5170;margin-bottom:4px}
+.side .item.on{background:#eef0ff;color:#3b2f6b;font-weight:600}
+.main{flex:1;padding:16px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.head{display:flex;align-items:center;gap:10px}
+.head h1{font-size:18px}
+.head .sub{font-size:12px;color:#6b7290}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-size:14px;font-family:inherit;
+     background:#6b5bff;color:#fff;font-weight:600}
+.btn.ghost{background:#fff;color:#3b2f6b;border:1px solid #d7dcf0}
+.btn.wide{width:100%}
+.card{background:#fff;border:1px solid #e4e8f4;border-radius:14px;padding:14px}
+.drop{border:2px dashed #c3c9e6;border-radius:14px;background:#fafbff;min-height:170px;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+      text-align:center;padding:18px}
+.drop .icon{width:46px;height:46px;border-radius:12px;background:#eef0ff;display:flex;
+            align-items:center;justify-content:center;font-size:22px}
+.drop .hint{font-size:12px;color:#6b7290}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:right;padding:11px 10px;border-bottom:1px solid #eef1f8}
+th{color:#6b7290;font-size:12px;background:#fafbff}
+.pill{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;background:#e9fbf3;color:#0f7a54}
+.pill.warn{background:#fff4e5;color:#a4620a}
+.bar{height:8px;border-radius:99px;background:#e8ecf8;overflow:hidden}
+.bar i{display:block;height:100%;width:62%;background:#6b5bff}
+.alert{border-radius:12px;padding:12px 14px;font-size:13px;display:flex;gap:10px;align-items:center}
+.alert.err{background:#fdecec;color:#a11b1b;border:1px solid #f6c9c9}
+.alert.ok{background:#e9fbf3;color:#0f7a54;border:1px solid #bfeeda}
+.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+       gap:12px;text-align:center;padding:30px;color:#5b6280}
+.empty .big{width:64px;height:64px;border-radius:18px;background:#eef0ff;display:flex;
+            align-items:center;justify-content:center;font-size:28px}
+.sk{background:linear-gradient(90deg,#e9edf8,#f5f7fd,#e9edf8);border-radius:8px;height:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.mini{background:#fff;border:1px solid #e4e8f4;border-radius:12px;padding:12px;font-size:13px}
+.mini b{display:block;font-size:14px;margin-bottom:4px}
+.foot{font-size:11px;color:#8b93b0;text-align:center;padding:6px}
+.doc{width:34px;height:42px;border-radius:6px;background:#dfe4fb;position:relative}
+.doc:before,.doc:after{content:"";position:absolute;left:7px;right:7px;height:3px;
+                      background:#8f9bd6;border-radius:2px}
+.doc:before{top:13px}.doc:after{top:22px}
+.dot{width:22px;height:22px;border-radius:50%;flex:0 0 auto}
+.dot.err{background:#e05a5a}.dot.ok{background:#25a97a}.dot.load{background:#8f9bd6}
+.ghostbox{width:64px;height:64px;border-radius:18px;border:2px dashed #c3c9e6;background:#f7f9ff}
+@media (max-width:640px){
+  .side{display:none}
+  .main{padding:12px;gap:10px}
+  .head{flex-direction:column;align-items:stretch}
+  .head h1{font-size:17px}
+  .head .sub{font-size:11px}
+  .head .row .btn{width:100%}
+  .btn{width:100%;padding:12px 14px}
+  .row{gap:8px}
+  .drop{min-height:150px;padding:14px}
+  table{font-size:12px}
+  th,td{padding:9px 6px}
+  .top{padding:12px 14px}
+  .brand{font-size:14px}
+  .crumb{display:none}
+}
+</style></head><body>
+<div class="app">
+  <div class="top"><div class="logo"></div><div class="brand">عايز برنامج صغير على اللاب بتاعي: أخده م</div>
+    <div class="crumb">شاشة مراجعة المنشورات (Review Screen) · نجاح</div></div>
+  <div class="shell">
+    <div class="side"><div class="item">شاشة رفع الملف (Upload Screen)</div><div class="item on">شاشة مراجعة المنشورات (Review Screen)</div></div>
+    <div class="main">
+      <div class="head"><div><h1>شاشة مراجعة المنشورات (Review Screen)</h1><div class="sub">عرض المنشورات المُولدة لكل منتج، إتاحة التعديل، والموافقة أو الرفض.</div></div>
+        <div style="margin-inline-start:auto" class="row">
+          <button class="btn ghost">إعدادات</button><button class="btn">حفظ</button></div></div>
+      <div class="alert ok"><span class="dot ok"></span><span>تم بنجاح. كل حاجة اتحدثت وهيظهر هنا على طول.</span></div><div class='card'><table><thead><tr><th>المنتج</th><th>الكود</th><th>السعر</th><th>الحالة</th></tr></thead><tbody><tr><td>شنطة كتف جلد طبيعي</td><td>TS-1042</td><td>450 ج.م</td><td><span class='pill'>جاهز</span></td></tr><tr><td>حزام جلد كلاسيك</td><td>TS-2210</td><td>180 ج.م</td><td><span class='pill'>جاهز</span></td></tr><tr><td>محفظة رجالي</td><td>TS-3301</td><td>260 ج.م</td><td><span class='pill warn'>مراجعة</span></td></tr><tr><td>شنطة لابتوب 15 بوصة</td><td>TS-1180</td><td>690 ج.م</td><td><span class='pill'>جاهز</span></td></tr></tbody></table></div><div class="drop"><div class="doc"></div><div style="font-size:14px;font-weight:600">منطقة عرض وتعديل نص بوست تليجرام</div><div class="hint">اسحب الملف هنا أو اضغط للاختيار · CSV حتى ٥ ميجا</div><button class="btn">اختر ملف</button></div><div class='card' style='background:#f7f9ff'><div style='font-size:12px;color:#6b7290;margin-bottom:6px'>معاينة البوست</div><div style='font-size:13px;line-height:1.9'>TS — شنطة كتف جلد طبيعي<br>المقاس: ٣٠×٢٠ سم · اللون: أسود<br>السعر: 450 ج.م<br>الكود: TS-1042<br>متاحة للطلب، والتوصيل خلال ٣ أيام.</div></div><button class="btn ghost">زر تعديل (Edit)</button><button class="btn">زر اعتماد ونشر (Approve &amp; Send)</button><button class="btn ghost">زر تخطي (Skip)</button>
+      <div class="foot">تصميم قبل البناء — نجاح</div>
+    </div>
+  </div>
+</div></body></html>

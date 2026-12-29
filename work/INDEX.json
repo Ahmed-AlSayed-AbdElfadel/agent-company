@@ -9,12 +9,23 @@
       "design": {
         "status": "waiting",
         "file": "proj-c-c5cda5/design/design.md",
-        "screens": 2,
+        "screens": 12,
         "images": [
-          "work/proj-c-c5cda5/design/screens/screen-1.png",
-          "work/proj-c-c5cda5/design/screens/screen-2.png"
+          "work/proj-c-c5cda5/design/screens/screen-1-1-phone.png",
+          "work/proj-c-c5cda5/design/screens/screen-1-1-desktop.png",
+          "work/proj-c-c5cda5/design/screens/screen-1-2-phone.png",
+          "work/proj-c-c5cda5/design/screens/screen-1-3-phone.png",
+          "work/proj-c-c5cda5/design/screens/screen-1-4-phone.png",
+          "work/proj-c-c5cda5/design/screens/screen-1-5-phone.png",
+          "work/proj-c-c5cda5/design/screens/screen-2-1-phone.png",
+          "work/proj-c-c5cda5/design/screens/screen-2-1-desktop.png",
+          "work/proj-c-c5cda5/design/screens/screen-2-2-phone.png",
+          "work/proj-c-c5cda5/design/screens/screen-2-3-phone.png",
+          "work/proj-c-c5cda5/design/screens/screen-2-4-phone.png",
+          "work/proj-c-c5cda5/design/screens/screen-2-5-phone.png"
         ],
-        "at": "2026-12-29T00:35:10+00:00"
+        "render": 2,
+        "at": "2026-12-29T00:55:08+00:00"
       }
     }
   },
