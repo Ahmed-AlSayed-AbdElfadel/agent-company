@@ -18,7 +18,7 @@ from .seats import DEPARTMENTS, SEAT_BY_ID, SEATS
 from .workspace import WorkSpace
 
 MAX_ATTEMPTS = 2
-MAX_PARTS = 6
+MAX_PARTS = 10
 
 
 class BudgetHold(Exception):
@@ -222,7 +222,7 @@ class Company:
 
         # ٢) التنفيذ بالتوازي
         results: list[dict] = []
-        with ThreadPoolExecutor(max_workers=max(1, min(4, len(parts)))) as pool:
+        with ThreadPoolExecutor(max_workers=max(1, min(MAX_PARTS, len(parts)))) as pool:
             futures = [pool.submit(self._run_part, run_id, index, part, request)
                        for index, part in enumerate(parts)]
             for future in futures:
@@ -250,6 +250,7 @@ class Company:
         # ٤) التجميع
         deliverable, text = self._compose(run_id, request, goal, results, out_of_scope,
                                           project["slug"])
+        queued = [r["title"] for r in results if r["verdict"] == "queued"]
         missing = [r["title"] for r in results if r["verdict"] != "approved"] + out_of_scope
         assembly_issues = gate.check_assembly(results, text)
         blocking = gate.blocking(assembly_issues)
@@ -269,7 +270,7 @@ class Company:
             deliverable.write_text(
                 text + "\n\n## ملخص بسيط\n" + summary.strip() + "\n", encoding="utf-8")
         report = {"id": run_id, "request": request, "goal": goal, "status": status,
-                  "parts": results, "missing": missing,
+                  "parts": results, "missing": missing, "queued": queued,
                   "assembly_issues": [i.as_dict() for i in assembly_issues],
                   "out_of_scope": out_of_scope, "deliverable": deliverable.name,
                   "finished_at": now_iso()}
@@ -279,12 +280,25 @@ class Company:
             raise RunFailed("التسليم النهائي فشل الفحص: "
                             + " | ".join(i.message for i in blocking))
         return {"status": status, "goal": goal, "parts": results, "missing": missing,
+                "queued": queued,
                 "deliverable": deliverable.name, "plan": parts,
                 "assembly_issues": [i.as_dict() for i in assembly_issues],
                 "out_of_scope": out_of_scope}
 
     def _run_part(self, run_id: str, index: int, part: dict, request: str) -> dict:
         title = str(part.get("title") or f"جزء {index + 1}")
+        try:
+            return self._run_part_inner(run_id, index, part, request, title)
+        except BudgetHold as exc:
+            # السقف خلص: الجزء بيتأجل لدورة جاية، مش بيفشّل الشركة كلها
+            return {"id": part.get("id") or f"p{index + 1}", "title": title,
+                    "kind": part.get("kind"), "dept": part.get("dept"),
+                    "seat": self._seat_for(part)["id"], "verdict": "queued",
+                    "reasons": [str(exc)], "score": 0, "attempts": 0, "text": "",
+                    "chars": 0, "attempts_log": []}
+
+    def _run_part_inner(self, run_id: str, index: int, part: dict, request: str,
+                        title: str) -> dict:
         seat = self._seat_for(part)
         grader_seat = self._grader_for(part)
         attempts: list[dict] = []
@@ -395,9 +409,11 @@ class Company:
     def _compose(self, run_id: str, request: str, goal: str, results: list[dict],
                  out_of_scope: list[str], project_slug: str = "") -> tuple[Path, str]:
         approved = [r for r in results if r["verdict"] == "approved"]
-        rejected = [r for r in results if r["verdict"] != "approved"]
-        status = "تم بالكامل ✅" if not rejected else (
-            "جزئي ⚠️ — فيه أجزاء اترفضت" if approved else "فشل ❌ — مفيش جزء اتقبل")
+        queued_parts = [r for r in results if r["verdict"] == "queued"]
+        rejected = [r for r in results if r["verdict"] not in ("approved", "queued")]
+        status = ("تم بالكامل ✅" if not (rejected or queued_parts) else
+                  ("جزئي ⚠️ — فيه أجزاء اتأجلت أو اترفضت" if approved else
+                   "فشل ❌ — مفيش جزء اتقبل"))
         dept_names = {d["id"]: d["name"] for d in DEPARTMENTS}
         lines = [
             f"# تسليم الشركة — {request.strip().splitlines()[0][:80]}",
@@ -423,6 +439,12 @@ class Company:
             lines += [f"## {index}) {item['title']}", "", item["text"].strip(), "",
                       f"> فحص: مقبول · تقييم {item.get('score')}/10 · "
                       f"المحاولات: {item.get('attempts')}", ""]
+        if queued_parts:
+            lines += ["## أجزاء اتأجلت — السقف اليومي", ""]
+            for item in queued_parts:
+                lines.append(f"- {item['title']}: " +
+                             (item.get("reasons") or ["مستنية دورها"])[0])
+            lines.append("")
         if rejected:
             lines += ["## أجزاء مرفوضة — ناقصة", ""]
             for item in rejected:
