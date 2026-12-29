@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-29T08:21:20+00:00",
+  "at": "2026-12-29T08:46:39+00:00",
   "mode": "run",
   "reason": "",
   "code": 0,
@@ -10,27 +10,21 @@
     "pollinations"
   ],
   "model_plan": {
-    "orchestrator": "gemini-3-flash-preview",
-    "reviewer": "gemini-3-flash-preview",
+    "orchestrator": "gemini-3.5-flash-lite",
+    "reviewer": "gemini-3.5-flash-lite",
     "writer": "gemini-3.5-flash-lite",
-    "product": "gemini-3.5-flash-lite",
+    "product": "gemini-3.1-flash-lite",
     "updater": "gemma-4-26b-a4b-it"
   },
-  "model_fallbacks": [
-    {
-      "agent": "orchestrator",
-      "from": "gemini-3-flash-preview",
-      "why": "الموديل رجّع JSON غير صالح. جرّب تاني."
-    },
-    {
-      "agent": "reviewer",
-      "from": "gemini-3-flash-preview",
-      "why": "الموديل رجّع JSON غير صالح. جرّب تاني."
-    }
-  ],
-  "finished_at": "2026-12-29T08:22:18+00:00",
+  "models_served": {
+    "orchestrator": "gemini-3.5-flash-lite",
+    "writer": "gemini-3.5-flash-lite",
+    "reviewer": "gemini-3.5-flash-lite"
+  },
+  "status": "green",
+  "finished_at": "2026-12-29T08:47:19+00:00",
   "budget_used": {
     "gemini-3-flash-preview!": 2,
-    "gemini-3.5-flash-lite": 10
+    "gemini-3.5-flash-lite": 21
   }
 }

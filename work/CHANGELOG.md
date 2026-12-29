@@ -74,3 +74,6 @@
 | 2026-12-29T08:22:16+00:00 | proj-project-e82670 | part-2 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
 | 2026-12-29T08:22:16+00:00 | proj-project-e82670 | part-3 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب واترفض (محاولات 0) | LLMError: الموديل رجّع JSON غير صالح. جرّب تاني. |
 | 2026-12-29T08:22:16+00:00 | proj-project-e82670 | part-4 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
+| 2026-12-29T08:47:16+00:00 | proj-project-29df27 | part_1 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
+| 2026-12-29T08:47:16+00:00 | proj-project-29df27 | part_2 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
+| 2026-12-29T08:47:16+00:00 | proj-project-29df27 | part_3 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |

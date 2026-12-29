@@ -2,13 +2,13 @@
   "date": "2026-12-29",
   "used": {
     "gemini-3-flash-preview!": 2,
-    "gemini-3.5-flash-lite": 10
+    "gemini-3.5-flash-lite": 21
   },
   "plan": {
-    "orchestrator": "gemini-3-flash-preview",
-    "reviewer": "gemini-3-flash-preview",
+    "orchestrator": "gemini-3.5-flash-lite",
+    "reviewer": "gemini-3.5-flash-lite",
     "writer": "gemini-3.5-flash-lite",
-    "product": "gemini-3.5-flash-lite",
+    "product": "gemini-3.1-flash-lite",
     "updater": "gemma-4-26b-a4b-it"
   },
   "limits": {
@@ -53,7 +53,7 @@
       "rpd": 14400
     },
     "gemma-4-31b-it": {
-      "rpm": 1,
+      "rpm": 30,
       "tpm": 16000,
       "rpd": 14400
     },

@@ -62,6 +62,16 @@
 | تطوير منطق التعديل الجراحي المعزول | proj-project-00f09a/part_1 | windows | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-00f09a/part_1/test_part.py |
 | كتابة اختبار آلي للتحقق من عدم تأثر باقي الملفات | proj-project-00f09a/part_2 | cyber | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-00f09a/part_2/test_part.py |
 
+## proj-project-29df27 — ذاكرة المشاريع: كل طلب جديد يقرا شغل نفس المشروع القديم ويكم
+
+الطلب: ذاكرة المشاريع: كل طلب جديد يقرا شغل نفس المشروع القديم ويكمّل عليه بدل ما يبدأ من الصفر.
+
+| الجزء | الفولدر | الوكيل | الحالة | ملفات | اختبار |
+|-------|---------|--------|--------|-------|--------|
+| هيكل قاعدة بيانات الذاكرة | proj-project-29df27/part_1 | app_eng | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-29df27/part_1/test_part.py |
+| دالة قراءة الذاكرة في الطلب الجديد | proj-project-29df27/part_2 | android | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-29df27/part_2/test_part.py |
+| برنامج التشغيل الرئيسي للذاكرة | proj-project-29df27/part_3 | frontend | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-29df27/part_3/test_part.py |
+
 ## proj-project-5bb74c — بوابة التصميم الأول: اتأكد إن كل طلب بناء بيطلع تصميم بصور ق
 
 الطلب: بوابة التصميم الأول: اتأكد إن كل طلب بناء بيطلع تصميم بصور قبل أي كود، واكتب في التقرير إن ده حصل.
