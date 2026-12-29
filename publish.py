@@ -448,9 +448,11 @@ def main() -> int:
                       "deliverable": record.get("deliverable", ""),
                       "finished_at": now_iso()})
     elif backlog_item is not None:
-        backlog_item.update({"status": "done" if record.get("status") == "done" else
-                             ("in_progress" if record.get("status") == "blocked"
-                              else "failed"),
+        # partial = جزء اتقبل وجزء اترفض: البند مش فاشل، بس لسه محتاج شغل
+        backlog_item.update({"status": {"done": "done", "blocked": "in_progress",
+                                        "partial": "in_progress",
+                                        "design_ready": "in_progress"}.get(
+                                            record.get("status"), "failed"),
                              "run_id": record.get("id"),
                              "deliverable": record.get("deliverable", ""),
                              "finished_at": now_iso(),
