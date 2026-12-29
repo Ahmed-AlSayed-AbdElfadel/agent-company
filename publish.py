@@ -125,7 +125,13 @@ def open_requests() -> list[dict]:
         body = (issue.get("body") or "").strip()
         if not body:
             continue
-        if body.splitlines()[0].strip().lower() in ("/kick", "/تشغيل"):
+        first = body.splitlines()[0].strip()
+        if first.lower().startswith("/approve") or first.startswith("/موافق"):
+            parts = first.split(maxsplit=1)
+            approve_design(parts[1].strip() if len(parts) > 1 else body.splitlines()[-1].strip())
+            close_issue(issue["number"], "موافقة على تصميم")
+            continue
+        if first.lower() in ("/kick", "/تشغيل"):
             # مش طلب — مجرد إشارة تشغيل: نقفلها من غير شغل
             close_issue(issue["number"], "إشارة تشغيل")
             continue
@@ -145,6 +151,18 @@ def close_issue(number: int, note: str = "") -> None:
 
 
 APPROVAL_WORDS = ("موافق", "وافقت", "اعتمد", "تمام اعمل", "ماشي اعمل", "approve", "approved")
+
+
+def approve_design(slug: str) -> None:
+    """موافقة على تصميم مشروع: بتحوّل حالته لـapproved عشان الدورة اللي بعدها تبني."""
+    if not slug:
+        return
+    from company.workspace import WorkSpace
+    ws = WorkSpace(WORK)
+    if slug in ws.index.get("projects", {}):
+        state = ws.design_state(slug) or {}
+        ws.set_design(slug, {"status": "approved", "file": state.get("file", "")})
+        say(f"التصميم اتوافق عليه: {slug}")
 
 
 def has_approval(number: int) -> bool:
@@ -261,8 +279,12 @@ def report_body(record: dict, label: str) -> str:
     parts = record.get("parts") or []
     if record.get("status") == "design_ready":
         lines = ["**التصميم جاهز — مفيش كود هيتكتب قبل موافقتك.**",
-                 "اكتب تعليق فيه «موافق» وهبدأ البناء على التصميم ده.",
-                 f"**التصميم:** {blob_url(record['deliverable'])}" if record.get("deliverable") else ""]
+                 "بص على الصور، واكتب تعليق فيه «موافق» (أو قول اللي يتغير) وأنا أبني على التصميم ده.",
+                 f"**التصميم مكتوب:** {blob_url(record['deliverable'])}"
+                 if record.get("deliverable") else "", ""]
+        for image in record.get("images") or []:
+            lines.append(f"![{image}](https://github.com/{REPO}/raw/{BRANCH}/{image})")
+            lines.append("")
         return "\n".join(line for line in lines if line is not None)
     lines = [f"**الحالة:** {record.get('status')}",
              f"**التسليم:** {blob_url(record['deliverable'])}" if record.get("deliverable") else "",
