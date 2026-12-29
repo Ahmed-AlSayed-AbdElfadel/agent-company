@@ -1,13 +1,13 @@
 {
   "model": "gemini-3.5-flash-lite",
-  "candidates": 3,
+  "candidates": 1,
   "caps": {
-    "per_request": 800,
-    "per_day": 20000,
-    "per_agent": 2000
+    "per_request": 6000,
+    "per_day": 150000,
+    "per_agent": 40000
   },
   "daily_review": true,
-  "dry_run": true,
-  "updated_at": "2026-12-27T23:12:02+02:00",
-  "updated_by": "أحمد (لوحة التحكم)"
+  "dry_run": false,
+  "updated_at": "2026-12-29T02:12:00+02:00",
+  "updated_by": "إنستنكت (سقوف واقعية)"
 }
