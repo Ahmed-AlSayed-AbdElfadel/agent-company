@@ -148,6 +148,17 @@ class Company:
             if state.get("status") != "approved":
                 self.workspace.set_design(slug, {"status": "approved",
                                                  "file": state.get("file", "")})
+            # التصميم معتمد: المطلوب بقى كود حقيقي بينفّذ التصميم، مش تصميم تاني
+            design_text = ""
+            try:
+                design_text = (self.workspace.root / slug / "design" / "design.md"
+                               ).read_text(encoding="utf-8")
+            except OSError:
+                design_text = ""
+            self._build_brief = (
+                "التصميم معتمد من صاحب الشغل. المطلوب دلوقتي: كود حقيقي شغال بينفّذ "
+                "التصميم ده (ملفات كود + اختبار لكل جزء)، مش تصميم ولا وصف.\n\n"
+                "التصميم المعتمد:\n" + design_text[:3000])
             return None
         if state.get("status") == "approved":
             return None
@@ -210,8 +221,12 @@ class Company:
     def _execute(self, run_id: str, request: str, recent: list[str] | None,
                  project: dict | None = None) -> dict:
         # ١) الخطة
+        plan_request = request
+        brief = getattr(self, "_build_brief", "")
+        if brief:
+            plan_request = brief + "\n\nالطلب الأصلي:\n" + request
         planned = self._step(run_id, "orchestrator", "بيقسّم الطلب لخطة",
-                             lambda: agents.plan(self.llm, request, MAX_PARTS, recent))
+                             lambda: agents.plan(self.llm, plan_request, MAX_PARTS, recent))
         plan = planned["data"]
         issues = gate.check_plan(plan, request, MAX_PARTS)
         if gate.blocking(issues):
@@ -287,7 +302,8 @@ class Company:
         report = {"id": run_id, "request": request, "goal": goal, "status": status,
                   "parts": results, "missing": missing, "queued": queued,
                   "assembly_issues": [i.as_dict() for i in assembly_issues],
-                  "out_of_scope": out_of_scope, "deliverable": deliverable.name,
+                  "out_of_scope": out_of_scope,
+                  "deliverable": f"outputs/{deliverable.name}",
                   "finished_at": now_iso()}
         (self.outputs_dir / f"{run_id}.json").write_text(
             json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -298,7 +314,7 @@ class Company:
                 "queued": queued,
                 "handoffs": [{"title": h["title"], "message": h.get("handoff", "")}
                              for h in handoffs],
-                "deliverable": deliverable.name, "plan": parts,
+                "deliverable": f"outputs/{deliverable.name}", "plan": parts,
                 "assembly_issues": [i.as_dict() for i in assembly_issues],
                 "out_of_scope": out_of_scope}
 
