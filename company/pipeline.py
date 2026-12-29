@@ -18,7 +18,7 @@ from .seats import DEPARTMENTS, SEAT_BY_ID, SEATS
 from .workspace import WorkSpace
 
 MAX_ATTEMPTS = 2
-MAX_PARTS = 10
+MAX_PARTS = 20
 
 
 class BudgetHold(Exception):
