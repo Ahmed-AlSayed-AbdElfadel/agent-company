@@ -25,7 +25,8 @@ permissions:
 
 concurrency:
   group: company-run
-  cancel-in-progress: false
+  # دورة جديدة تلغي القديمة: دورة عالقة في الطابور ما تقفلش الشركة للأبد
+  cancel-in-progress: true
 
 jobs:
   # ١) الشركة بتختبر نفسها الأول. لو الاختبارات وقعت، مفيش تشغيل.
