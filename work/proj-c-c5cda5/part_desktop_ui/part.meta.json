@@ -1,0 +1,11 @@
+{
+  "seat": "backend",
+  "verdict": "rejected",
+  "attempts": 2,
+  "score": 5,
+  "reasons": [
+    "اختبارات الكود فشلت: ---------------------------------------------------------------------- / Ran 1 test in 0.032s /  / FAILED (errors=1)"
+  ],
+  "kind": "code",
+  "updated_at": "2026-12-29T01:47:52+00:00"
+}

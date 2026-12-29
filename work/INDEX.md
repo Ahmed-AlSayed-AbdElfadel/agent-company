@@ -12,6 +12,9 @@
 |-------|---------|--------|--------|-------|--------|
 | تصميم الشاشة الرئيسية ورفع الملف | proj-c-c5cda5/part_1 | motion | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part_1/test_part.py |
 | تصميم شاشة مراجعة وتعديل البوستات | proj-c-c5cda5/part_2 | graphic | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part_2/test_part.py |
+| وحدة قراءة ومعالجة ملفات الـ CSV | proj-c-c5cda5/part_csv_parser | backend | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part_csv_parser/test_part.py |
+| واجهة مستخدم سطح المكتب وشاشات التطبيق | proj-c-c5cda5/part_desktop_ui | backend | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part_desktop_ui/test_part.py |
+| وحدة توليد وتنسيق بوستات تليجرام | proj-c-c5cda5/part_telegram_formatter | data_eng | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part_telegram_formatter/test_part.py |
 
 ## وظيفة كل ملف
 
