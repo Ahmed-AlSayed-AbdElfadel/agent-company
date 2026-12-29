@@ -498,7 +498,8 @@ def main() -> int:
 
     say(f"النتيجة: {record.get('status')} — {label}")
     if record.get("deliverable"):
-        say(f"التسليم: outputs/{record['deliverable']}")
+        rel = record["deliverable"]
+        say(f"التسليم: {rel if rel.startswith(('work/', 'outputs/')) else 'outputs/' + rel}")
     return 0 if record.get("status") in ("done", "partial", "blocked", "design_ready") else 1
 
 
