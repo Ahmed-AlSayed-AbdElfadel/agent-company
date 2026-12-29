@@ -10,7 +10,11 @@
         "status": "waiting",
         "file": "proj-c-c5cda5/design/design.md",
         "screens": 2,
-        "at": "2026-12-29T00:25:24+00:00"
+        "images": [
+          "work/proj-c-c5cda5/design/screens/screen-1.png",
+          "work/proj-c-c5cda5/design/screens/screen-2.png"
+        ],
+        "at": "2026-12-29T00:35:10+00:00"
       }
     }
   },
