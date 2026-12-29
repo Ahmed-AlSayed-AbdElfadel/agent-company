@@ -323,10 +323,10 @@
         },
         "main_cli": {
           "title": "نقطة الدخول الرئيسية",
-          "agent": "android",
+          "agent": "data_eng",
           "dept": "engineering",
           "kind": "code",
-          "status": "rejected",
+          "status": "approved",
           "files": {
             "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
             "part.spec.json": "مواصفة الجزء: معايير القبول والنوع واللغة",
@@ -334,7 +334,7 @@
             "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
           },
           "test": "proj-c-c5cda5/main_cli/test_part.py",
-          "updated_at": "2026-12-29T05:52:41+00:00"
+          "updated_at": "2026-12-29T06:30:54+00:00"
         },
         "telegram_formatter": {
           "title": "محرك صياغة منشورات تليجرام",
@@ -398,10 +398,10 @@
         },
         "ui_logic": {
           "title": "منطق واجهة المستخدم",
-          "agent": null,
+          "agent": "android",
           "dept": "engineering",
           "kind": "code",
-          "status": "rejected",
+          "status": "approved",
           "files": {
             "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
             "part.spec.json": "مواصفة الجزء: معايير القبول والنوع واللغة",
@@ -409,7 +409,7 @@
             "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
           },
           "test": "proj-c-c5cda5/ui_logic/test_part.py",
-          "updated_at": "2026-12-29T05:36:37+00:00"
+          "updated_at": "2026-12-29T06:30:54+00:00"
         },
         "review_interface": {
           "title": "واجهة مراجعة المنشورات",
@@ -440,6 +440,36 @@
           },
           "test": "proj-c-c5cda5/part_5/test_part.py",
           "updated_at": "2026-12-29T06:08:07+00:00"
+        },
+        "data_processor": {
+          "title": "معالج ملفات CSV",
+          "agent": null,
+          "dept": "engineering",
+          "kind": "code",
+          "status": "queued",
+          "files": {
+            "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
+            "part.spec.json": "مواصفة الجزء: معايير القبول والنوع واللغة",
+            "part.meta.json": "حالة الجزء: مين عمله، المحاولات، نتيجة المراجعة",
+            "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
+          },
+          "test": "proj-c-c5cda5/data_processor/test_part.py",
+          "updated_at": "2026-12-29T06:30:54+00:00"
+        },
+        "post_generator": {
+          "title": "مولد نصوص تليجرام",
+          "agent": "backend",
+          "dept": "engineering",
+          "kind": "code",
+          "status": "approved",
+          "files": {
+            "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
+            "part.spec.json": "مواصفة الجزء: معايير القبول والنوع واللغة",
+            "part.meta.json": "حالة الجزء: مين عمله، المحاولات، نتيجة المراجعة",
+            "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
+          },
+          "test": "proj-c-c5cda5/post_generator/test_part.py",
+          "updated_at": "2026-12-29T06:30:54+00:00"
         }
       },
       "design": {
@@ -525,5 +555,5 @@
       }
     }
   },
-  "updated_at": "2026-12-29T06:08:07+00:00"
+  "updated_at": "2026-12-29T06:30:54+00:00"
 }

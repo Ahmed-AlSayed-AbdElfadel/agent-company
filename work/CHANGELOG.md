@@ -62,3 +62,7 @@
 | 2026-12-29T06:08:07+00:00 | proj-c-c5cda5 | part_3 | part.md، part.spec.json، part.meta.json | اتكتب (محاولات 1) | عدّى كل البوابات |
 | 2026-12-29T06:08:07+00:00 | proj-c-c5cda5 | part_4 | part.md، part.spec.json، part.meta.json | اتكتب (محاولات 1) | عدّى كل البوابات |
 | 2026-12-29T06:08:07+00:00 | proj-c-c5cda5 | part_5 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
+| 2026-12-29T06:30:54+00:00 | proj-c-c5cda5 | data_processor | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب واترفض (محاولات 0) | سقف الموديلات المجانية — الجزء بيتأجل لدورة جاية. |
+| 2026-12-29T06:30:54+00:00 | proj-c-c5cda5 | post_generator | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
+| 2026-12-29T06:30:54+00:00 | proj-c-c5cda5 | ui_logic | part.md، part.spec.json، part.meta.json | اتكتب (محاولات 1) | عدّى كل البوابات |
+| 2026-12-29T06:30:54+00:00 | proj-c-c5cda5 | main_cli | part.md، part.spec.json، part.meta.json | اتكتب (محاولات 1) | عدّى كل البوابات |

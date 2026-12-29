@@ -12,8 +12,9 @@
 |-------|---------|--------|--------|-------|--------|
 | وحدة قراءة ومعالجة ملفات الـ CSV | proj-c-c5cda5/csv_parser | android | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/csv_parser/test_part.py |
 | وحدة معالجة ملفات CSV | proj-c-c5cda5/csv_processor | None | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/csv_processor/test_part.py |
+| معالج ملفات CSV | proj-c-c5cda5/data_processor | None | queued | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/data_processor/test_part.py |
 | اختبارات التكامل الشاملة | proj-c-c5cda5/integration_tests | cyber | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/integration_tests/test_part.py |
-| نقطة الدخول الرئيسية | proj-c-c5cda5/main_cli | android | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/main_cli/test_part.py |
+| نقطة الدخول الرئيسية | proj-c-c5cda5/main_cli | data_eng | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/main_cli/test_part.py |
 | مُحلل ملفات أسعار الموردين CSV | proj-c-c5cda5/part-1-csv-parser | frontend | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part-1-csv-parser/test_part.py |
 | مولد منشورات تليجرام التلقائي | proj-c-c5cda5/part-2-telegram-generator | data_eng | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part-2-telegram-generator/test_part.py |
 | برمجة واجهة رفع الملف والحالات | proj-c-c5cda5/part-3-desktop-ui-upload | devops | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part-3-desktop-ui-upload/test_part.py |
@@ -33,11 +34,12 @@
 | معالج ملفات الـ CSV | proj-c-c5cda5/part_parser | frontend | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part_parser/test_part.py |
 | وحدة توليد وتنسيق بوستات تليجرام | proj-c-c5cda5/part_telegram_formatter | android | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part_telegram_formatter/test_part.py |
 | واجهة سطح المكتب وشاشات الاستعراض | proj-c-c5cda5/part_ui | app_eng | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part_ui/test_part.py |
+| مولد نصوص تليجرام | proj-c-c5cda5/post_generator | backend | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/post_generator/test_part.py |
 | واجهة مراجعة المنشورات | proj-c-c5cda5/review_interface | software_eng | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/review_interface/test_part.py |
 | وحدة منطق المراجعة والتعديل | proj-c-c5cda5/review_logic | devops | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/review_logic/test_part.py |
 | كود واجهة شاشة مراجعة المنشورات | proj-c-c5cda5/review_screen_code | software_eng | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/review_screen_code/test_part.py |
 | محرك صياغة منشورات تليجرام | proj-c-c5cda5/telegram_formatter | windows | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/telegram_formatter/test_part.py |
-| منطق واجهة المستخدم | proj-c-c5cda5/ui_logic | None | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/ui_logic/test_part.py |
+| منطق واجهة المستخدم | proj-c-c5cda5/ui_logic | android | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/ui_logic/test_part.py |
 | كود واجهة شاشة رفع الملف | proj-c-c5cda5/upload_screen_code | android | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/upload_screen_code/test_part.py |
 
 ## proj-project-00f09a — محرر جراحي: اتأكد إن أي تعديل على جزء بيمس ملف الجزء بس، واك
