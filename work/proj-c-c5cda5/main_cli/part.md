@@ -3,85 +3,74 @@ import csv
 import sys
 import os
 
-def process_csv_to_posts(file_path):
-    """قراءة ملف الـ CSV وتوليد بوستات تليجرام لكل منتج"""
+def process_supplier_csv(file_path):
     if not os.path.exists(file_path):
-        print(f"خطأ: الملف '{file_path}' غير موجود.")
-        return []
-
-    posts = []
+        print(f"خطأ: الملف غير موجود في المسار المحدد: {file_path}")
+        return 1
+    
     try:
         with open(file_path, mode='r', encoding='utf-8-sig') as file:
             reader = csv.DictReader(file)
-            for row_num, row in enumerate(reader, start=1):
-                name = row.get('name') or row.get('اسم المنتج') or f"منتج {row_num}"
-                price = row.get('price') or row.get('السعر') or "غير متاح"
-                link = row.get('link') or row.get('الرابط') or "#"
+            products = list(reader)
+            
+            if not products:
+                print("تنبيه: الملف فارغ أو لا يحتوي على بيانات.")
+                return 0
                 
-                post_text = f"🔥 {name}\n💰 السعر: {price} ج.م\n🛒 للطلب: {link}"
-                posts.append(post_text)
+            print(f"تم بنجاح قراءة الملف. عدد المنتجات: {len(products)}\n")
+            print("--- معاينة بوستات تليجرام المولدة ---")
+            
+            for index, row in enumerate(products, start=1):
+                name = row.get('name', 'منتج غير معروف')
+                price = row.get('price', '0')
+                link = row.get('link', 'غير متوفر')
+                
+                telegram_post = f"🔥 عرض خاص!\n\n📦 المنتج: {name}\n💰 السعر: {price} ج.م\n🔗 للطلب: {link}\n\n#عروض #تسوق"
+                
+                print(f"\n[بوست رقم {index}]")
+                print(telegram_post)
+                print("-" * 30)
+                
+        return 0
     except Exception as e:
-        print(f"حدث خطأ أثناء قراءة الملف: {e}")
-        
-    return posts
+        print(f"حدث خطأ أثناء معالجة الملف: {e}")
+        return 1
 
 def main():
     if len(sys.argv) < 2:
-        print("خطأ: لم يتم تحديد ملف الـ CSV.")
-        print("الطريقة الصحيحة: python main.py <مسار_ملف_csv>")
+        print("الاستخدام: python main.py <path_to_csv_file>")
         sys.exit(1)
-
-    csv_file_path = sys.argv[1]
-    print(f"جاري معالجة الملف: {csv_file_path}...\n")
     
-    generated_posts = process_csv_to_posts(csv_file_path)
-    
-    if not generated_posts:
-        print("لم يتم العثور على أي منتجات أو حدث خطأ في الملف.")
-        return
-
-    print(f"تم توليد {len(generated_posts)} بوست بنجاح:\n")
-    print("=" * 40)
-    
-    for idx, post in enumerate(generated_posts, start=1):
-        print(f"بوست رقم {idx}:")
-        print(post)
-        print("-" * 40)
+    file_path = sys.argv[1]
+    exit_code = process_supplier_csv(file_path)
+    sys.exit(exit_code)
 
 if __name__ == "__main__":
     main()
 ```
 
 ```python
-import unittest
 import os
-import tempfile
 import sys
+import subprocess
 
-# ضمان إمكانية استيراد وحدة main بشكل صحيح في بيئة الاختبار
-sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
-import main
+def test_main_cli():
+    test_file = "test_suppliers.csv"
+    
+    with open(test_file, "w", encoding="utf-8") as f:
+        f.write("name,price,link\n")
+        f.write("سماعة بلوتوث,450,http://example.com/1\n")
+        f.write("ساعة ذكية,1200,http://example.com/2\n")
+    
+    try:
+        result = subprocess.run([sys.executable, "main.py", test_file], capture_output=True, text=True)
+        assert result.returncode == 0
+        assert "سماعة بلوتوث" in result.stdout
+    finally:
+        if os.path.exists(test_file):
+            os.remove(test_file)
 
-class TestMainCLI(unittest.TestCase):
-    def setUp(self):
-        self.test_file = tempfile.NamedTemporaryFile(mode='w', delete=False, encoding='utf-8-sig', suffix='.csv')
-        self.test_file.write("name,price,link\nمنتج تجريبي,150,http://example.com")
-        self.test_file.close()
-
-    def tearDown(self):
-        if os.path.exists(self.test_file.name):
-            os.unlink(self.test_file.name)
-
-    def test_process_csv_to_posts_success(self):
-        posts = main.process_csv_to_posts(self.test_file.name)
-        self.assertEqual(len(posts), 1)
-        self.assertIn("منتج تجريبي", posts[0])
-        self.assertIn("150", posts[0])
-
-    def test_process_csv_to_posts_not_found(self):
-        posts = main.process_csv_to_posts("non_existent_file_12345.csv")
-        self.assertEqual(posts, [])
-
-if __name__ == '__main__':
-    unittest.main()
+if __name__ == "__main__":
+    test_main_cli()
+    print("تم اجتياز الاختبار بنجاح!")
 ```

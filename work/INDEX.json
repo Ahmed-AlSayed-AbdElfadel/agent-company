@@ -82,11 +82,11 @@
           "updated_at": "2026-12-29T02:06:43+00:00"
         },
         "csv_parser": {
-          "title": "وحدة قراءة ومعالجة ملفات أسعار الموردين CSV",
-          "agent": "devops",
+          "title": "وحدة قراءة ومعالجة ملفات الـ CSV",
+          "agent": "android",
           "dept": "engineering",
           "kind": "code",
-          "status": "rejected",
+          "status": "approved",
           "files": {
             "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
             "part.spec.json": "مواصفة الجزء: معايير القبول والنوع واللغة",
@@ -94,7 +94,7 @@
             "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
           },
           "test": "proj-c-c5cda5/csv_parser/test_part.py",
-          "updated_at": "2026-12-29T04:29:46+00:00"
+          "updated_at": "2026-12-29T05:11:51+00:00"
         },
         "upload_screen_code": {
           "title": "كود واجهة شاشة رفع الملف",
@@ -323,7 +323,7 @@
         },
         "main_cli": {
           "title": "ملف التشغيل الرئيسي للبرنامج",
-          "agent": "devops",
+          "agent": "mobile",
           "dept": "engineering",
           "kind": "code",
           "status": "rejected",
@@ -334,14 +334,14 @@
             "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
           },
           "test": "proj-c-c5cda5/main_cli/test_part.py",
-          "updated_at": "2026-12-29T04:29:46+00:00"
+          "updated_at": "2026-12-29T05:11:51+00:00"
         },
         "telegram_formatter": {
           "title": "وحدة توليد وتنسيق بوستات تليجرام",
-          "agent": "android",
+          "agent": null,
           "dept": "engineering",
           "kind": "code",
-          "status": "approved",
+          "status": "rejected",
           "files": {
             "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
             "part.spec.json": "مواصفة الجزء: معايير القبول والنوع واللغة",
@@ -349,7 +349,7 @@
             "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
           },
           "test": "proj-c-c5cda5/telegram_formatter/test_part.py",
-          "updated_at": "2026-12-29T04:29:46+00:00"
+          "updated_at": "2026-12-29T05:11:51+00:00"
         },
         "review_logic": {
           "title": "وحدة منطق المراجعة والتعديل",
@@ -365,6 +365,21 @@
           },
           "test": "proj-c-c5cda5/review_logic/test_part.py",
           "updated_at": "2026-12-29T04:29:46+00:00"
+        },
+        "review_gui_logic": {
+          "title": "منطق واجهة المراجعة والتعديل",
+          "agent": "app_eng",
+          "dept": "engineering",
+          "kind": "code",
+          "status": "approved",
+          "files": {
+            "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
+            "part.spec.json": "مواصفة الجزء: معايير القبول والنوع واللغة",
+            "part.meta.json": "حالة الجزء: مين عمله، المحاولات، نتيجة المراجعة",
+            "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
+          },
+          "test": "proj-c-c5cda5/review_gui_logic/test_part.py",
+          "updated_at": "2026-12-29T05:11:51+00:00"
         }
       },
       "design": {
@@ -450,5 +465,5 @@
       }
     }
   },
-  "updated_at": "2026-12-29T04:29:46+00:00"
+  "updated_at": "2026-12-29T05:11:51+00:00"
 }

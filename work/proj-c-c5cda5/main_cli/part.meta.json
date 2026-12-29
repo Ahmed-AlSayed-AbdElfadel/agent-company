@@ -1,12 +1,11 @@
 {
-  "seat": "devops",
+  "seat": "mobile",
   "verdict": "rejected",
   "attempts": 3,
   "score": 0,
   "reasons": [
-    "الجزء مطلوب بالعربي والمخرج مش عربي.",
-    "اختبارات الكود فشلت:     ^^^^^^^^^^^^^^^^^^ /   File \"/tmp/tmp59n9rd_y/part.py\", line 61, in <module> /     import main / ModuleNotFoundError: No module named 'main'"
+    "اختبارات الكود فشلت:   File \"/tmp/tmpx3ven4d1/test_part.py\", line 18, in test_main_cli /     assert result.returncode == 0 /            ^^^^^^^^^^^^^^^^^^^^^^ / AssertionError"
   ],
   "kind": "code",
-  "updated_at": "2026-12-29T04:29:46+00:00"
+  "updated_at": "2026-12-29T05:11:51+00:00"
 }

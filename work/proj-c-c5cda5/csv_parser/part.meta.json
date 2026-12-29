@@ -1,11 +1,9 @@
 {
-  "seat": "devops",
-  "verdict": "rejected",
-  "attempts": 3,
-  "score": 0,
-  "reasons": [
-    "الجزء مطلوب بالعربي والمخرج مش عربي."
-  ],
+  "seat": "android",
+  "verdict": "approved",
+  "attempts": 1,
+  "score": 10,
+  "reasons": [],
   "kind": "code",
-  "updated_at": "2026-12-29T04:29:46+00:00"
+  "updated_at": "2026-12-29T05:11:51+00:00"
 }
