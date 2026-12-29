@@ -7,11 +7,11 @@
       "created_at": "2026-12-29T00:25:21+00:00",
       "parts": {
         "part_1": {
-          "title": "ملف التشغيل الرئيسي سطر الأوامر",
-          "agent": "devops",
+          "title": "وحدة معالجة ملفات الـ CSV وقراءة البيانات",
+          "agent": "android",
           "dept": "engineering",
           "kind": "code",
-          "status": "rejected",
+          "status": "approved",
           "files": {
             "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
             "part.spec.json": "مواصفة الجزء: معايير القبول والنوع واللغة",
@@ -19,11 +19,11 @@
             "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
           },
           "test": "proj-c-c5cda5/part_1/test_part.py",
-          "updated_at": "2026-12-29T05:14:48+00:00"
+          "updated_at": "2026-12-29T06:08:07+00:00"
         },
         "part_2": {
-          "title": "وحدة معالجة ملفات الـ CSV",
-          "agent": "frontend",
+          "title": "وحدة توليد وتنسيق بوستات تليجرام",
+          "agent": "backend",
           "dept": "engineering",
           "kind": "code",
           "status": "approved",
@@ -34,7 +34,7 @@
             "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
           },
           "test": "proj-c-c5cda5/part_2/test_part.py",
-          "updated_at": "2026-12-29T05:14:48+00:00"
+          "updated_at": "2026-12-29T06:08:07+00:00"
         },
         "part_csv_parser": {
           "title": "وحدة قراءة ومعالجة ملفات الـ CSV",
@@ -202,11 +202,11 @@
           "updated_at": "2026-12-29T02:14:15+00:00"
         },
         "part_3": {
-          "title": "وحدة توليد وتنسيق بوستات تليجرام",
-          "agent": "backend",
+          "title": "شاشة رفع الملف واختيار الـ CSV",
+          "agent": "frontend",
           "dept": "engineering",
           "kind": "code",
-          "status": "rejected",
+          "status": "approved",
           "files": {
             "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
             "part.spec.json": "مواصفة الجزء: معايير القبول والنوع واللغة",
@@ -214,7 +214,7 @@
             "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
           },
           "test": "proj-c-c5cda5/part_3/test_part.py",
-          "updated_at": "2026-12-29T05:14:48+00:00"
+          "updated_at": "2026-12-29T06:08:07+00:00"
         },
         "part_1_csv_parser": {
           "title": "وحدة قراءة ومعالجة ملفات الـ CSV",
@@ -367,11 +367,11 @@
           "updated_at": "2026-12-29T04:29:46+00:00"
         },
         "part_4": {
-          "title": "اختبارات الوحدة للتطبيق",
-          "agent": "cyber",
-          "dept": "qa",
+          "title": "شاشة مراجعة المنشورات والتعديل",
+          "agent": "mobile",
+          "dept": "engineering",
           "kind": "code",
-          "status": "rejected",
+          "status": "approved",
           "files": {
             "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
             "part.spec.json": "مواصفة الجزء: معايير القبول والنوع واللغة",
@@ -379,7 +379,7 @@
             "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
           },
           "test": "proj-c-c5cda5/part_4/test_part.py",
-          "updated_at": "2026-12-29T05:14:48+00:00"
+          "updated_at": "2026-12-29T06:08:07+00:00"
         },
         "csv_processor": {
           "title": "وحدة معالجة ملفات CSV",
@@ -425,6 +425,21 @@
           },
           "test": "proj-c-c5cda5/review_interface/test_part.py",
           "updated_at": "2026-12-29T05:52:41+00:00"
+        },
+        "part_5": {
+          "title": "الملف الرئيسي لتشغيل البرنامج من سطر الأوامر main.py",
+          "agent": "software_eng",
+          "dept": "engineering",
+          "kind": "code",
+          "status": "approved",
+          "files": {
+            "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
+            "part.spec.json": "مواصفة الجزء: معايير القبول والنوع واللغة",
+            "part.meta.json": "حالة الجزء: مين عمله، المحاولات، نتيجة المراجعة",
+            "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
+          },
+          "test": "proj-c-c5cda5/part_5/test_part.py",
+          "updated_at": "2026-12-29T06:08:07+00:00"
         }
       },
       "design": {
@@ -510,5 +525,5 @@
       }
     }
   },
-  "updated_at": "2026-12-29T05:52:41+00:00"
+  "updated_at": "2026-12-29T06:08:07+00:00"
 }

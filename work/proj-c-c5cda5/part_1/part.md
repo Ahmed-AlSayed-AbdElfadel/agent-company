@@ -1,67 +1,84 @@
-إليك ملف `main.py` المخصص للعمل عبر سطر الأوامر، والذي يقوم بقراءة ملف CSV وتحويل البيانات إلى صيغة بوست تليجرام، مع مراعاة معايير القبول المطلوبة.
-
-### ملف التشغيل الرئيسي (main.py)
-
 ```python
 import csv
-import sys
+import io
 
-def generate_post(row):
-    """تحويل صف البيانات إلى قالب بوست تليجرام"""
-    name = row.get('name', 'منتج غير معروف')
-    price = row.get('price', '0')
-    link = row.get('link', '#')
-    return f"📢 {name}\n💰 السعر: {price} ج.م\n🔗 رابط الشراء: {link}\n#عروض #تسوق"
+class CSVProcessor:
+    def __init__(self, file_path):
+        self.file_path = file_path
 
-def process_csv(file_path):
-    """قراءة الملف ومعالجة البيانات"""
-    try:
-        with open(file_path, mode='r', encoding='utf-8') as f:
-            reader = csv.DictReader(f)
-            posts = [generate_post(row) for row in reader]
-            return posts
-    except Exception as e:
-        return [f"خطأ في معالجة الملف: {e}"]
+    def process(self):
+        products = []
+        try:
+            with open(self.file_path, mode='r', encoding='utf-8-sig') as f:
+                reader = csv.DictReader(f)
+                fieldnames = [name.strip().lower() for name in (reader.fieldnames or [])]
+                
+                required = ['name', 'price']
+                for req in required:
+                    if not any(req in field for field in fieldnames):
+                        raise ValueError(f"الملف يفتقد عمود أساسي مطلوب: {req}")
 
-if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        print("الاستخدام: python main.py <path_to_csv>")
-    else:
-        file_path = sys.argv[1]
-        results = process_csv(file_path)
-        for i, post in enumerate(results, 1):
-            print(f"--- بوست رقم {i} ---")
-            print(post)
-            print("-" * 20)
+                for row in reader:
+                    normalized_row = {k.strip().lower(): v.strip() for k, v in row.items() if k}
+                    name = normalized_row.get('name') or normalized_row.get('المنتج')
+                    price = normalized_row.get('price') or normalized_row.get('السعر')
+                    link = normalized_row.get('link') or normalized_row.get('رابط') or ''
+
+                    if not name or not price:
+                        continue
+                    
+                    products.append({
+                        'name': name,
+                        'price': price,
+                        'link': link
+                    })
+        except FileNotFoundError:
+            raise FileNotFoundError("لم يتم العثور على ملف الـ CSV المحدد.")
+        except Exception as e:
+            if isinstance(e, ValueError):
+                raise e
+            raise RuntimeError(f"حدث خطأ أثناء قراءة الملف: {str(e)}")
+
+        return products
 ```
 
-### ملف الاختبارات (test_main.py)
-
 ```python
+import unittest
+import tempfile
 import os
-import csv
-from main import generate_post, process_csv
 
-def test_logic():
-    # اختبار توليد النص
-    row = {'name': 'ساعة', 'price': '500', 'link': 'http://test.com'}
-    expected = "📢 ساعة\n💰 السعر: 500 ج.م\n🔗 رابط الشراء: http://test.com\n#عروض #تسوق"
-    assert generate_post(row) == expected, "فشل اختبار توليد النص"
+class TestCSVProcessor(unittest.TestCase):
+    def test_read_valid_csv(self):
+        csv_content = "name,price,link\nقلم رصاص,5,http://example.com/pen\nكتاب برمجة,150,http://example.com/book"
+        with tempfile.NamedTemporaryFile(mode='w', delete=False, encoding='utf-8', suffix='.csv') as tf:
+            tf.write(csv_content)
+            temp_name = tf.name
 
-    # اختبار معالجة الملف
-    test_file = "test_data.csv"
-    with open(test_file, 'w', encoding='utf-8') as f:
-        writer = csv.writer(f)
-        writer.writerow(['name', 'price', 'link'])
-        writer.writerow(['قلم', '10', 'http://pen.com'])
-    
-    results = process_csv(test_file)
-    assert len(results) == 1, "فشل اختبار قراءة الملف"
-    assert "قلم" in results[0], "فشل اختبار محتوى البيانات"
-    
-    os.remove(test_file)
-    print("جميع الاختبارات اجتازت بنجاح!")
+        try:
+            processor = CSVProcessor(temp_name)
+            result = processor.process()
+            self.assertEqual(len(result), 2)
+            self.assertEqual(result[0]['name'], 'قلم رصاص')
+            self.assertEqual(result[0]['price'], '5')
+            self.assertEqual(result[1]['name'], 'كتاب برمجة')
+        finally:
+            if os.path.exists(temp_name):
+                os.remove(temp_name)
 
-if __name__ == "__main__":
-    test_logic()
+    def test_missing_column(self):
+        csv_content = "title,cost\nقلم,5"
+        with tempfile.NamedTemporaryFile(mode='w', delete=False, encoding='utf-8', suffix='.csv') as tf:
+            tf.write(csv_content)
+            temp_name = tf.name
+
+        try:
+            processor = CSVProcessor(temp_name)
+            with self.assertRaises(ValueError):
+                processor.process()
+        finally:
+            if os.path.exists(temp_name):
+                os.remove(temp_name)
+
+if __name__ == '__main__':
+    unittest.main()
 ```

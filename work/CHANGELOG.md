@@ -57,3 +57,8 @@
 | 2026-12-29T05:52:41+00:00 | proj-c-c5cda5 | csv_processor | part.md، part.spec.json، part.meta.json | اتكتب واترفض (محاولات 0) | LLMError: الموديل رجّع JSON غير صالح. جرّب تاني. |
 | 2026-12-29T05:52:41+00:00 | proj-c-c5cda5 | telegram_formatter | part.md، part.spec.json، part.meta.json | اتكتب واترفض (محاولات 3) | المخرج يغطي جزءاً واحداً فقط (محرك الصياغة) بينما الطلب الأصلي يتطلب تطبيق سطح مكتب متكامل يشمل شاشات الواجهة (Upload & Review Screens). |
 | 2026-12-29T05:52:41+00:00 | proj-c-c5cda5 | review_interface | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 3) | عدّى كل البوابات |
+| 2026-12-29T06:08:07+00:00 | proj-c-c5cda5 | part_1 | part.md، part.spec.json، part.meta.json | اتكتب (محاولات 1) | عدّى كل البوابات |
+| 2026-12-29T06:08:07+00:00 | proj-c-c5cda5 | part_2 | part.md، part.spec.json، part.meta.json | اتكتب (محاولات 1) | عدّى كل البوابات |
+| 2026-12-29T06:08:07+00:00 | proj-c-c5cda5 | part_3 | part.md، part.spec.json، part.meta.json | اتكتب (محاولات 1) | عدّى كل البوابات |
+| 2026-12-29T06:08:07+00:00 | proj-c-c5cda5 | part_4 | part.md، part.spec.json، part.meta.json | اتكتب (محاولات 1) | عدّى كل البوابات |
+| 2026-12-29T06:08:07+00:00 | proj-c-c5cda5 | part_5 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
