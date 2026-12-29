@@ -432,6 +432,16 @@ class Assembly(unittest.TestCase):
         self.assertTrue(any(i.code == "assembly_hidden" for i in issues))
 
 
+class TruncatedCode(unittest.TestCase):
+    def test_unclosed_code_block_is_named_as_truncation(self):
+        part = {"kind": "code", "lang": "python"}
+        text = "## كود\n```python\nimport csv\nclass App:\n    pass\n" + "x = 1\n" * 50
+        issues = gate.check_code(part, text)
+        self.assertTrue(issues)
+        self.assertEqual(issues[0].code, "code_truncated")
+        self.assertIn("مقطوع", issues[0].message)
+
+
 class RenderStates(unittest.TestCase):
     """كل حالة لازم تطلع شاشة مختلفة، والنص يطلع عربي مش مواصفة."""
 
