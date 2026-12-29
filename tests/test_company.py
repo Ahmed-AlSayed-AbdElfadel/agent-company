@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from company import gate  # noqa: E402
+from company import render as render_mod  # noqa: E402
 from company.db import DB  # noqa: E402
 from company.pipeline import Company  # noqa: E402
 from company.state import StateStore  # noqa: E402
@@ -429,6 +430,36 @@ class Assembly(unittest.TestCase):
         text = "# تسليم\n\n## جدول\nمحتوى كافٍ جدًا" + "ا" * 400 + "\n\n## نقاط\nمحتوى"
         issues = gate.blocking(gate.check_assembly(parts, text))
         self.assertTrue(any(i.code == "assembly_hidden" for i in issues))
+
+
+class RenderStates(unittest.TestCase):
+    """كل حالة لازم تطلع شاشة مختلفة، والنص يطلع عربي مش مواصفة."""
+
+    SCREEN = {"name": "شاشة رفع الملف (Upload Screen)",
+              "purpose": "استقبال الملف (Import)",
+              "states": ["عادي", "فاضي", "خطأ", "نجاح"],
+              "elements": ["منطقة سحب وإفلات الملف (Drop Zone)",
+                           "شريط تقدم (Progress Bar)",
+                           "رسالة خطأ عند اختيار صيغة خاطئة",
+                           "رسالة نجاح عند اكتمال الرفع"]}
+
+    def test_english_spec_words_do_not_reach_the_screen(self):
+        html = render_mod.screen_html(self.SCREEN, "عادي", ["شاشة رفع الملف (Upload Screen)"],
+                                      "برنامج")
+        self.assertNotIn("Upload Screen", html)
+        self.assertNotIn("Drop Zone", html)
+        self.assertNotIn("Progress Bar", html)
+
+    def test_each_state_shows_only_its_own_message(self):
+        normal = render_mod.screen_html(self.SCREEN, "عادي", [], "برنامج")
+        error = render_mod.screen_html(self.SCREEN, "خطأ", [], "برنامج")
+        success = render_mod.screen_html(self.SCREEN, "نجاح", [], "برنامج")
+        self.assertNotEqual(normal, error)
+        self.assertNotIn("alert ok", normal)
+        self.assertNotIn("alert err", normal)
+        self.assertIn("alert err", error)
+        self.assertNotIn("alert ok", error)
+        self.assertIn("alert ok", success)
 
 
 class Workspace(unittest.TestCase):
