@@ -53,3 +53,7 @@
 | 2026-12-29T05:36:37+00:00 | proj-c-c5cda5 | csv_processor | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
 | 2026-12-29T05:36:37+00:00 | proj-c-c5cda5 | telegram_formatter | part.md، part.spec.json، part.meta.json | اتكتب واترفض (محاولات 3) | The provided code is commented out in the main execution block, making it non-functional upon running. |
 | 2026-12-29T05:36:37+00:00 | proj-c-c5cda5 | ui_logic | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب واترفض (محاولات 0) | LLMError: الموديل رجّع JSON غير صالح. جرّب تاني. |
+| 2026-12-29T05:52:41+00:00 | proj-c-c5cda5 | main_cli | part.md، part.spec.json، part.meta.json | اتكتب واترفض (محاولات 3) | المعيار اللي فشل: يجب أن يستدعي دالة معالجة البيانات ثم دالة العرض |
+| 2026-12-29T05:52:41+00:00 | proj-c-c5cda5 | csv_processor | part.md، part.spec.json، part.meta.json | اتكتب واترفض (محاولات 0) | LLMError: الموديل رجّع JSON غير صالح. جرّب تاني. |
+| 2026-12-29T05:52:41+00:00 | proj-c-c5cda5 | telegram_formatter | part.md، part.spec.json، part.meta.json | اتكتب واترفض (محاولات 3) | المخرج يغطي جزءاً واحداً فقط (محرك الصياغة) بينما الطلب الأصلي يتطلب تطبيق سطح مكتب متكامل يشمل شاشات الواجهة (Upload & Review Screens). |
+| 2026-12-29T05:52:41+00:00 | proj-c-c5cda5 | review_interface | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 3) | عدّى كل البوابات |

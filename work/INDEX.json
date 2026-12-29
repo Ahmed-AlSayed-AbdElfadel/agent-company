@@ -322,22 +322,7 @@
           "updated_at": "2026-12-29T03:46:16+00:00"
         },
         "main_cli": {
-          "title": "نقطة الدخول والتحكم (CLI)",
-          "agent": "software_eng",
-          "dept": "engineering",
-          "kind": "code",
-          "status": "rejected",
-          "files": {
-            "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
-            "part.spec.json": "مواصفة الجزء: معايير القبول والنوع واللغة",
-            "part.meta.json": "حالة الجزء: مين عمله، المحاولات، نتيجة المراجعة",
-            "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
-          },
-          "test": "proj-c-c5cda5/main_cli/test_part.py",
-          "updated_at": "2026-12-29T05:36:37+00:00"
-        },
-        "telegram_formatter": {
-          "title": "محول البيانات لمنشورات تليجرام",
+          "title": "نقطة الدخول الرئيسية",
           "agent": "android",
           "dept": "engineering",
           "kind": "code",
@@ -348,8 +333,23 @@
             "part.meta.json": "حالة الجزء: مين عمله، المحاولات، نتيجة المراجعة",
             "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
           },
+          "test": "proj-c-c5cda5/main_cli/test_part.py",
+          "updated_at": "2026-12-29T05:52:41+00:00"
+        },
+        "telegram_formatter": {
+          "title": "محرك صياغة منشورات تليجرام",
+          "agent": "windows",
+          "dept": "engineering",
+          "kind": "code",
+          "status": "rejected",
+          "files": {
+            "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
+            "part.spec.json": "مواصفة الجزء: معايير القبول والنوع واللغة",
+            "part.meta.json": "حالة الجزء: مين عمله، المحاولات، نتيجة المراجعة",
+            "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
+          },
           "test": "proj-c-c5cda5/telegram_formatter/test_part.py",
-          "updated_at": "2026-12-29T05:36:37+00:00"
+          "updated_at": "2026-12-29T05:52:41+00:00"
         },
         "review_logic": {
           "title": "وحدة منطق المراجعة والتعديل",
@@ -383,10 +383,10 @@
         },
         "csv_processor": {
           "title": "وحدة معالجة ملفات CSV",
-          "agent": "app_eng",
+          "agent": null,
           "dept": "engineering",
           "kind": "code",
-          "status": "approved",
+          "status": "rejected",
           "files": {
             "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
             "part.spec.json": "مواصفة الجزء: معايير القبول والنوع واللغة",
@@ -394,7 +394,7 @@
             "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
           },
           "test": "proj-c-c5cda5/csv_processor/test_part.py",
-          "updated_at": "2026-12-29T05:36:37+00:00"
+          "updated_at": "2026-12-29T05:52:41+00:00"
         },
         "ui_logic": {
           "title": "منطق واجهة المستخدم",
@@ -410,6 +410,21 @@
           },
           "test": "proj-c-c5cda5/ui_logic/test_part.py",
           "updated_at": "2026-12-29T05:36:37+00:00"
+        },
+        "review_interface": {
+          "title": "واجهة مراجعة المنشورات",
+          "agent": "software_eng",
+          "dept": "engineering",
+          "kind": "code",
+          "status": "approved",
+          "files": {
+            "part.md": "التسليم نفسه — المحتوى اللي بيتقرا",
+            "part.spec.json": "مواصفة الجزء: معايير القبول والنوع واللغة",
+            "part.meta.json": "حالة الجزء: مين عمله، المحاولات، نتيجة المراجعة",
+            "test_part.py": "اختبار صغير للجزء ده لوحده — بيرجع 0 لو عدّى"
+          },
+          "test": "proj-c-c5cda5/review_interface/test_part.py",
+          "updated_at": "2026-12-29T05:52:41+00:00"
         }
       },
       "design": {
@@ -495,5 +510,5 @@
       }
     }
   },
-  "updated_at": "2026-12-29T05:36:37+00:00"
+  "updated_at": "2026-12-29T05:52:41+00:00"
 }
