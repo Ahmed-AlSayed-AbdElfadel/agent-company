@@ -442,6 +442,28 @@ class TruncatedCode(unittest.TestCase):
         self.assertIn("مقطوع", issues[0].message)
 
 
+class GuiHeadless(unittest.TestCase):
+    """كود الواجهة لازم يتفحص من غير شاشة (ستَب tkinter)."""
+
+    def test_gui_code_with_tests_passes_headless(self):
+        code = (
+            "```python\nimport tkinter as tk\nfrom tkinter import ttk\n\n"
+            "class App(tk.Tk):\n"
+            "    def __init__(self):\n"
+            "        super().__init__()\n"
+            "        self.var = tk.StringVar(value=\"hi\")\n"
+            "        ttk.Button(self, text=\"ok\", command=self.run).pack()\n"
+            "    def run(self):\n"
+            "        self.var.set(\"done\")\n"
+            "        return self.var.get()\n\n"
+            "def add(a, b):\n    return a + b\n```\n"
+            "```python\nimport unittest\n\nclass T(unittest.TestCase):\n"
+            "    def test_add(self):\n        self.assertEqual(add(2, 3), 5)\n"
+            "    def test_app(self):\n        self.assertTrue(App().run() is not None)\n```\n")
+        issues = gate.check_code({"kind": "code", "lang": "python", "run_tests": True}, code)
+        self.assertEqual([i.code for i in issues], [])
+
+
 class GuiAtImport(unittest.TestCase):
     def test_module_level_tk_is_rejected_with_a_clear_reason(self):
         code = "```python\nimport tkinter as tk\nroot = tk.Tk()\nroot.mainloop()\n```\n"
