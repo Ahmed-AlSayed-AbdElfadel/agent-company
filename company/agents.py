@@ -198,6 +198,19 @@ def work(llm, seat: dict, part: dict, request: str, attempt: int = 1,
             "summary": f"{part.get('title')} (محاولة {attempt})", "usage": out}
 
 
+def continue_code(llm, part: dict, so_far: str, tail: int = 1200) -> dict:
+    """الكود اتقطع: نطلب باقيه من غير ما يعيد اللي كتبه."""
+    prompt = (
+        "الكود ده اتقطع في النص وأنت بتكتبه. اكتب باقي الكود بس — من آخر سطر، "
+        "من غير أي إعادة لللي فات، ومن غير شرح. لازم تقفل كل الدوال وتخلي الملف يشتغل.\n\n"
+        f"الجزء: {part.get('title')}\n\nآخر اللي اتكتب:\n{so_far[-tail:]}")
+    out = llm.complete("writer", _seat_persona({"id": "writer", "name": "كاتب الكود"})
+                       + "انت بتكمل كود بايثون مقطوع. ردّك كود بس، من غير ``` ولا شرح.\n",
+                       prompt, dry_fn=lambda: "", temperature=0.3, max_output_tokens=3000)
+    return {"data": {"text": out["text"].strip()}, "raw": out["text"],
+            "summary": f"تكملة كود {part.get('title')}", "usage": out}
+
+
 # ================================================================ التقييم
 
 GRADE_SCHEMA = {
