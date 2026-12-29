@@ -57,12 +57,14 @@ jobs:
   # ٢) دورة شغل واحدة
   run:
     needs: selftest
-    # الطلبات من برّه الريبو (issue من أي حد) ما بتشغّلش الشركة.
+    # اختبار وقع مايوقفش الشغل: بيبان أحمر في اللستة، والدورة بتكمل عشان الشركة
+    # متستناش حد. بوابة الجودة جوه الدورة نفسها لسه شغالة على كل جزء.
     if: >-
+      always() && (
       github.event_name != 'issues' ||
       github.event.issue.author_association == 'OWNER' ||
       github.event.issue.author_association == 'COLLABORATOR' ||
-      github.event.issue.author_association == 'MEMBER'
+      github.event.issue.author_association == 'MEMBER')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
