@@ -374,8 +374,14 @@ def _gemini_get(url: str, timeout: int = 30) -> dict:
         return {"error": {"code": 0, "message": str(exc)[:300]}}
 
 
-def _gemini_call(model: str, key: str, prompt: str = "اكتب: تم") -> dict:
-    body = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
+def _gemini_call(model: str, key: str, prompt: str = "اكتب: تم",
+                 schema: dict | None = None) -> dict:
+    payload: dict = {"contents": [{"parts": [{"text": prompt}]}]}
+    if schema:
+        # نفس اللي الشركة بتبعته فعلًا: JSON منظم بـschema
+        payload["generationConfig"] = {"responseMimeType": "application/json",
+                                       "responseSchema": schema}
+    body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
     request = urllib.request.Request(
         f"{GEMINI_MODELS_URL}/{model}:generateContent",
         data=body, method="POST",
@@ -448,13 +454,27 @@ def probe_models(cfg) -> dict:
             if res.get("ok") or res.get("http") not in (404, 400):
                 break
 
+    # هل الفايز بيعرف يرد بـJSON منظم زي اللي الشركة محتاجاه؟
+    structured: dict = {}
+    if probes:
+        winner_name = next((n for n, r in probes.items() if r.get("ok")), "")
+        if winner_name:
+            structured[winner_name] = _gemini_call(
+                winner_name, cfg.api_key,
+                prompt="رجّع JSON فيه حقلين: ok بقيمة true، وnote بقيمة تم",
+                schema={"type": "object",
+                        "properties": {"ok": {"type": "boolean"},
+                                       "note": {"type": "string"}},
+                        "required": ["ok", "note"]})
+
     working = [n for n, r in probes.items() if r.get("ok")]
     result = {"at": now_iso(), "count": len(names), "models": names,
-              "probes": probes, "media": media,
+              "probes": probes, "media": media, "structured": structured,
               "winner": working[0] if working else "",
               "list_error": (listing.get("error") or {}).get("message")}
     write_json(BASE / "work" / "models.json", result)
     return {"count": len(names), "winner": result["winner"], "media": media,
+            "structured": structured,
             "working": working,
             "rejected": {n: (r.get("http") or r.get("skipped") or r.get("error"))
                          for n, r in probes.items() if not r.get("ok")}}
@@ -533,7 +553,8 @@ def _main() -> int:
     fresh = False
     try:
         old = json.loads(models_file.read_text(encoding="utf-8"))
-        fresh = str(old.get("at", ""))[:10] == now_iso()[:10]
+        fresh = (str(old.get("at", ""))[:10] == now_iso()[:10]
+                 and "structured" in old)
     except (OSError, ValueError):
         fresh = False
     if cfg.api_key and not fresh:
