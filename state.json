@@ -6,10 +6,10 @@
     "mode": "live",
     "model": "gemini-3.5-flash-lite",
     "created_at": "2026-12-27T23:53:25+02:00",
-    "updated_at": "2026-12-29T08:18:41+00:00",
+    "updated_at": "2026-12-29T08:22:17+00:00",
     "usage": {
       "date": "2026-12-29",
-      "runs": 33
+      "runs": 34
     },
     "last_skip": {
       "at": "2026-12-29T04:25:27+00:00",
@@ -59,10 +59,10 @@
     }
   ],
   "totals": {
-    "tasks_done": 30,
+    "tasks_done": 31,
     "tasks_failed": 6,
     "running": false,
-    "tokens_today": 0
+    "tokens_today": 9958
   },
   "seats": [
     {
@@ -123,11 +123,11 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 49690,
-      "last_summary": "وقف: الموديل رجّع JSON غير صالح. جرّب تاني.",
-      "updated_at": "2026-12-29T08:18:41+00:00",
-      "tokens_today": 0,
-      "model": "gemini-3-flash-preview"
+      "tokens": 51371,
+      "last_summary": "خطة 4 أجزاء: البحث في جيت هب عن مشاريع مفتوحة المصدر شبيهة بنشاط الشركة (وكيل أمن، وكيل تصميم واجهات، بوابة تصريح) لاستخراج أفكار ومقتطفات كود مفيدة.",
+      "updated_at": "2026-12-29T08:22:17+00:00",
+      "tokens_today": 1681,
+      "model": "gemini-3.5-flash-lite"
     },
     {
       "id": "product",
@@ -141,7 +141,7 @@
       "task": "",
       "tokens": 469,
       "last_summary": "مراجعة 2026-12-27: نقلل توكن المراجعة نفسها",
-      "updated_at": "2026-12-29T08:18:41+00:00",
+      "updated_at": "2026-12-29T08:22:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -157,7 +157,7 @@
       "task": "",
       "tokens": 2288,
       "last_summary": "هيكلة الواجهة الرئيسية HTML: اتقبل",
-      "updated_at": "2026-12-29T08:18:41+00:00",
+      "updated_at": "2026-12-29T08:22:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -171,10 +171,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 4307,
-      "last_summary": "وقف: سقف gemini-3.5-flash-lite اليومي خلص. الشركة هتشتغل تاني بكرة.",
-      "updated_at": "2026-12-29T08:18:41+00:00",
-      "tokens_today": 0,
+      "tokens": 5255,
+      "last_summary": "مستودعات واجهات المستخدم: اتقبل",
+      "updated_at": "2026-12-29T08:22:17+00:00",
+      "tokens_today": 948,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -189,7 +189,7 @@
       "task": "",
       "tokens": 693,
       "last_summary": "تصميم شاشة مراجعة وتعديل البوستات: اتقبل",
-      "updated_at": "2026-12-29T08:18:41+00:00",
+      "updated_at": "2026-12-29T08:22:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -205,7 +205,7 @@
       "task": "",
       "tokens": 2334,
       "last_summary": "تنسيق الواجهة CSS: اتقبل",
-      "updated_at": "2026-12-29T08:18:41+00:00",
+      "updated_at": "2026-12-29T08:22:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -221,7 +221,7 @@
       "task": "",
       "tokens": 67095,
       "last_summary": "مولد نصوص تليجرام: اتقبل",
-      "updated_at": "2026-12-29T08:18:41+00:00",
+      "updated_at": "2026-12-29T08:22:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -237,7 +237,7 @@
       "task": "",
       "tokens": 31700,
       "last_summary": "شاشة رفع الملف واختيار الـ CSV: اتقبل",
-      "updated_at": "2026-12-29T08:18:41+00:00",
+      "updated_at": "2026-12-29T08:22:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -253,7 +253,7 @@
       "task": "",
       "tokens": 10426,
       "last_summary": "شاشة مراجعة المنشورات والتعديل: اتقبل",
-      "updated_at": "2026-12-29T08:18:41+00:00",
+      "updated_at": "2026-12-29T08:22:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -267,10 +267,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 65039,
-      "last_summary": "ملف التشغيل الرئيسي سطر الأوامر: اترفض",
-      "updated_at": "2026-12-29T08:18:41+00:00",
-      "tokens_today": 0,
+      "tokens": 65929,
+      "last_summary": "استراتيجية وكيل الأمن للمشاريع المفتوحة (محاولة 1)",
+      "updated_at": "2026-12-29T08:22:17+00:00",
+      "tokens_today": 890,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -285,7 +285,7 @@
       "task": "",
       "tokens": 28397,
       "last_summary": "نقطة الدخول الرئيسية: اتقبل",
-      "updated_at": "2026-12-29T08:18:41+00:00",
+      "updated_at": "2026-12-29T08:22:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -299,10 +299,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 101170,
-      "last_summary": "2/3 معيار",
-      "updated_at": "2026-12-29T08:18:41+00:00",
-      "tokens_today": 0,
+      "tokens": 102094,
+      "last_summary": "3/3 معيار",
+      "updated_at": "2026-12-29T08:22:17+00:00",
+      "tokens_today": 924,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -315,11 +315,11 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 141020,
-      "last_summary": "reject — 5/10",
-      "updated_at": "2026-12-29T08:18:41+00:00",
-      "tokens_today": 0,
-      "model": "gemini-3-flash-preview"
+      "tokens": 143018,
+      "last_summary": "approve — 9/10",
+      "updated_at": "2026-12-29T08:22:17+00:00",
+      "tokens_today": 1998,
+      "model": "gemini-3.5-flash-lite"
     },
     {
       "id": "qa_tester",
@@ -331,10 +331,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 8355,
-      "last_summary": "3/3 معيار",
-      "updated_at": "2026-12-29T08:18:41+00:00",
-      "tokens_today": 0,
+      "tokens": 8950,
+      "last_summary": "وقف: الموديل رجّع JSON غير صالح. جرّب تاني.",
+      "updated_at": "2026-12-29T08:22:17+00:00",
+      "tokens_today": 595,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -349,7 +349,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T08:18:41+00:00",
+      "updated_at": "2026-12-29T08:22:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -365,7 +365,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T08:18:41+00:00",
+      "updated_at": "2026-12-29T08:22:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -379,10 +379,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 11434,
+      "tokens": 11883,
       "last_summary": "ملخص",
-      "updated_at": "2026-12-29T08:18:41+00:00",
-      "tokens_today": 0,
+      "updated_at": "2026-12-29T08:22:17+00:00",
+      "tokens_today": 449,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -397,7 +397,7 @@
       "task": "",
       "tokens": 2080,
       "last_summary": "دليل الاستخدام: اتقبل",
-      "updated_at": "2026-12-29T08:18:41+00:00",
+      "updated_at": "2026-12-29T08:22:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -413,7 +413,7 @@
       "task": "",
       "tokens": 2175,
       "last_summary": "مواصفات الأداة (محاولة 1)",
-      "updated_at": "2026-12-29T08:18:41+00:00",
+      "updated_at": "2026-12-29T08:22:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -429,7 +429,7 @@
       "task": "",
       "tokens": 1272,
       "last_summary": "محلل نمو: لخّص نفس الطلب في نقاط قصيرة قابلة للتنفيذ: اقترح ٣ مهام أول",
-      "updated_at": "2026-12-29T08:18:41+00:00",
+      "updated_at": "2026-12-29T08:22:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -445,7 +445,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T08:18:41+00:00",
+      "updated_at": "2026-12-29T08:22:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -461,7 +461,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T08:18:41+00:00",
+      "updated_at": "2026-12-29T08:22:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -477,7 +477,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T08:18:41+00:00",
+      "updated_at": "2026-12-29T08:22:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -493,7 +493,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T08:18:41+00:00",
+      "updated_at": "2026-12-29T08:22:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -509,7 +509,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T08:18:41+00:00",
+      "updated_at": "2026-12-29T08:22:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -525,7 +525,7 @@
       "task": "",
       "tokens": 3823,
       "last_summary": "مواصفة الأداة (محاولة 2)",
-      "updated_at": "2026-12-29T08:18:41+00:00",
+      "updated_at": "2026-12-29T08:22:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -541,7 +541,7 @@
       "task": "",
       "tokens": 861,
       "last_summary": "اقترح 3 حاجات (معتمد للمراجعة)",
-      "updated_at": "2026-12-29T08:18:41+00:00",
+      "updated_at": "2026-12-29T08:22:17+00:00",
       "tokens_today": 0,
       "model": "gemma-4-26b-a4b-it"
     },
@@ -557,7 +557,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-29T08:18:41+00:00",
+      "updated_at": "2026-12-29T08:22:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -571,10 +571,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 48314,
-      "last_summary": "ملف التشغيل الرئيسي من سطر الأوامر: اترفض",
-      "updated_at": "2026-12-29T08:18:41+00:00",
-      "tokens_today": 0,
+      "tokens": 49593,
+      "last_summary": "أداة فحص الصلاحيات الأساسية (محاولة 1)",
+      "updated_at": "2026-12-29T08:22:17+00:00",
+      "tokens_today": 1279,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -587,10 +587,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 41910,
-      "last_summary": "معالج ملفات CSV (محاولة 2)",
-      "updated_at": "2026-12-29T08:18:41+00:00",
-      "tokens_today": 0,
+      "tokens": 43104,
+      "last_summary": "ملف التشغيل الرئيسي للبحث والتحليل: اتقبل",
+      "updated_at": "2026-12-29T08:22:17+00:00",
+      "tokens_today": 1194,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -605,7 +605,7 @@
       "task": "",
       "tokens": 45406,
       "last_summary": "منطق التشغيل والتفاعل JS: اتقبل",
-      "updated_at": "2026-12-29T08:18:41+00:00",
+      "updated_at": "2026-12-29T08:22:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -621,7 +621,7 @@
       "task": "",
       "tokens": 19796,
       "last_summary": "محرك صياغة منشورات تليجرام: اترفض",
-      "updated_at": "2026-12-29T08:18:41+00:00",
+      "updated_at": "2026-12-29T08:22:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -637,7 +637,7 @@
       "task": "",
       "tokens": 14903,
       "last_summary": "اختبارات الوحدة للتطبيق: اترفض",
-      "updated_at": "2026-12-29T08:18:41+00:00",
+      "updated_at": "2026-12-29T08:22:17+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     }
@@ -774,6 +774,34 @@
     }
   ],
   "handoffs": [
+    {
+      "id": "ho-6c2ddf9f57",
+      "from": "orchestrator",
+      "to": "app_eng",
+      "label": "ملف التشغيل الرئيسي للبحث والتحليل",
+      "at": "2026-12-29T08:22:14+00:00"
+    },
+    {
+      "id": "ho-0d8d7fef2b",
+      "from": "orchestrator",
+      "to": "ux",
+      "label": "مستودعات واجهات المستخدم",
+      "at": "2026-12-29T08:21:41+00:00"
+    },
+    {
+      "id": "ho-f366edd23f",
+      "from": "orchestrator",
+      "to": "software_eng",
+      "label": "أداة فحص الصلاحيات الأساسية",
+      "at": "2026-12-29T08:21:40+00:00"
+    },
+    {
+      "id": "ho-9a9efe2ea3",
+      "from": "orchestrator",
+      "to": "devops",
+      "label": "استراتيجية وكيل الأمن للمشاريع المفتوحة",
+      "at": "2026-12-29T08:21:39+00:00"
+    },
     {
       "id": "ho-c853866e07",
       "from": "orchestrator",
@@ -1025,49 +1053,59 @@
       "to": "backend",
       "label": "وحدة توليد وتنسيق بوستات تليجرام",
       "at": "2026-12-29T05:14:46+00:00"
-    },
-    {
-      "id": "ho-c5c06cf76d",
-      "from": "orchestrator",
-      "to": "backend",
-      "label": "وحدة توليد وتنسيق بوستات تليجرام",
-      "at": "2026-12-29T05:14:44+00:00"
-    },
-    {
-      "id": "ho-5d42dd1d26",
-      "from": "orchestrator",
-      "to": "frontend",
-      "label": "وحدة معالجة ملفات الـ CSV",
-      "at": "2026-12-29T05:13:43+00:00"
-    },
-    {
-      "id": "ho-dd4d1658d1",
-      "from": "orchestrator",
-      "to": "devops",
-      "label": "ملف التشغيل الرئيسي سطر الأوامر",
-      "at": "2026-12-29T05:13:01+00:00"
-    },
-    {
-      "id": "ho-b7c0a8e536",
-      "from": "orchestrator",
-      "to": "cyber",
-      "label": "اختبارات الوحدة للتطبيق",
-      "at": "2026-12-29T05:12:43+00:00"
     }
   ],
   "last_run": {
-    "id": "run-20261229-081815-c4f3",
-    "request": "وكيل أمن: يفحص أي كود قبل النشر من ناحية الأسرار والصلاحيات والمدخلات.",
-    "goal": "",
-    "status": "failed",
-    "at": "2026-12-29T08:18:41+00:00",
-    "deliverable": "",
+    "id": "run-20261229-082120-49fe",
+    "request": "بحث من جيت هب: الشركة تدوّر على مشاريع مفتوحة شبه اللي بتعمله وتاخد منها أفكار أو كود مفيد.",
+    "goal": "البحث في جيت هب عن مشاريع مفتوحة المصدر شبيهة بنشاط الشركة (وكيل أمن، وكيل تصميم واجهات، بوابة تصريح) لاستخراج أفكار ومقتطفات كود مفيدة.",
+    "status": "partial",
+    "at": "2026-12-29T08:22:17+00:00",
+    "deliverable": "outputs/run-20261229-082120-49fe.md",
     "tokens": 0,
-    "error": "LLMError: الموديل رجّع JSON غير صالح. جرّب تاني.",
-    "missing": [],
-    "parts": []
+    "error": "",
+    "missing": [
+      "استراتيجية وكيل الأمن للمشاريع المفتوحة",
+      "أداة فحص الصلاحيات الأساسية",
+      "النسخ الكامل لأي مشروع تجاري مغلق المصدر.",
+      "دمج المشاريع الخارجية مباشرة في بيئة الإنتاج بدون مراجعة وكيل الأمن."
+    ],
+    "parts": [
+      {
+        "title": "استراتيجية وكيل الأمن للمشاريع المفتوحة",
+        "verdict": "rejected",
+        "score": null,
+        "attempts": 0,
+        "seat": null,
+        "kind": "list"
+      },
+      {
+        "title": "مستودعات واجهات المستخدم",
+        "verdict": "approved",
+        "score": 9,
+        "attempts": 1,
+        "seat": "ux",
+        "kind": "table"
+      },
+      {
+        "title": "أداة فحص الصلاحيات الأساسية",
+        "verdict": "rejected",
+        "score": null,
+        "attempts": 0,
+        "seat": null,
+        "kind": "code"
+      },
+      {
+        "title": "ملف التشغيل الرئيسي للبحث والتحليل",
+        "verdict": "approved",
+        "score": 9,
+        "attempts": 1,
+        "seat": "app_eng",
+        "kind": "code"
+      }
+    ]
   },
-  "server_time": "2026-12-29T08:18:41+00:00",
+  "server_time": "2026-12-29T08:22:17+00:00",
   "settings": {
     "model": "gemini-3.5-flash-lite",
     "candidates": 1,
@@ -1085,6 +1123,10 @@
   "candidates": 1,
   "recent_requests": [
     {
+      "at": "2026-12-29T08:22:17+00:00",
+      "request": "بحث من جيت هب: الشركة تدوّر على مشاريع مفتوحة شبه اللي بتعمله وتاخد منها أفكار أو كود مفيد."
+    },
+    {
       "at": "2026-12-29T08:18:41+00:00",
       "request": "وكيل أمن: يفحص أي كود قبل النشر من ناحية الأسرار والصلاحيات والمدخلات."
     },
@@ -1098,10 +1140,6 @@
     },
     {
       "at": "2026-12-29T06:30:56+00:00",
-      "request": "عايز برنامج صغير على اللاب بتاعي: أخده ملف أسعار الموردين (CSV) ويطلع لي بوستات تليجرام جاهزة لكل منتج، وأنا أراجعها قبل النشر.\n\nالمطلوب في الطلب ده دلوقتي: التصميم بس — كل شاشة وكل حالة، عشان أوافق ق"
-    },
-    {
-      "at": "2026-12-29T06:08:09+00:00",
       "request": "عايز برنامج صغير على اللاب بتاعي: أخده ملف أسعار الموردين (CSV) ويطلع لي بوستات تليجرام جاهزة لكل منتج، وأنا أراجعها قبل النشر.\n\nالمطلوب في الطلب ده دلوقتي: التصميم بس — كل شاشة وكل حالة، عشان أوافق ق"
     }
   ]

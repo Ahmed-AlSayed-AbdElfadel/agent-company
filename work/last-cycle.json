@@ -1,8 +1,8 @@
 {
-  "at": "2026-12-29T08:18:07+00:00",
+  "at": "2026-12-29T08:21:20+00:00",
   "mode": "run",
   "reason": "",
-  "code": 1,
+  "code": 0,
   "has_key": true,
   "github_token": true,
   "providers": [
@@ -16,50 +16,21 @@
     "product": "gemini-3.5-flash-lite",
     "updater": "gemma-4-26b-a4b-it"
   },
-  "models": {
-    "count": 39,
-    "winner": "gemini-3-flash-preview",
-    "media": {
-      "image:gemini-2.5-flash-image": {
-        "ok": false,
-        "http": 429,
-        "status": "RESOURCE_EXHAUSTED",
-        "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h",
-        "listed": false
-      },
-      "video:gemini-omni-1.2-flash": {
-        "ok": false,
-        "http": 429,
-        "status": "RESOURCE_EXHAUSTED",
-        "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h",
-        "listed": true
-      }
+  "model_fallbacks": [
+    {
+      "agent": "orchestrator",
+      "from": "gemini-3-flash-preview",
+      "why": "الموديل رجّع JSON غير صالح. جرّب تاني."
     },
-    "structured": {
-      "gemini-3-flash-preview": {
-        "ok": true,
-        "sample": "{\"ok\":true,\"note\":\"تم\"}"
-      }
-    },
-    "working": [
-      "gemini-3-flash-preview"
-    ],
-    "rejected": {
-      "gemini-3.8-flash": 503,
-      "gemini-3.6-flash": 503,
-      "gemini-3.1-flash-lite": "مش محتاجينه — اللي قبله رد فعلًا",
-      "gemini-4-hydrogen": "مش محتاجينه — اللي قبله رد فعلًا",
-      "gemini-helium": "مش محتاجينه — اللي قبله رد فعلًا",
-      "gemma-4-26b-a4b-it": "مش محتاجينه — اللي قبله رد فعلًا",
-      "gemma-4-31b-it": "مش محتاجينه — اللي قبله رد فعلًا",
-      "gemini-flash-latest": "مش محتاجينه — اللي قبله رد فعلًا",
-      "gemini-flash-lite-latest": "مش محتاجينه — اللي قبله رد فعلًا",
-      "gemini-pro-latest": "مش محتاجينه — اللي قبله رد فعلًا",
-      "gemini-2.5-pro": "مش محتاجينه — اللي قبله رد فعلًا",
-      "gemini-2.5-flash": "مش محتاجينه — اللي قبله رد فعلًا",
-      "gemini-2.5-flash-lite": "مش محتاجينه — اللي قبله رد فعلًا"
+    {
+      "agent": "reviewer",
+      "from": "gemini-3-flash-preview",
+      "why": "الموديل رجّع JSON غير صالح. جرّب تاني."
     }
-  },
-  "finished_at": "2026-12-29T08:18:41+00:00",
-  "budget_used": {}
+  ],
+  "finished_at": "2026-12-29T08:22:18+00:00",
+  "budget_used": {
+    "gemini-3-flash-preview!": 2,
+    "gemini-3.5-flash-lite": 10
+  }
 }

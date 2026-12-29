@@ -71,6 +71,17 @@
 | إجراءات بوابة التصميم الأول وتوثيقها | proj-project-5bb74c/part_1 | ux | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-5bb74c/part_1/test_part.py |
 | إعداد التقرير النهائي لبوابة التصميم الأول | proj-project-5bb74c/part_2 | ux | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-5bb74c/part_2/test_part.py |
 
+## proj-project-e82670 — بحث من جيت هب: الشركة تدوّر على مشاريع مفتوحة شبه اللي بتعمل
+
+الطلب: بحث من جيت هب: الشركة تدوّر على مشاريع مفتوحة شبه اللي بتعمله وتاخد منها أفكار أو كود مفيد.
+
+| الجزء | الفولدر | الوكيل | الحالة | ملفات | اختبار |
+|-------|---------|--------|--------|-------|--------|
+| استراتيجية وكيل الأمن للمشاريع المفتوحة | proj-project-e82670/part-1 | None | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-e82670/part-1/test_part.py |
+| مستودعات واجهات المستخدم | proj-project-e82670/part-2 | ux | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-e82670/part-2/test_part.py |
+| أداة فحص الصلاحيات الأساسية | proj-project-e82670/part-3 | None | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-e82670/part-3/test_part.py |
+| ملف التشغيل الرئيسي للبحث والتحليل | proj-project-e82670/part-4 | app_eng | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-e82670/part-4/test_part.py |
+
 ## وظيفة كل ملف
 
 - `part.md` — التسليم نفسه — المحتوى اللي بيتقرا

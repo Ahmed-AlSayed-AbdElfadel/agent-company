@@ -1,6 +1,9 @@
 {
   "date": "2026-12-29",
-  "used": {},
+  "used": {
+    "gemini-3-flash-preview!": 2,
+    "gemini-3.5-flash-lite": 10
+  },
   "plan": {
     "orchestrator": "gemini-3-flash-preview",
     "reviewer": "gemini-3-flash-preview",
