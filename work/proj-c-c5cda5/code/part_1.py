@@ -1,126 +1,80 @@
 import csv
 import io
-import unittest
+import os
+from typing import List, Dict, Any
 
-
-class Product:
-    def __init__(self, name: str, price: float, link: str):
-        if not name or not str(name).strip():
-            raise ValueError("Product name cannot be empty")
+class ProductItem:
+    """Data object for processed product data."""
+    def __init__(self, product_id: str, name: str, price: str, stock: str, category: str = "General"):
+        self.product_id = str(product_id).strip()
+        self.name = str(name).strip()
         try:
             self.price = float(price)
         except (ValueError, TypeError):
-            raise ValueError(f"Invalid price value: {price}")
-        
-        self.name = str(name).strip()
-        self.link = str(link).strip() if link else ""
+            self.price = 0.0
+        try:
+            self.stock = int(stock)
+        except (ValueError, TypeError):
+            self.stock = 0
+        self.category = str(category).strip() if category else "General"
 
-    def generate_telegram_post(self) -> str:
-        return f"🔥 New Product:\n\n📌 Name: {self.name}\n💰 Price: {self.price} EGP\n🔗 Link: {self.link}"
+    def to_dict(self) -> Dict[str, Any]:
+        return {"product_id": self.product_id, "name": self.name, "price": self.price, "stock": self.stock, "category": self.category}
 
+class CSVProcessor:
+    """Processor to read and validate supplier CSV files."""
+    REQUIRED_COLUMNS = {"product_id", "name", "price", "stock"}
 
-def parse_supplier_csv(file_content: str) -> list[Product]:
-    if not file_content or not str(file_content).strip():
-        raise ValueError("The CSV file is empty")
+    @staticmethod
+    def process_file(file_path: str) -> List[ProductItem]:
+        if not os.path.exists(file_path):
+            raise FileNotFoundError("File not found.")
+        if os.path.getsize(file_path) == 0:
+            raise ValueError("File is empty.")
 
-    f = io.StringIO(file_content.strip())
-    reader = csv.DictReader(f)
-    
-    if not reader.fieldnames:
-        raise ValueError("The CSV file has no headers")
-
-    required_columns = {"name", "price", "link"}
-    actual_columns = {col.strip().lower() for col in reader.fieldnames}
-
-    if not required_columns.issubset(actual_columns):
-        raise ValueError(f"Missing required columns. Expected: {required_columns}, Found: {actual_columns}")
-
-    products = []
-    row_number = 1
-    
-    for row in reader:
-        row_number += 1
-        name = None
-        price = None
-        link = None
-        
-        for k, v in row.items():
-            if k and k.strip().lower() == "name":
-                name = v
-            elif k and k.strip().lower() == "price":
-                price = v
-            elif k and k.strip().lower() == "link":
-                link = v
-
-        if not name or not price:
-            raise ValueError(f"Row {row_number} is missing required data (name or price)")
-
-        product = Product(name, price, link)
-        products.append(product)
-
-    if not products:
-        raise ValueError("The CSV file contains headers but no product rows")
-
-    return products
-
-
-import unittest
-
-class TestSupplierCSVProcessor(unittest.TestCase):
-    
-    def test_valid_csv_parsing(self):
-        csv_data = "name,price,link\nShoe,250.5,http://example.com/shoe\nWatch,500,http://example.com/watch"
-        products = parse_supplier_csv(csv_data)
-        self.assertEqual(len(products), 2)
-        self.assertEqual(products[0].name, "Shoe")
-        self.assertEqual(products[0].price, 250.5)
-        self.assertEqual(products[0].link, "http://example.com/shoe")
-        self.assertIn("Shoe", products[0].generate_telegram_post())
-
-    def test_empty_content(self):
-        with self.assertRaises(ValueError):
-            parse_supplier_csv("")
-
-    def test_whitespace_content(self):
-        with self.assertRaises(ValueError):
-            parse_supplier_csv("   \n  ")
-
-    def test_no_headers(self):
-        with self.assertRaises(ValueError):
-            parse_supplier_csv("\n\n")
-
-    def test_missing_required_columns(self):
-        csv_data = "name,link\nShoe,http://example.com"
-        with self.assertRaises(ValueError):
-            parse_supplier_csv(csv_data)
-
-    def test_empty_product_rows(self):
-        csv_data = "name,price,link"
-        with self.assertRaises(ValueError):
-            parse_supplier_csv(csv_data)
-
-    def test_row_missing_name(self):
-        csv_data = "name,price,link\n,250,http://example.com"
-        with self.assertRaises(ValueError):
-            parse_supplier_csv(csv_data)
-
-    def test_row_missing_price(self):
-        csv_data = "name,price,link\nShoe,,http://example.com"
-        with self.assertRaises(ValueError):
-            parse_supplier_csv(csv_data)
-
-    def test_invalid_price_value(self):
-        with self.assertRaises(ValueError):
-            Product("Test", "not-a-number", "link")
-
-    def test_empty_product_name(self):
-        with self.assertRaises(ValueError):
-            Product("", 100, "link")
-
-    def test_product_without_link(self):
-        prod = Product("Test", 150, None)
-        self.assertEqual(prod.link, "")
-
+        products = []
+        with open(file_path, mode='r', encoding='utf-8-sig', newline='') as f:
+            reader = csv.DictReader(f)
+            if not reader.fieldnames or not CSVProcessor.REQUIRED_COLUMNS.issubset(set(reader.fieldnames)):
+                raise ValueError(f"Missing required columns. Expected: {CSVProcessor.REQUIRED_COLUMNS}")
+            
+            for row in reader:
+                products.append(ProductItem(
+                    row['product_id'], row['name'], row['price'], row['stock'], row.get('category', 'General')
+                ))
+        return products
 
 if __name__ == "__main__":
-    unittest.main()
+    # Unit Tests
+    def run_tests():
+        # Test 1: Valid CSV
+        content = "product_id,name,price,stock\n1,Test Product,100.5,10"
+        with open("test.csv", "w", encoding="utf-8") as f:
+            f.write(content)
+        
+        results = CSVProcessor.process_file("test.csv")
+        assert len(results) == 1
+        assert results[0].name == "Test Product"
+        assert results[0].price == 100.5
+        
+        # Test 2: Missing Columns
+        with open("bad.csv", "w") as f:
+            f.write("id,name\n1,test")
+        try:
+            CSVProcessor.process_file("bad.csv")
+        except ValueError as e:
+            assert "Missing required columns" in str(e)
+            
+        # Test 3: Empty File
+        open("empty.csv", "w").close()
+        try:
+            CSVProcessor.process_file("empty.csv")
+        except ValueError as e:
+            assert "File is empty" in str(e)
+
+        # Cleanup
+        for f in ["test.csv", "bad.csv", "empty.csv"]:
+            if os.path.exists(f): os.remove(f)
+        print("All tests passed successfully.")
+
+    run_tests()

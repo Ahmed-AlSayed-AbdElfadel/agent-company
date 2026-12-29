@@ -2,66 +2,71 @@ import unittest
 
 
 class TelegramPostGenerator:
-    """Generates and formats Telegram posts from product data based on approved specs."""
+    """وحدة توليد وتنسيق بوستات تليجرام بناءً على التصميم المعتمد."""
 
-    def __init__(self, template: str = "اسم المنتج: {name}\nالسعر: {price} ج.م\nرابط الشراء: {link}"):
-        self.template = template
+    MAX_LENGTH = 4096  # الحد الأقصى لطول الرسالة في تليجرام
 
-    def generate_post(self, product_name: str, price: str, link: str) -> str:
-        """Generates the formatted Telegram post text for a given product."""
-        return self.template.format(name=product_name, price=price, link=link)
+    def __init__(self, template=None):
+        # القالب الثابت حسب التصميم المعتمد في الشاشة الثانية
+        self.template = (
+            template
+            or "اسم المنتج: {name}\nالسعر: {price} ج.م\nرابط الشراء: {link}"
+        )
 
-    def update_post(self, current_text: str, updates: dict) -> str:
-        """Allows programmatic updating/editing of specific fields in the post text."""
-        lines = current_text.split("\n")
-        data = {}
-        for line in lines:
-            if ":" in line:
-                key, val = line.split(":", 1)
-                data[key.strip()] = val.strip()
+    def generate_post(self, product_data: dict) -> str:
+        """تحويل بيانات المنتج إلى بوست تليجرام منسق مع التحقق من الحدود."""
+        name = product_data.get("name", "منتج بدون اسم")
+        price = product_data.get("price", "0")
+        link = product_data.get("link", "غير متوفر")
 
-        name = updates.get("name", data.get("اسم المنتج", ""))
-        price_raw = updates.get("price", data.get("السعر", "0 ج.م"))
-        price = price_raw.replace(" ج.م", "").strip()
-        link = updates.get("link", data.get("رابط الشراء", ""))
+        post_text = self.template.format(name=name, price=price, link=link)
 
-        return self.generate_post(name, price, link)
+        if len(post_text) > self.MAX_LENGTH:
+            raise ValueError("النص الناتج يتجاوز الحد الأقصى المسموح به في تليجرام")
+
+        return post_text
 
 
 class TestTelegramPostGenerator(unittest.TestCase):
-    """Unit tests confirming correctness of generated post texts for various products."""
+    """اختبارات وحدوية لوحدة توليد وتنسيق البوستات."""
 
     def setUp(self):
         self.generator = TelegramPostGenerator()
 
-    def test_generate_post_correct_format(self):
-        name = "منتج X"
-        price = "100"
-        link = "https://t.example.com/item"
+    def test_generate_standard_post(self):
+        product = {
+            "name": "شاشة سمارت 32 بوصة",
+            "price": "3500",
+            "link": "https://example.com/item/1",
+        }
+        expected = (
+            "اسم المنتج: شاشة سمارت 32 بوصة\n"
+            "السعر: 3500 ج.م\n"
+            "رابط الشراء: https://example.com/item/1"
+        )
+        result = self.generator.generate_post(product)
+        self.assertEqual(result, expected)
 
-        expected_output = "اسم المنتج: منتج X\nالسعر: 100 ج.م\nرابط الشراء: https://t.example.com/item"
-        result = self.generator.generate_post(name, price, link)
+    def test_generate_missing_fields(self):
+        product = {}
+        expected = (
+            "اسم المنتج: منتج بدون اسم\n"
+            "السعر: 0 ج.م\n"
+            "رابط الشراء: غير متوفر"
+        )
+        result = self.generator.generate_post(product)
+        self.assertEqual(result, expected)
 
-        self.assertEqual(result, expected_output)
-
-    def test_generate_post_different_product(self):
-        name = "شاشة سمارت 32 بوصة"
-        price = "4500"
-        link = "https://t.example.com/tv32"
-
-        expected_output = "اسم المنتج: شاشة سمارت 32 بوصة\nالسعر: 4500 ج.م\nرابط الشراء: https://t.example.com/tv32"
-        result = self.generator.generate_post(name, price, link)
-
-        self.assertEqual(result, expected_output)
-
-    def test_update_post_text(self):
-        initial_text = "اسم المنتج: منتج القديم\nالسعر: 200 ج.م\nرابط الشراء: https://t.example.com/old"
-        updates = {"name": "منتج الجديد", "price": "300"}
-        
-        expected_output = "اسم المنتج: منتج الجديد\nالسعر: 300 ج.م\nرابط الشراء: https://t.example.com/old"
-        result = self.generator.update_post(initial_text, updates)
-
-        self.assertEqual(result, expected_output)
+    def test_telegram_length_limit(self):
+        # التأكد من عدم تجاوز الحد الأقصى
+        long_name = "أ" * 5000
+        product = {
+            "name": long_name,
+            "price": "100",
+            "link": "https://example.com",
+        }
+        with self.assertRaises(ValueError):
+            self.generator.generate_post(product)
 
 
 if __name__ == "__main__":

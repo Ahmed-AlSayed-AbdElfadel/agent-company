@@ -16,11 +16,11 @@
 | مولد منشورات تليجرام التلقائي | proj-c-c5cda5/part-2-telegram-generator | data_eng | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part-2-telegram-generator/test_part.py |
 | برمجة واجهة رفع الملف والحالات | proj-c-c5cda5/part-3-desktop-ui-upload | devops | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part-3-desktop-ui-upload/test_part.py |
 | برمجة واجهة مراجعة واعتماد البوستات | proj-c-c5cda5/part-4-desktop-ui-review | backend | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part-4-desktop-ui-review/test_part.py |
-| معالجة ملفات الـ CSV وتحويل البيانات | proj-c-c5cda5/part_1 | app_eng | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part_1/test_part.py |
+| وحدة قراءة ومعالجة ملفات الـ CSV | proj-c-c5cda5/part_1 | data_eng | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part_1/test_part.py |
 | وحدة قراءة ومعالجة ملفات الـ CSV | proj-c-c5cda5/part_1_csv_parser | data_eng | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part_1_csv_parser/test_part.py |
-| واجهة رفع الملفات وعرض الحالة | proj-c-c5cda5/part_2 | backend | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part_2/test_part.py |
+| وحدة توليد وتنسيق بوستات تليجرام | proj-c-c5cda5/part_2 | software_eng | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part_2/test_part.py |
 | وحدة توليد نص بوستات تليجرام | proj-c-c5cda5/part_2_telegram_generator | windows | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part_2_telegram_generator/test_part.py |
-| واجهة مراجعة واعتماد البوستات | proj-c-c5cda5/part_3 | app_eng | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part_3/test_part.py |
+| واجهة سطح المكتب (GUI) للرفع والمراجعة | proj-c-c5cda5/part_3 | backend | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part_3/test_part.py |
 | واجهة المستخدم وشاشات التطبيق | proj-c-c5cda5/part_3_desktop_ui | devops | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part_3_desktop_ui/test_part.py |
 | وحدة قراءة ومعالجة ملفات الـ CSV | proj-c-c5cda5/part_csv_parser | backend | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part_csv_parser/test_part.py |
 | تطبيق سطح المكتب وشاشات الرفع والمراجعة | proj-c-c5cda5/part_desktop_ui | android | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-c-c5cda5/part_desktop_ui/test_part.py |

@@ -1,11 +1,11 @@
 {
-  "seat": "app_eng",
+  "seat": "backend",
   "verdict": "rejected",
   "attempts": 2,
   "score": 0,
   "reasons": [
-    "اختبارات الكود فشلت: ---------------------------------------------------------------------- / Ran 1 test in 0.002s /  / FAILED (errors=1)"
+    "اختبارات الكود فشلت:   File \"/tmp/tmpwu9afkzt/part.py\", line 15, in __init__ /     self.notebook = ttk.Notebook(self.root) /                     ^^^^^^^^^^^^ / AttributeError: type object '_W' has no attribute 'Notebook'"
   ],
   "kind": "code",
-  "updated_at": "2026-12-29T03:04:40+00:00"
+  "updated_at": "2026-12-29T03:11:23+00:00"
 }

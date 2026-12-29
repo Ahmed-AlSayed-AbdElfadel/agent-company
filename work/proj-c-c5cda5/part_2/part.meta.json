@@ -1,11 +1,9 @@
 {
-  "seat": "backend",
-  "verdict": "rejected",
-  "attempts": 2,
-  "score": 0,
-  "reasons": [
-    "اختبارات الكود فشلت:   File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/tkinter/__init__.py\", line 2346, in __init__ /     self.tk = _tkinter.create(screenName, baseName, className, interactive, wantobjects, useTk, sync, use) /               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ / _tkinter.TclError: no display name and no $DISPLAY environment variable"
-  ],
+  "seat": "software_eng",
+  "verdict": "approved",
+  "attempts": 1,
+  "score": 10,
+  "reasons": [],
   "kind": "code",
-  "updated_at": "2026-12-29T03:04:40+00:00"
+  "updated_at": "2026-12-29T03:11:23+00:00"
 }

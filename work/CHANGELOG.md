@@ -31,3 +31,6 @@
 | 2026-12-29T03:04:40+00:00 | proj-c-c5cda5 | part_1 | part.md، part.spec.json، part.meta.json | اتكتب (محاولات 2) | عدّى كل البوابات |
 | 2026-12-29T03:04:40+00:00 | proj-c-c5cda5 | part_2 | part.md، part.spec.json، part.meta.json | اتكتب واترفض (محاولات 2) | اختبارات الكود فشلت:   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/tkinter/__init__.py", line 2346, in __init__ /     self.tk = _tkinter.create |
 | 2026-12-29T03:04:40+00:00 | proj-c-c5cda5 | part_3 | part.md، part.spec.json، part.meta.json | اتكتب واترفض (محاولات 2) | اختبارات الكود فشلت: ---------------------------------------------------------------------- / Ran 1 test in 0.002s /  / FAILED (errors=1) |
+| 2026-12-29T03:11:23+00:00 | proj-c-c5cda5 | part_1 | part.md، part.spec.json، part.meta.json | اتكتب (محاولات 2) | عدّى كل البوابات |
+| 2026-12-29T03:11:23+00:00 | proj-c-c5cda5 | part_2 | part.md، part.spec.json، part.meta.json | اتكتب (محاولات 1) | عدّى كل البوابات |
+| 2026-12-29T03:11:23+00:00 | proj-c-c5cda5 | part_3 | part.md، part.spec.json، part.meta.json | اتكتب واترفض (محاولات 2) | اختبارات الكود فشلت:   File "/tmp/tmpwu9afkzt/part.py", line 15, in __init__ /     self.notebook = ttk.Notebook(self.root) /                     ^^^^^^^^^^^^ /  |
