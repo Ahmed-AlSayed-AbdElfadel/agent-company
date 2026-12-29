@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-29T01:40:59+00:00",
+  "at": "2026-12-29T01:46:59+00:00",
   "sent": true,
-  "message_id": 8,
+  "message_id": 9,
   "why": "",
-  "run_id": "run-20261229-014041-25bb",
-  "status": "partial",
-  "text": "شركة الوكلاء — جزئي ⚠️\nالطلب: issue #5: تصميم: برنامج بوستات من ملف الموردين\nالأجزاء: 2 مقبول · 0 مرفوض · 0 مؤجل\n• تصميم الشاشة الرئيسية ورفع الملف — 9/10\n• تصميم شاشة مراجعة وتعديل البوستات — 9/10\nالتسليم: https://github.com/Ahmed-AlSayed-AbdElfadel/agent-company/blob/main/outputs/run-20261229-014041-25bb.md"
+  "run_id": "run-20261229-014449-be7a",
+  "status": "failed",
+  "text": "شركة الوكلاء — فشل ❌\nالطلب: issue #5: تصميم: برنامج بوستات من ملف الموردين\nالسبب: TimeoutExpired: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3', '/tmp/tmpenw8gwg6/test_part.py']' timed out after 120 seconds"
 }
