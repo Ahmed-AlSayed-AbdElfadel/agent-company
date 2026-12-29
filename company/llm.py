@@ -130,9 +130,10 @@ class LLM:
                     self.blocked[candidate] = date.today().isoformat()
                 continue
             except LLMError as exc:
-                # موديل مش موجود لحسابك: نجرّب اللي بعده بدل ما الشغل كله يقع
-                if "مش متاح" in str(exc) or "404" in str(exc):
-                    self.blocked[candidate] = date.today().isoformat()
+                message = str(exc)
+                # مشكلة مؤقتة (سيرفر جوجل مشغول / موديل مش موجود): نجرّب اللي بعده
+                if any(token in message for token in
+                       ("مش متاح", "404", "503", "500", "502", "504", "اتصال", "وقت أطول")):
                     continue
                 raise
         if self.groq.available():
@@ -185,8 +186,8 @@ class LLM:
                     raise LLMError(
                         f"الموديل {model} مش متاح لحسابك أو الطلب غلط ({exc.code}). "
                         f"جرّب تغيّر الموديل في .env. تفاصيل: {detail[:200]}") from exc
-                if exc.code in (500, 502, 503, 504) and attempt == 0:
-                    time.sleep(4)
+                if exc.code in (500, 502, 503, 504) and attempt < 2:
+                    time.sleep(4 * (attempt + 1))
                     attempt += 1
                     continue
                 raise LLMError(f"Gemini رجّع خطأ ({exc.code}). {detail[:200]}") from exc
