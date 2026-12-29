@@ -435,12 +435,26 @@ def probe_models(cfg) -> dict:
                 probes[rest] = {"skipped": "مش محتاجينه — اللي قبله رد فعلًا",
                                 "listed": rest in names}
             break
+    # الصور والفيديو: نداء حقيقي على واحد من كل نوع، عشان الحكم يبقى من الرد مش من الدوكس
+    media: dict = {}
+    for kind, names_list in (("image", ["gemini-2.5-flash-image", "gemini-3-pro-image-preview",
+                                       "nano-banana-pro-preview"]),
+                             ("video", ["gemini-omni-1.2-flash", "veo-3.1-generate-preview",
+                                       "veo-3.0-fast-generate-001"])):
+        for name in names_list:
+            res = _gemini_call(name, cfg.api_key, prompt="صورة لمنتج بسيط على خلفية بيضا")
+            res["listed"] = name in names
+            media[f"{kind}:{name}"] = res
+            if res.get("ok") or res.get("http") not in (404, 400):
+                break
+
     working = [n for n, r in probes.items() if r.get("ok")]
     result = {"at": now_iso(), "count": len(names), "models": names,
-              "probes": probes, "winner": working[0] if working else "",
+              "probes": probes, "media": media,
+              "winner": working[0] if working else "",
               "list_error": (listing.get("error") or {}).get("message")}
     write_json(BASE / "data" / "models.json", result)
-    return {"count": len(names), "winner": result["winner"],
+    return {"count": len(names), "winner": result["winner"], "media": media,
             "working": working,
             "rejected": {n: (r.get("http") or r.get("skipped") or r.get("error"))
                          for n, r in probes.items() if not r.get("ok")}}
