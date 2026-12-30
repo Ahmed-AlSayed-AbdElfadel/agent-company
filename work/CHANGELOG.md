@@ -95,3 +95,6 @@
 | 2026-12-30T09:57:51+00:00 | proj-project-1d0e77 | part_2 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
 | 2026-12-30T09:57:51+00:00 | proj-project-1d0e77 | part_3 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
 | 2026-12-30T09:57:51+00:00 | proj-project-1d0e77 | part_4 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 2) | عدّى كل البوابات |
+| 2026-12-30T17:35:29+00:00 | proj-project-6dd5d1 | part_1 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 2) | عدّى كل البوابات |
+| 2026-12-30T17:35:29+00:00 | proj-project-6dd5d1 | part_2 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
+| 2026-12-30T17:35:29+00:00 | proj-project-6dd5d1 | part_3 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |

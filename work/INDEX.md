@@ -122,6 +122,16 @@
 | استخراج حالة الطلبات والأجزاء المرفوضة من لوحة الطلبات | proj-project-68f1dc/part_2 | analyst | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-68f1dc/part_2/test_part.py |
 | كود سكريبت لتوليد التقرير اليومي وتصديره | proj-project-68f1dc/part_3 | backend | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-68f1dc/part_3/test_part.py |
 
+## proj-project-6dd5d1 — مقارنة عروض: قارن أدوات وموديلات مجانية واختار الأصلح بالأرق
+
+الطلب: مقارنة عروض: قارن أدوات وموديلات مجانية واختار الأصلح بالأرقام.
+
+| الجزء | الفولدر | الوكيل | الحالة | ملفات | اختبار |
+|-------|---------|--------|--------|-------|--------|
+| تحديد قائمة الموديلات المجانية | proj-project-6dd5d1/part_1 | analyst | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-6dd5d1/part_1/test_part.py |
+| جدول مقارنة المعايير والأرقام | proj-project-6dd5d1/part_2 | prompt_eng | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-6dd5d1/part_2/test_part.py |
+| اختيار الموديل الأصلح وكتابة التقرير النهائي | proj-project-6dd5d1/part_3 | software_eng | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-6dd5d1/part_3/test_part.py |
+
 ## proj-project-9bcfff — بوابات جودة لكل نوع تسليم: كود، جدول، تصميم، بوست متجر، دليل
 
 الطلب: بوابات جودة لكل نوع تسليم: كود، جدول، تصميم، بوست متجر، دليل.

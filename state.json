@@ -6,16 +6,16 @@
     "mode": "live",
     "model": "gemini-3.5-flash-lite",
     "created_at": "2026-12-27T23:53:25+02:00",
-    "updated_at": "2026-12-30T09:58:20+00:00",
+    "updated_at": "2026-12-30T17:35:37+00:00",
     "usage": {
       "date": "2026-12-30",
-      "runs": 2
+      "runs": 3
     },
     "last_skip": {
       "at": "2026-12-29T04:25:27+00:00",
       "reason": "الحد اليومي خلص (24/24)"
     },
-    "last_cycle_end": "2026-12-30T09:58:19+00:00"
+    "last_cycle_end": "2026-12-30T17:35:36+00:00"
   },
   "departments": [
     {
@@ -60,10 +60,10 @@
     }
   ],
   "totals": {
-    "tasks_done": 38,
+    "tasks_done": 39,
     "tasks_failed": 6,
     "running": false,
-    "tokens_today": 18118
+    "tokens_today": 13558
   },
   "seats": [
     {
@@ -124,10 +124,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 60619,
-      "last_summary": "خطة 4 أجزاء: توحيد اللغة لتكون باللهجة المصرية في جميع مخرجات الشركة، مع ربطها بالأنظمة السابقة (بوابات الجودة، استكمال العمل بعد الانقطاع، وميزانية التوكنز).",
-      "updated_at": "2026-12-30T09:58:19+00:00",
-      "tokens_today": 1625,
+      "tokens": 62103,
+      "last_summary": "خطة 3 أجزاء: مقارنة أدوات وموديلات الذكاء الاصطناعي المجانية واختيار الأصلح بالأرقام وفقاً لمعايير الأداء والتكلفة.",
+      "updated_at": "2026-12-30T17:35:36+00:00",
+      "tokens_today": 1484,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -142,7 +142,7 @@
       "task": "",
       "tokens": 469,
       "last_summary": "مراجعة 2026-12-27: نقلل توكن المراجعة نفسها",
-      "updated_at": "2026-12-30T09:58:19+00:00",
+      "updated_at": "2026-12-30T17:35:36+00:00",
       "tokens_today": 0,
       "model": "gemini-3.1-flash-lite"
     },
@@ -158,7 +158,7 @@
       "task": "",
       "tokens": 2288,
       "last_summary": "هيكلة الواجهة الرئيسية HTML: اتقبل",
-      "updated_at": "2026-12-30T09:58:19+00:00",
+      "updated_at": "2026-12-30T17:35:36+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -174,7 +174,7 @@
       "task": "",
       "tokens": 6127,
       "last_summary": "تصميم",
-      "updated_at": "2026-12-30T09:58:19+00:00",
+      "updated_at": "2026-12-30T17:35:36+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -190,7 +190,7 @@
       "task": "",
       "tokens": 1975,
       "last_summary": "واجهة عرض ميزانية التوكينز اليومية: اتقبل",
-      "updated_at": "2026-12-30T09:58:19+00:00",
+      "updated_at": "2026-12-30T17:35:36+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -206,7 +206,7 @@
       "task": "",
       "tokens": 2334,
       "last_summary": "تنسيق الواجهة CSS: اتقبل",
-      "updated_at": "2026-12-30T09:58:19+00:00",
+      "updated_at": "2026-12-30T17:35:36+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -222,7 +222,7 @@
       "task": "",
       "tokens": 68424,
       "last_summary": "كود سكريبت لتوليد التقرير اليومي وتصديره: اتقبل",
-      "updated_at": "2026-12-30T09:58:19+00:00",
+      "updated_at": "2026-12-30T17:35:36+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -238,8 +238,8 @@
       "task": "",
       "tokens": 38746,
       "last_summary": "تعديل نظام مراقبة التوكنز ليعرض التنبيهات بالمصري: اتقبل",
-      "updated_at": "2026-12-30T09:58:19+00:00",
-      "tokens_today": 1284,
+      "updated_at": "2026-12-30T17:35:36+00:00",
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -254,8 +254,8 @@
       "task": "",
       "tokens": 13893,
       "last_summary": "ملف التشغيل الرئيسي للبرنامج (CLI): اتقبل",
-      "updated_at": "2026-12-30T09:58:19+00:00",
-      "tokens_today": 3467,
+      "updated_at": "2026-12-30T17:35:36+00:00",
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -270,7 +270,7 @@
       "task": "",
       "tokens": 67422,
       "last_summary": "مراقبة ميزانية التوكِنز اليومية والتنبيهات: اتقبل",
-      "updated_at": "2026-12-30T09:58:19+00:00",
+      "updated_at": "2026-12-30T17:35:36+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -286,7 +286,7 @@
       "task": "",
       "tokens": 28397,
       "last_summary": "نقطة الدخول الرئيسية: اتقبل",
-      "updated_at": "2026-12-30T09:58:19+00:00",
+      "updated_at": "2026-12-30T17:35:36+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -302,8 +302,8 @@
       "task": "",
       "tokens": 118214,
       "last_summary": "2/2 معيار",
-      "updated_at": "2026-12-30T09:58:19+00:00",
-      "tokens_today": 2023,
+      "updated_at": "2026-12-30T17:35:36+00:00",
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -316,10 +316,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 170101,
-      "last_summary": "approve — 10/10",
-      "updated_at": "2026-12-30T09:58:19+00:00",
-      "tokens_today": 4792,
+      "tokens": 174169,
+      "last_summary": "approve — 9/10",
+      "updated_at": "2026-12-30T17:35:36+00:00",
+      "tokens_today": 4068,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -332,10 +332,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 15358,
-      "last_summary": "2/2 معيار",
-      "updated_at": "2026-12-30T09:58:19+00:00",
-      "tokens_today": 1981,
+      "tokens": 18478,
+      "last_summary": "3/3 معيار",
+      "updated_at": "2026-12-30T17:35:36+00:00",
+      "tokens_today": 3120,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -350,7 +350,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-30T09:58:19+00:00",
+      "updated_at": "2026-12-30T17:35:36+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -366,7 +366,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-30T09:58:19+00:00",
+      "updated_at": "2026-12-30T17:35:36+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -380,10 +380,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 14173,
+      "tokens": 14504,
       "last_summary": "ملخص",
-      "updated_at": "2026-12-30T09:58:19+00:00",
-      "tokens_today": 364,
+      "updated_at": "2026-12-30T17:35:36+00:00",
+      "tokens_today": 331,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -398,8 +398,8 @@
       "task": "",
       "tokens": 3610,
       "last_summary": "دليل النبرة واللهجة المصرية الموحدة: اتقبل",
-      "updated_at": "2026-12-30T09:58:19+00:00",
-      "tokens_today": 1530,
+      "updated_at": "2026-12-30T17:35:36+00:00",
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -414,7 +414,7 @@
       "task": "",
       "tokens": 2175,
       "last_summary": "مواصفات الأداة (محاولة 1)",
-      "updated_at": "2026-12-30T09:58:19+00:00",
+      "updated_at": "2026-12-30T17:35:36+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -430,7 +430,7 @@
       "task": "",
       "tokens": 2510,
       "last_summary": "قالب التقرير اليومي وتجميع البيانات: اتقبل",
-      "updated_at": "2026-12-30T09:58:19+00:00",
+      "updated_at": "2026-12-30T17:35:36+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -446,7 +446,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-30T09:58:19+00:00",
+      "updated_at": "2026-12-30T17:35:36+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -462,7 +462,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-30T09:58:19+00:00",
+      "updated_at": "2026-12-30T17:35:36+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -478,7 +478,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-30T09:58:19+00:00",
+      "updated_at": "2026-12-30T17:35:36+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -494,7 +494,7 @@
       "task": "",
       "tokens": 1439,
       "last_summary": "هيكل قاعدة البيانات لتتبع استهلاك التوكنز: اتقبل",
-      "updated_at": "2026-12-30T09:58:19+00:00",
+      "updated_at": "2026-12-30T17:35:36+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -508,10 +508,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 799,
-      "last_summary": "استخراج حالة الطلبات والأجزاء المرفوضة من لوحة الطلبات: اتقبل",
-      "updated_at": "2026-12-30T09:58:19+00:00",
-      "tokens_today": 0,
+      "tokens": 3159,
+      "last_summary": "تحديد قائمة الموديلات المجانية: اتقبل",
+      "updated_at": "2026-12-30T17:35:36+00:00",
+      "tokens_today": 2360,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -524,10 +524,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 3823,
-      "last_summary": "مواصفة الأداة (محاولة 2)",
-      "updated_at": "2026-12-30T09:58:19+00:00",
-      "tokens_today": 0,
+      "tokens": 4855,
+      "last_summary": "جدول مقارنة المعايير والأرقام: اتقبل",
+      "updated_at": "2026-12-30T17:35:36+00:00",
+      "tokens_today": 1032,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -542,7 +542,7 @@
       "task": "",
       "tokens": 861,
       "last_summary": "اقترح 3 حاجات (معتمد للمراجعة)",
-      "updated_at": "2026-12-30T09:58:19+00:00",
+      "updated_at": "2026-12-30T17:35:36+00:00",
       "tokens_today": 0,
       "model": "gemma-4-26b-a4b-it"
     },
@@ -558,7 +558,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-30T09:58:19+00:00",
+      "updated_at": "2026-12-30T17:35:36+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -572,10 +572,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 52464,
-      "last_summary": "الملف الرئيسي للتشغيل CLI (محاولة 2)",
-      "updated_at": "2026-12-30T09:58:19+00:00",
-      "tokens_today": 0,
+      "tokens": 53627,
+      "last_summary": "اختيار الموديل الأصلح وكتابة التقرير النهائي: اتقبل",
+      "updated_at": "2026-12-30T17:35:36+00:00",
+      "tokens_today": 1163,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -590,7 +590,7 @@
       "task": "",
       "tokens": 55340,
       "last_summary": "ربط نقطة الاستئناف بلوحة الطلبات وميزانية التوكنز: اترفض",
-      "updated_at": "2026-12-30T09:58:19+00:00",
+      "updated_at": "2026-12-30T17:35:36+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -606,7 +606,7 @@
       "task": "",
       "tokens": 46988,
       "last_summary": "دالة قراءة الذاكرة في الطلب الجديد: اتقبل",
-      "updated_at": "2026-12-30T09:58:19+00:00",
+      "updated_at": "2026-12-30T17:35:36+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -622,7 +622,7 @@
       "task": "",
       "tokens": 20977,
       "last_summary": "نظام استكمال المهام بعد الانقطاع: اتقبل",
-      "updated_at": "2026-12-30T09:58:19+00:00",
+      "updated_at": "2026-12-30T17:35:36+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -638,8 +638,8 @@
       "task": "",
       "tokens": 18576,
       "last_summary": "تحديث بوابات الجودة بالمعايير المصرية: اتقبل",
-      "updated_at": "2026-12-30T09:58:19+00:00",
-      "tokens_today": 1052,
+      "updated_at": "2026-12-30T17:35:36+00:00",
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     }
   ],
@@ -775,6 +775,34 @@
     }
   ],
   "handoffs": [
+    {
+      "id": "ho-1a8be66f69",
+      "from": "orchestrator",
+      "to": "analyst",
+      "label": "تحديد قائمة الموديلات المجانية",
+      "at": "2026-12-30T17:35:19+00:00"
+    },
+    {
+      "id": "ho-7611fdb34a",
+      "from": "orchestrator",
+      "to": "software_eng",
+      "label": "اختيار الموديل الأصلح وكتابة التقرير النهائي",
+      "at": "2026-12-30T17:35:14+00:00"
+    },
+    {
+      "id": "ho-59cccc5c56",
+      "from": "orchestrator",
+      "to": "prompt_eng",
+      "label": "جدول مقارنة المعايير والأرقام",
+      "at": "2026-12-30T17:35:14+00:00"
+    },
+    {
+      "id": "ho-f627b7bfda",
+      "from": "orchestrator",
+      "to": "analyst",
+      "label": "تحديد قائمة الموديلات المجانية",
+      "at": "2026-12-30T17:35:08+00:00"
+    },
     {
       "id": "ho-c4cb30446b",
       "from": "orchestrator",
@@ -1026,85 +1054,49 @@
       "to": "data_eng",
       "label": "نقطة الدخول الرئيسية",
       "at": "2026-12-29T06:30:51+00:00"
-    },
-    {
-      "id": "ho-86f68cd545",
-      "from": "orchestrator",
-      "to": "app_eng",
-      "label": "معالج ملفات CSV",
-      "at": "2026-12-29T06:28:42+00:00"
-    },
-    {
-      "id": "ho-51951b9de0",
-      "from": "orchestrator",
-      "to": "backend",
-      "label": "مولد نصوص تليجرام",
-      "at": "2026-12-29T06:28:39+00:00"
-    },
-    {
-      "id": "ho-42b5419dd2",
-      "from": "orchestrator",
-      "to": "app_eng",
-      "label": "معالج ملفات CSV",
-      "at": "2026-12-29T06:28:39+00:00"
-    },
-    {
-      "id": "ho-1cfeb2408f",
-      "from": "orchestrator",
-      "to": "android",
-      "label": "منطق واجهة المستخدم",
-      "at": "2026-12-29T06:28:39+00:00"
     }
   ],
   "last_run": {
-    "id": "run-20261230-095657-6cf2",
-    "request": "توحيد اللغة: كل مخرج عربي مصري بنفس النبرة.",
-    "goal": "توحيد اللغة لتكون باللهجة المصرية في جميع مخرجات الشركة، مع ربطها بالأنظمة السابقة (بوابات الجودة، استكمال العمل بعد الانقطاع، وميزانية التوكنز).",
+    "id": "run-20261230-173458-1ff6",
+    "request": "مقارنة عروض: قارن أدوات وموديلات مجانية واختار الأصلح بالأرقام.",
+    "goal": "مقارنة أدوات وموديلات الذكاء الاصطناعي المجانية واختيار الأصلح بالأرقام وفقاً لمعايير الأداء والتكلفة.",
     "status": "partial",
-    "at": "2026-12-30T09:58:19+00:00",
-    "deliverable": "outputs/run-20261230-095657-6cf2.md",
+    "at": "2026-12-30T17:35:36+00:00",
+    "deliverable": "outputs/run-20261230-173458-1ff6.md",
     "tokens": 0,
     "error": "",
     "missing": [
-      "تغيير لغات البرمجة الأساسية للأنظمة.",
-      "ترجمة واجهات المستخدم الرسومية الخارجية التي لا تملك الشركة صلاحية تعديلها."
+      "مقارنة الموديلات مدفوعة الأجر أو التي تتطلب اشتراكات مالية.",
+      "تنفيذ اختبارات حية برمجية لكل موديل على السيرفرات الداخلية للشركة."
     ],
     "parts": [
       {
-        "title": "دليل النبرة واللهجة المصرية الموحدة",
+        "title": "تحديد قائمة الموديلات المجانية",
         "verdict": "approved",
         "score": 9,
-        "attempts": 1,
-        "seat": "social",
-        "kind": "text"
-      },
-      {
-        "title": "تحديث بوابات الجودة بالمعايير المصرية",
-        "verdict": "approved",
-        "score": 10,
-        "attempts": 1,
-        "seat": "cyber",
+        "attempts": 2,
+        "seat": "analyst",
         "kind": "list"
       },
       {
-        "title": "تعديل نظام مراقبة التوكنز ليعرض التنبيهات بالمصري",
+        "title": "جدول مقارنة المعايير والأرقام",
         "verdict": "approved",
-        "score": 10,
+        "score": 9,
         "attempts": 1,
-        "seat": "frontend",
-        "kind": "code"
+        "seat": "prompt_eng",
+        "kind": "table"
       },
       {
-        "title": "ملف التشغيل الرئيسي للبرنامج (CLI)",
+        "title": "اختيار الموديل الأصلح وكتابة التقرير النهائي",
         "verdict": "approved",
-        "score": 10,
-        "attempts": 2,
-        "seat": "mobile",
-        "kind": "code"
+        "score": 9,
+        "attempts": 1,
+        "seat": "software_eng",
+        "kind": "text"
       }
     ]
   },
-  "server_time": "2026-12-30T09:58:20+00:00",
+  "server_time": "2026-12-30T17:35:37+00:00",
   "settings": {
     "model": "gemini-3.5-flash-lite",
     "candidates": 1,
@@ -1122,6 +1114,10 @@
   "candidates": 1,
   "recent_requests": [
     {
+      "at": "2026-12-30T17:35:37+00:00",
+      "request": "مقارنة عروض: قارن أدوات وموديلات مجانية واختار الأصلح بالأرقام."
+    },
+    {
       "at": "2026-12-30T09:58:20+00:00",
       "request": "توحيد اللغة: كل مخرج عربي مصري بنفس النبرة."
     },
@@ -1136,10 +1132,6 @@
     {
       "at": "2026-12-29T15:58:47+00:00",
       "request": "ميزانية توكنز ظاهرة: كل وكيل صرف كام النهاردة وتنبيه قبل السقف."
-    },
-    {
-      "at": "2026-12-29T09:19:51+00:00",
-      "request": "تقرير يومي مختصر: إيه اللي اتعمل، إيه اللي اترفض وليه، وإيه المستني قرار."
     }
   ]
 }

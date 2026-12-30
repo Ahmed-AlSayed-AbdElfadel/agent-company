@@ -128,8 +128,11 @@
   {
     "id": "b17",
     "request": "مقارنة عروض: قارن أدوات وموديلات مجانية واختار الأصلح بالأرقام.",
-    "status": "pending",
-    "note": ""
+    "status": "in_progress",
+    "note": "",
+    "run_id": "run-20261230-173458-1ff6",
+    "deliverable": "outputs/run-20261230-173458-1ff6.md",
+    "finished_at": "2026-12-30T17:35:37+00:00"
   },
   {
     "id": "b18",
