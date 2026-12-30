@@ -151,6 +151,17 @@
 | الجزء | الفولدر | الوكيل | الحالة | ملفات | اختبار |
 |-------|---------|--------|--------|-------|--------|
 
+## proj-project-b17c71 — وصف صور المنتج: من بيانات المنتج تطلع أفكار صور ووصف جاهز لل
+
+الطلب: وصف صور المنتج: من بيانات المنتج تطلع أفكار صور ووصف جاهز للنشر.
+
+| الجزء | الفولدر | الوكيل | الحالة | ملفات | اختبار |
+|-------|---------|--------|--------|-------|--------|
+| هيكل بيانات المنتج وتحليل المدخلات | proj-project-b17c71/part-1 | ai_eng | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-b17c71/part-1/test_part.py |
+| توليد أفكار صور المنتج | proj-project-b17c71/part-2 | ads | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-b17c71/part-2/test_part.py |
+| كتابة وصف المنتج الجاهز للنشر | proj-project-b17c71/part-3 | ads | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-b17c71/part-3/test_part.py |
+| برنامج التشغيل الرئيسي للصور والأوصاف | proj-project-b17c71/part-4 | app_eng | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-b17c71/part-4/test_part.py |
+
 ## proj-project-e82670 — بحث من جيت هب: الشركة تدوّر على مشاريع مفتوحة شبه اللي بتعمل
 
 الطلب: بحث من جيت هب: الشركة تدوّر على مشاريع مفتوحة شبه اللي بتعمله وتاخد منها أفكار أو كود مفيد.

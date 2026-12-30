@@ -137,8 +137,11 @@
   {
     "id": "b18",
     "request": "وصف صور المنتج: من بيانات المنتج تطلع أفكار صور ووصف جاهز للنشر.",
-    "status": "pending",
-    "note": ""
+    "status": "in_progress",
+    "note": "",
+    "run_id": "run-20261230-225733-93e2",
+    "deliverable": "outputs/run-20261230-225733-93e2.md",
+    "finished_at": "2026-12-30T22:58:11+00:00"
   },
   {
     "id": "b19",
