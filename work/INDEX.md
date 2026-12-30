@@ -73,6 +73,17 @@
 | ملف التشغيل الرئيسي للسيستم CLI | proj-project-101930/part_3 | frontend | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-101930/part_3/test_part.py |
 | واجهة عرض ميزانية التوكينز اليومية | proj-project-101930/part_4 | graphic | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-101930/part_4/test_part.py |
 
+## proj-project-1d0e77 — توحيد اللغة: كل مخرج عربي مصري بنفس النبرة.
+
+الطلب: توحيد اللغة: كل مخرج عربي مصري بنفس النبرة.
+
+| الجزء | الفولدر | الوكيل | الحالة | ملفات | اختبار |
+|-------|---------|--------|--------|-------|--------|
+| دليل النبرة واللهجة المصرية الموحدة | proj-project-1d0e77/part_1 | social | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-1d0e77/part_1/test_part.py |
+| تحديث بوابات الجودة بالمعايير المصرية | proj-project-1d0e77/part_2 | cyber | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-1d0e77/part_2/test_part.py |
+| تعديل نظام مراقبة التوكنز ليعرض التنبيهات بالمصري | proj-project-1d0e77/part_3 | frontend | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-1d0e77/part_3/test_part.py |
+| ملف التشغيل الرئيسي للبرنامج (CLI) | proj-project-1d0e77/part_4 | mobile | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-1d0e77/part_4/test_part.py |
+
 ## proj-project-28d187 — استكمال بعد الانقطاع: دورة اتقطعت تكمّل من نفس النقطة مش من 
 
 الطلب: استكمال بعد الانقطاع: دورة اتقطعت تكمّل من نفس النقطة مش من الأول.

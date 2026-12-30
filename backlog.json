@@ -119,8 +119,11 @@
   {
     "id": "b15",
     "request": "توحيد اللغة: كل مخرج عربي مصري بنفس النبرة.",
-    "status": "pending",
-    "note": ""
+    "status": "in_progress",
+    "note": "",
+    "run_id": "run-20261230-095657-6cf2",
+    "deliverable": "outputs/run-20261230-095657-6cf2.md",
+    "finished_at": "2026-12-30T09:58:20+00:00"
   },
   {
     "id": "b17",
