@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-29T08:18:14+00:00",
+  "at": "2026-12-30T02:42:41+00:00",
   "count": 39,
   "models": [
     "gemma-4-26b-a4b-it",
@@ -52,9 +52,8 @@
     },
     "gemini-3.6-flash": {
       "ok": false,
-      "http": 503,
-      "status": "UNAVAILABLE",
-      "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+      "http": 0,
+      "error": "The read operation timed out",
       "listed": true
     },
     "gemini-3-flash-preview": {
@@ -73,56 +72,9 @@
     "gemini-helium": {
       "skipped": "مش محتاجينه — اللي قبله رد فعلًا",
       "listed": true
-    },
-    "gemma-4-26b-a4b-it": {
-      "skipped": "مش محتاجينه — اللي قبله رد فعلًا",
-      "listed": true
-    },
-    "gemma-4-31b-it": {
-      "skipped": "مش محتاجينه — اللي قبله رد فعلًا",
-      "listed": true
-    },
-    "gemini-flash-latest": {
-      "skipped": "مش محتاجينه — اللي قبله رد فعلًا",
-      "listed": true
-    },
-    "gemini-flash-lite-latest": {
-      "skipped": "مش محتاجينه — اللي قبله رد فعلًا",
-      "listed": true
-    },
-    "gemini-pro-latest": {
-      "skipped": "مش محتاجينه — اللي قبله رد فعلًا",
-      "listed": true
-    },
-    "gemini-2.5-pro": {
-      "skipped": "مش محتاجينه — اللي قبله رد فعلًا",
-      "listed": true
-    },
-    "gemini-2.5-flash": {
-      "skipped": "مش محتاجينه — اللي قبله رد فعلًا",
-      "listed": true
-    },
-    "gemini-2.5-flash-lite": {
-      "skipped": "مش محتاجينه — اللي قبله رد فعلًا",
-      "listed": true
     }
   },
-  "media": {
-    "image:gemini-2.5-flash-image": {
-      "ok": false,
-      "http": 429,
-      "status": "RESOURCE_EXHAUSTED",
-      "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h",
-      "listed": false
-    },
-    "video:gemini-omni-1.2-flash": {
-      "ok": false,
-      "http": 429,
-      "status": "RESOURCE_EXHAUSTED",
-      "error": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h",
-      "listed": true
-    }
-  },
+  "media": {},
   "structured": {
     "gemini-3-flash-preview": {
       "ok": true,

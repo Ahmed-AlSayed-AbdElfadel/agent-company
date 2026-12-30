@@ -111,6 +111,18 @@
 | استخراج حالة الطلبات والأجزاء المرفوضة من لوحة الطلبات | proj-project-68f1dc/part_2 | analyst | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-68f1dc/part_2/test_part.py |
 | كود سكريبت لتوليد التقرير اليومي وتصديره | proj-project-68f1dc/part_3 | backend | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-68f1dc/part_3/test_part.py |
 
+## proj-project-9bcfff — بوابات جودة لكل نوع تسليم: كود، جدول، تصميم، بوست متجر، دليل
+
+الطلب: بوابات جودة لكل نوع تسليم: كود، جدول، تصميم، بوست متجر، دليل.
+
+| الجزء | الفولدر | الوكيل | الحالة | ملفات | اختبار |
+|-------|---------|--------|--------|-------|--------|
+| إطار عمل بوابات الجودة لأنواع التسليم المختلفة | proj-project-9bcfff/part_1 | cyber | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-9bcfff/part_1/test_part.py |
+| نظام استكمال المهام بعد الانقطاع | proj-project-9bcfff/part_2 | windows | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-9bcfff/part_2/test_part.py |
+| مراقبة ميزانية التوكِنز اليومية والتنبيهات | proj-project-9bcfff/part_3 | devops | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-9bcfff/part_3/test_part.py |
+| تنسيق التقرير اليومي المختصر | proj-project-9bcfff/part_4 | cyber | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-9bcfff/part_4/test_part.py |
+| الملف الرئيسي للتشغيل CLI | proj-project-9bcfff/part_5 | None | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-9bcfff/part_5/test_part.py |
+
 ## proj-project-abad4f — لوحة طلبات: صفحة تعرض كل طلب وحالته والأجزاء المرفوضة، تفتح 
 
 الطلب: لوحة طلبات: صفحة تعرض كل طلب وحالته والأجزاء المرفوضة، تفتح من الموبايل.

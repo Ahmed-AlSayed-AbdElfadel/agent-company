@@ -110,8 +110,11 @@
   {
     "id": "b14",
     "request": "بوابات جودة لكل نوع تسليم: كود، جدول، تصميم، بوست متجر، دليل.",
-    "status": "pending",
-    "note": ""
+    "status": "in_progress",
+    "note": "",
+    "run_id": "run-20261230-024241-03ca",
+    "deliverable": "outputs/run-20261230-024241-03ca.md",
+    "finished_at": "2026-12-30T02:46:07+00:00"
   },
   {
     "id": "b15",
