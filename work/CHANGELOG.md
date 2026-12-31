@@ -105,3 +105,7 @@
 | 2026-12-31T03:36:25+00:00 | proj-project-fef44a | part_1 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
 | 2026-12-31T03:36:25+00:00 | proj-project-fef44a | part_2 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
 | 2026-12-31T03:36:25+00:00 | proj-project-fef44a | part_3 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
+| 2026-12-31T11:36:51+00:00 | proj-project-35a420 | part_1 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 2) | عدّى كل البوابات |
+| 2026-12-31T11:36:51+00:00 | proj-project-35a420 | part_2 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب واترفض (محاولات 3) | البوست طويل عن اللازم — خليه يتركب في شاشة واحدة. |
+| 2026-12-31T11:36:51+00:00 | proj-project-35a420 | part_3 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
+| 2026-12-31T11:36:51+00:00 | proj-project-35a420 | part_4 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 3) | عدّى كل البوابات |

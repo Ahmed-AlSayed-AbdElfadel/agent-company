@@ -6,16 +6,16 @@
     "mode": "live",
     "model": "gemini-3.5-flash-lite",
     "created_at": "2026-12-27T23:53:25+02:00",
-    "updated_at": "2026-12-31T03:36:26+00:00",
+    "updated_at": "2026-12-31T11:36:52+00:00",
     "usage": {
       "date": "2026-12-31",
-      "runs": 1
+      "runs": 2
     },
     "last_skip": {
       "at": "2026-12-29T04:25:27+00:00",
       "reason": "الحد اليومي خلص (24/24)"
     },
-    "last_cycle_end": "2026-12-31T03:36:26+00:00"
+    "last_cycle_end": "2026-12-31T11:36:52+00:00"
   },
   "departments": [
     {
@@ -60,10 +60,10 @@
     }
   ],
   "totals": {
-    "tasks_done": 41,
+    "tasks_done": 42,
     "tasks_failed": 6,
     "running": false,
-    "tokens_today": 10615
+    "tokens_today": 25146
   },
   "seats": [
     {
@@ -124,10 +124,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 65192,
-      "last_summary": "خطة 3 أجزاء: تصميم وتطوير نظام داخلي لاقترح وتقييم وموافقة على مهام الشركة الجديدة بناءً على الأعمال السابقة.",
-      "updated_at": "2026-12-31T03:36:26+00:00",
-      "tokens_today": 1488,
+      "tokens": 66764,
+      "last_summary": "خطة 4 أجزاء: تطوير نظام عربي متكامل لاقتراح وإدارة أعمال الشركة القادمة، وتوليد وصف صور المنتجات، ومقارنة الأدوات المجانية بناءً على الأرقام باللغة العربية الفص",
+      "updated_at": "2026-12-31T11:36:52+00:00",
+      "tokens_today": 1572,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -142,7 +142,7 @@
       "task": "",
       "tokens": 469,
       "last_summary": "مراجعة 2026-12-27: نقلل توكن المراجعة نفسها",
-      "updated_at": "2026-12-31T03:36:26+00:00",
+      "updated_at": "2026-12-31T11:36:52+00:00",
       "tokens_today": 0,
       "model": "gemini-3.1-flash-lite"
     },
@@ -158,7 +158,7 @@
       "task": "",
       "tokens": 2288,
       "last_summary": "هيكلة الواجهة الرئيسية HTML: اتقبل",
-      "updated_at": "2026-12-31T03:36:26+00:00",
+      "updated_at": "2026-12-31T11:36:52+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -174,7 +174,7 @@
       "task": "",
       "tokens": 6127,
       "last_summary": "تصميم",
-      "updated_at": "2026-12-31T03:36:26+00:00",
+      "updated_at": "2026-12-31T11:36:52+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -190,7 +190,7 @@
       "task": "",
       "tokens": 1975,
       "last_summary": "واجهة عرض ميزانية التوكينز اليومية: اتقبل",
-      "updated_at": "2026-12-31T03:36:26+00:00",
+      "updated_at": "2026-12-31T11:36:52+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -206,7 +206,7 @@
       "task": "",
       "tokens": 2334,
       "last_summary": "تنسيق الواجهة CSS: اتقبل",
-      "updated_at": "2026-12-31T03:36:26+00:00",
+      "updated_at": "2026-12-31T11:36:52+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -222,7 +222,7 @@
       "task": "",
       "tokens": 68424,
       "last_summary": "كود سكريبت لتوليد التقرير اليومي وتصديره: اتقبل",
-      "updated_at": "2026-12-31T03:36:26+00:00",
+      "updated_at": "2026-12-31T11:36:52+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -238,7 +238,7 @@
       "task": "",
       "tokens": 38746,
       "last_summary": "تعديل نظام مراقبة التوكنز ليعرض التنبيهات بالمصري: اتقبل",
-      "updated_at": "2026-12-31T03:36:26+00:00",
+      "updated_at": "2026-12-31T11:36:52+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -254,7 +254,7 @@
       "task": "",
       "tokens": 13893,
       "last_summary": "ملف التشغيل الرئيسي للبرنامج (CLI): اتقبل",
-      "updated_at": "2026-12-31T03:36:26+00:00",
+      "updated_at": "2026-12-31T11:36:52+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -270,7 +270,7 @@
       "task": "",
       "tokens": 67422,
       "last_summary": "مراقبة ميزانية التوكِنز اليومية والتنبيهات: اتقبل",
-      "updated_at": "2026-12-31T03:36:26+00:00",
+      "updated_at": "2026-12-31T11:36:52+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -284,10 +284,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 28397,
-      "last_summary": "نقطة الدخول الرئيسية: اتقبل",
-      "updated_at": "2026-12-31T03:36:26+00:00",
-      "tokens_today": 0,
+      "tokens": 36766,
+      "last_summary": "برنامج التشغيل الرئيسي للأنظمة: اتقبل",
+      "updated_at": "2026-12-31T11:36:52+00:00",
+      "tokens_today": 8369,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -300,10 +300,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 120397,
-      "last_summary": "3/3 معيار",
-      "updated_at": "2026-12-31T03:36:26+00:00",
-      "tokens_today": 1064,
+      "tokens": 123051,
+      "last_summary": "2/2 معيار",
+      "updated_at": "2026-12-31T11:36:52+00:00",
+      "tokens_today": 2654,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -316,10 +316,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 181184,
+      "tokens": 186716,
       "last_summary": "approve — 10/10",
-      "updated_at": "2026-12-31T03:36:26+00:00",
-      "tokens_today": 3140,
+      "updated_at": "2026-12-31T11:36:52+00:00",
+      "tokens_today": 5532,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -332,10 +332,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 21697,
-      "last_summary": "3/3 معيار",
-      "updated_at": "2026-12-31T03:36:26+00:00",
-      "tokens_today": 1375,
+      "tokens": 23472,
+      "last_summary": "2/2 معيار",
+      "updated_at": "2026-12-31T11:36:52+00:00",
+      "tokens_today": 1775,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -350,7 +350,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-31T03:36:26+00:00",
+      "updated_at": "2026-12-31T11:36:52+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -366,8 +366,8 @@
       "task": "",
       "tokens": 943,
       "last_summary": "اقتراح مهام جديدة للشركة: اتقبل",
-      "updated_at": "2026-12-31T03:36:26+00:00",
-      "tokens_today": 943,
+      "updated_at": "2026-12-31T11:36:52+00:00",
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -380,10 +380,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 15183,
+      "tokens": 19370,
       "last_summary": "ملخص",
-      "updated_at": "2026-12-31T03:36:26+00:00",
-      "tokens_today": 311,
+      "updated_at": "2026-12-31T11:36:52+00:00",
+      "tokens_today": 4187,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -398,7 +398,7 @@
       "task": "",
       "tokens": 3610,
       "last_summary": "دليل النبرة واللهجة المصرية الموحدة: اتقبل",
-      "updated_at": "2026-12-31T03:36:26+00:00",
+      "updated_at": "2026-12-31T11:36:52+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -414,8 +414,8 @@
       "task": "",
       "tokens": 4967,
       "last_summary": "آلية موافقة وترخيص المدير: اتقبل",
-      "updated_at": "2026-12-31T03:36:26+00:00",
-      "tokens_today": 955,
+      "updated_at": "2026-12-31T11:36:52+00:00",
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -430,7 +430,7 @@
       "task": "",
       "tokens": 2510,
       "last_summary": "قالب التقرير اليومي وتجميع البيانات: اتقبل",
-      "updated_at": "2026-12-31T03:36:26+00:00",
+      "updated_at": "2026-12-31T11:36:52+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -446,7 +446,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-31T03:36:26+00:00",
+      "updated_at": "2026-12-31T11:36:52+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -462,7 +462,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-31T03:36:26+00:00",
+      "updated_at": "2026-12-31T11:36:52+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -478,7 +478,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-31T03:36:26+00:00",
+      "updated_at": "2026-12-31T11:36:52+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -494,7 +494,7 @@
       "task": "",
       "tokens": 2418,
       "last_summary": "هيكل بيانات المنتج وتحليل المدخلات: اتقبل",
-      "updated_at": "2026-12-31T03:36:26+00:00",
+      "updated_at": "2026-12-31T11:36:52+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -508,10 +508,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 3159,
-      "last_summary": "تحديد قائمة الموديلات المجانية: اتقبل",
-      "updated_at": "2026-12-31T03:36:26+00:00",
-      "tokens_today": 0,
+      "tokens": 4216,
+      "last_summary": "مقارنة عروض الأدوات المجانية: اتقبل",
+      "updated_at": "2026-12-31T11:36:52+00:00",
+      "tokens_today": 1057,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -526,7 +526,7 @@
       "task": "",
       "tokens": 4855,
       "last_summary": "جدول مقارنة المعايير والأرقام: اتقبل",
-      "updated_at": "2026-12-31T03:36:26+00:00",
+      "updated_at": "2026-12-31T11:36:52+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -542,7 +542,7 @@
       "task": "",
       "tokens": 861,
       "last_summary": "اقترح 3 حاجات (معتمد للمراجعة)",
-      "updated_at": "2026-12-31T03:36:26+00:00",
+      "updated_at": "2026-12-31T11:36:52+00:00",
       "tokens_today": 0,
       "model": "gemma-4-26b-a4b-it"
     },
@@ -558,7 +558,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2026-12-31T03:36:26+00:00",
+      "updated_at": "2026-12-31T11:36:52+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -574,7 +574,7 @@
       "task": "",
       "tokens": 53627,
       "last_summary": "اختيار الموديل الأصلح وكتابة التقرير النهائي: اتقبل",
-      "updated_at": "2026-12-31T03:36:26+00:00",
+      "updated_at": "2026-12-31T11:36:52+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -590,7 +590,7 @@
       "task": "",
       "tokens": 56803,
       "last_summary": "برنامج التشغيل الرئيسي للصور والأوصاف: اتقبل",
-      "updated_at": "2026-12-31T03:36:26+00:00",
+      "updated_at": "2026-12-31T11:36:52+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -606,8 +606,8 @@
       "task": "",
       "tokens": 48327,
       "last_summary": "تطبيق سطر الأوامر الرئيسي: اتقبل",
-      "updated_at": "2026-12-31T03:36:26+00:00",
-      "tokens_today": 1339,
+      "updated_at": "2026-12-31T11:36:52+00:00",
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -622,7 +622,7 @@
       "task": "",
       "tokens": 20977,
       "last_summary": "نظام استكمال المهام بعد الانقطاع: اتقبل",
-      "updated_at": "2026-12-31T03:36:26+00:00",
+      "updated_at": "2026-12-31T11:36:52+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -638,7 +638,7 @@
       "task": "",
       "tokens": 18576,
       "last_summary": "تحديث بوابات الجودة بالمعايير المصرية: اتقبل",
-      "updated_at": "2026-12-31T03:36:26+00:00",
+      "updated_at": "2026-12-31T11:36:52+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     }
@@ -775,6 +775,69 @@
     }
   ],
   "handoffs": [
+    {
+      "id": "ho-7a8d6092cf",
+      "from": "orchestrator",
+      "to": "data_eng",
+      "label": "برنامج التشغيل الرئيسي للأنظمة",
+      "at": "2026-12-31T11:36:50+00:00"
+    },
+    {
+      "id": "ho-314e1d13e1",
+      "from": "orchestrator",
+      "to": "data_eng",
+      "label": "برنامج التشغيل الرئيسي للأنظمة",
+      "at": "2026-12-31T11:36:46+00:00"
+    },
+    {
+      "id": "ho-cf27b08466",
+      "from": "orchestrator",
+      "to": "data_eng",
+      "label": "برنامج التشغيل الرئيسي للأنظمة",
+      "at": "2026-12-31T11:35:44+00:00"
+    },
+    {
+      "id": "ho-433e28d0ae",
+      "from": "orchestrator",
+      "to": "data_eng",
+      "label": "قائمة اقتراح الأعمال الجديدة",
+      "at": "2026-12-31T11:35:40+00:00"
+    },
+    {
+      "id": "ho-b80d285659",
+      "from": "orchestrator",
+      "to": "writer",
+      "label": "توليد وصف وأفكار صور المنتجات",
+      "at": "2026-12-31T11:35:39+00:00"
+    },
+    {
+      "id": "ho-9ca65261a8",
+      "from": "orchestrator",
+      "to": "analyst",
+      "label": "مقارنة عروض الأدوات المجانية",
+      "at": "2026-12-31T11:35:39+00:00"
+    },
+    {
+      "id": "ho-e6dde87dd1",
+      "from": "orchestrator",
+      "to": "writer",
+      "label": "توليد وصف وأفكار صور المنتجات",
+      "at": "2026-12-31T11:35:38+00:00"
+    },
+    {
+      "id": "ho-a0e16a65a0",
+      "from": "orchestrator",
+      "to": "data_eng",
+      "label": "قائمة اقتراح الأعمال الجديدة",
+      "at": "2026-12-31T11:35:38+00:00"
+    },
+    {
+      "id": "ho-faca95d087",
+      "from": "orchestrator",
+      "to": "writer",
+      "label": "توليد وصف وأفكار صور المنتجات",
+      "at": "2026-12-31T11:35:37+00:00"
+    },
     {
       "id": "ho-0ef2ce4f4f",
       "from": "orchestrator",
@@ -991,112 +1054,58 @@
       "to": "backend",
       "label": "كود سكريبت لتوليد التقرير اليومي وتصديره",
       "at": "2026-12-29T09:19:45+00:00"
-    },
-    {
-      "id": "ho-62a644f15b",
-      "from": "orchestrator",
-      "to": "growth",
-      "label": "قالب التقرير اليومي وتجميع البيانات",
-      "at": "2026-12-29T09:19:44+00:00"
-    },
-    {
-      "id": "ho-67afcb9994",
-      "from": "orchestrator",
-      "to": "analyst",
-      "label": "استخراج حالة الطلبات والأجزاء المرفوضة من لوحة الطلبات",
-      "at": "2026-12-29T09:19:44+00:00"
-    },
-    {
-      "id": "ho-b9103aeb40",
-      "from": "orchestrator",
-      "to": "frontend",
-      "label": "برنامج التشغيل الرئيسي للذاكرة",
-      "at": "2026-12-29T08:47:11+00:00"
-    },
-    {
-      "id": "ho-0450eac496",
-      "from": "orchestrator",
-      "to": "android",
-      "label": "دالة قراءة الذاكرة في الطلب الجديد",
-      "at": "2026-12-29T08:46:48+00:00"
-    },
-    {
-      "id": "ho-5452e30187",
-      "from": "orchestrator",
-      "to": "app_eng",
-      "label": "هيكل قاعدة بيانات الذاكرة",
-      "at": "2026-12-29T08:46:47+00:00"
-    },
-    {
-      "id": "ho-6c2ddf9f57",
-      "from": "orchestrator",
-      "to": "app_eng",
-      "label": "ملف التشغيل الرئيسي للبحث والتحليل",
-      "at": "2026-12-29T08:22:14+00:00"
-    },
-    {
-      "id": "ho-0d8d7fef2b",
-      "from": "orchestrator",
-      "to": "ux",
-      "label": "مستودعات واجهات المستخدم",
-      "at": "2026-12-29T08:21:41+00:00"
-    },
-    {
-      "id": "ho-f366edd23f",
-      "from": "orchestrator",
-      "to": "software_eng",
-      "label": "أداة فحص الصلاحيات الأساسية",
-      "at": "2026-12-29T08:21:40+00:00"
-    },
-    {
-      "id": "ho-9a9efe2ea3",
-      "from": "orchestrator",
-      "to": "devops",
-      "label": "استراتيجية وكيل الأمن للمشاريع المفتوحة",
-      "at": "2026-12-29T08:21:39+00:00"
     }
   ],
   "last_run": {
-    "id": "run-20261231-033615-b6e2",
-    "request": "قايمة شغل الشركة: الشركة تقترح شغلها الجاي لوحدها والمدير يوافق أو يرفض.",
-    "goal": "تصميم وتطوير نظام داخلي لاقترح وتقييم وموافقة على مهام الشركة الجديدة بناءً على الأعمال السابقة.",
+    "id": "run-20261231-113532-c110",
+    "request": "عربي كامل: الطلب والمخرج والتقارير كلها عربي من غير خلط.",
+    "goal": "تطوير نظام عربي متكامل لاقتراح وإدارة أعمال الشركة القادمة، وتوليد وصف صور المنتجات، ومقارنة الأدوات المجانية بناءً على الأرقام باللغة العربية الفصحى فقط.",
     "status": "partial",
-    "at": "2026-12-31T03:36:26+00:00",
-    "deliverable": "outputs/run-20261231-033615-b6e2.md",
+    "at": "2026-12-31T11:36:52+00:00",
+    "deliverable": "outputs/run-20261231-113532-c110.md",
     "tokens": 0,
     "error": "",
     "missing": [
-      "تطوير واجهة مستخدم رسومية متقدمة.",
-      "ربط النظام بقواعد بيانات خارجية حية."
+      "توليد وصف وأفكار صور المنتجات",
+      "تطوير واجهة مستخدم رسومية شاملة في هذه المرحلة",
+      "استخدام أي لغات أخرى غير اللغة العربية في التقارير أو المخرجات"
     ],
     "parts": [
       {
-        "title": "اقتراح مهام جديدة للشركة",
+        "title": "قائمة اقتراح الأعمال الجديدة",
         "verdict": "approved",
         "score": 9,
-        "attempts": 1,
-        "seat": "pentest",
+        "attempts": 2,
+        "seat": "data_eng",
         "kind": "list"
       },
       {
-        "title": "آلية موافقة وترخيص المدير",
-        "verdict": "approved",
-        "score": 9,
-        "attempts": 1,
-        "seat": "ads",
-        "kind": "steps"
+        "title": "توليد وصف وأفكار صور المنتجات",
+        "verdict": "rejected",
+        "score": 0,
+        "attempts": 3,
+        "seat": "writer",
+        "kind": "shop_post"
       },
       {
-        "title": "تطبيق سطر الأوامر الرئيسي",
+        "title": "مقارنة عروض الأدوات المجانية",
         "verdict": "approved",
         "score": 10,
         "attempts": 1,
-        "seat": "android",
+        "seat": "analyst",
+        "kind": "table"
+      },
+      {
+        "title": "برنامج التشغيل الرئيسي للأنظمة",
+        "verdict": "approved",
+        "score": 10,
+        "attempts": 3,
+        "seat": "data_eng",
         "kind": "code"
       }
     ]
   },
-  "server_time": "2026-12-31T03:36:26+00:00",
+  "server_time": "2026-12-31T11:36:52+00:00",
   "settings": {
     "model": "gemini-3.5-flash-lite",
     "candidates": 1,
@@ -1114,6 +1123,10 @@
   "candidates": 1,
   "recent_requests": [
     {
+      "at": "2026-12-31T11:36:52+00:00",
+      "request": "عربي كامل: الطلب والمخرج والتقارير كلها عربي من غير خلط."
+    },
+    {
       "at": "2026-12-31T03:36:26+00:00",
       "request": "قايمة شغل الشركة: الشركة تقترح شغلها الجاي لوحدها والمدير يوافق أو يرفض."
     },
@@ -1128,10 +1141,6 @@
     {
       "at": "2026-12-30T09:58:20+00:00",
       "request": "توحيد اللغة: كل مخرج عربي مصري بنفس النبرة."
-    },
-    {
-      "at": "2026-12-30T02:46:07+00:00",
-      "request": "بوابات جودة لكل نوع تسليم: كود، جدول، تصميم، بوست متجر، دليل."
     }
   ]
 }

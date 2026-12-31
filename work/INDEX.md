@@ -103,6 +103,17 @@
 | دالة قراءة الذاكرة في الطلب الجديد | proj-project-29df27/part_2 | android | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-29df27/part_2/test_part.py |
 | برنامج التشغيل الرئيسي للذاكرة | proj-project-29df27/part_3 | frontend | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-29df27/part_3/test_part.py |
 
+## proj-project-35a420 — عربي كامل: الطلب والمخرج والتقارير كلها عربي من غير خلط.
+
+الطلب: عربي كامل: الطلب والمخرج والتقارير كلها عربي من غير خلط.
+
+| الجزء | الفولدر | الوكيل | الحالة | ملفات | اختبار |
+|-------|---------|--------|--------|-------|--------|
+| قائمة اقتراح الأعمال الجديدة | proj-project-35a420/part_1 | data_eng | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-35a420/part_1/test_part.py |
+| توليد وصف وأفكار صور المنتجات | proj-project-35a420/part_2 | writer | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-35a420/part_2/test_part.py |
+| مقارنة عروض الأدوات المجانية | proj-project-35a420/part_3 | analyst | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-35a420/part_3/test_part.py |
+| برنامج التشغيل الرئيسي للأنظمة | proj-project-35a420/part_4 | data_eng | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-35a420/part_4/test_part.py |
+
 ## proj-project-5bb74c — بوابة التصميم الأول: اتأكد إن كل طلب بناء بيطلع تصميم بصور ق
 
 الطلب: بوابة التصميم الأول: اتأكد إن كل طلب بناء بيطلع تصميم بصور قبل أي كود، واكتب في التقرير إن ده حصل.

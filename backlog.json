@@ -155,8 +155,11 @@
   {
     "id": "b21",
     "request": "عربي كامل: الطلب والمخرج والتقارير كلها عربي من غير خلط.",
-    "status": "pending",
-    "note": ""
+    "status": "in_progress",
+    "note": "",
+    "run_id": "run-20261231-113532-c110",
+    "deliverable": "outputs/run-20261231-113532-c110.md",
+    "finished_at": "2026-12-31T11:36:52+00:00"
   },
   {
     "id": "b22",

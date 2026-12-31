@@ -1,0 +1,11 @@
+{
+  "seat": "writer",
+  "verdict": "rejected",
+  "attempts": 3,
+  "score": 0,
+  "reasons": [
+    "البوست طويل عن اللازم — خليه يتركب في شاشة واحدة."
+  ],
+  "kind": "shop_post",
+  "updated_at": "2026-12-31T11:36:51+00:00"
+}
