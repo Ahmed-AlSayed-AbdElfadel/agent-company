@@ -173,6 +173,16 @@
 | أداة فحص الصلاحيات الأساسية | proj-project-e82670/part-3 | None | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-e82670/part-3/test_part.py |
 | ملف التشغيل الرئيسي للبحث والتحليل | proj-project-e82670/part-4 | app_eng | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-e82670/part-4/test_part.py |
 
+## proj-project-fef44a — قايمة شغل الشركة: الشركة تقترح شغلها الجاي لوحدها والمدير يو
+
+الطلب: قايمة شغل الشركة: الشركة تقترح شغلها الجاي لوحدها والمدير يوافق أو يرفض.
+
+| الجزء | الفولدر | الوكيل | الحالة | ملفات | اختبار |
+|-------|---------|--------|--------|-------|--------|
+| اقتراح مهام جديدة للشركة | proj-project-fef44a/part_1 | pentest | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-fef44a/part_1/test_part.py |
+| آلية موافقة وترخيص المدير | proj-project-fef44a/part_2 | ads | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-fef44a/part_2/test_part.py |
+| تطبيق سطر الأوامر الرئيسي | proj-project-fef44a/part_3 | android | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-fef44a/part_3/test_part.py |
+
 ## وظيفة كل ملف
 
 - `part.md` — التسليم نفسه — المحتوى اللي بيتقرا
