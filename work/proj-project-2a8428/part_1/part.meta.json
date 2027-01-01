@@ -1,0 +1,11 @@
+{
+  "seat": "devops",
+  "verdict": "rejected",
+  "attempts": 3,
+  "score": 5,
+  "reasons": [
+    "اختبارات الكود فشلت:     ^^^^^^^^^^^^^^^^^^ /   File \"/tmp/tmp4tm72dpo/part.py\", line 40, in <module> /     from __main__ import ChairDataStructure / ImportError: cannot import name 'ChairDataStructure' from '__main__' (/tmp/tmp4tm72dpo/test_part.py)"
+  ],
+  "kind": "code",
+  "updated_at": "2027-01-01T15:58:32+00:00"
+}

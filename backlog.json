@@ -182,8 +182,11 @@
   {
     "id": "b25",
     "request": "لوحة مكتب: كل كرسي وحالته وآخر شغله ونتيجته.",
-    "status": "pending",
-    "note": ""
+    "status": "in_progress",
+    "note": "",
+    "run_id": "run-20270101-155814-a5eb",
+    "deliverable": "outputs/run-20270101-155814-a5eb.md",
+    "finished_at": "2027-01-01T15:58:34+00:00"
   },
   {
     "id": "b26",

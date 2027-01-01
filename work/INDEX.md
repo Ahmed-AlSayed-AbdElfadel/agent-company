@@ -103,6 +103,16 @@
 | دالة قراءة الذاكرة في الطلب الجديد | proj-project-29df27/part_2 | android | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-29df27/part_2/test_part.py |
 | برنامج التشغيل الرئيسي للذاكرة | proj-project-29df27/part_3 | frontend | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-29df27/part_3/test_part.py |
 
+## proj-project-2a8428 — لوحة مكتب: كل كرسي وحالته وآخر شغله ونتيجته.
+
+الطلب: لوحة مكتب: كل كرسي وحالته وآخر شغله ونتيجته.
+
+| الجزء | الفولدر | الوكيل | الحالة | ملفات | اختبار |
+|-------|---------|--------|--------|-------|--------|
+| هيكل بيانات الكراسي والحالة | proj-project-2a8428/part_1 | devops | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-2a8428/part_1/test_part.py |
+| واجهة سطر الأوامر التشغيلية الرئيسية | proj-project-2a8428/part_2 | mobile | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-2a8428/part_2/test_part.py |
+| قائمة متطلبات البيانات والمواصفات | proj-project-2a8428/part_3 | graphic | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-2a8428/part_3/test_part.py |
+
 ## proj-project-35a420 — عربي كامل: الطلب والمخرج والتقارير كلها عربي من غير خلط.
 
 الطلب: عربي كامل: الطلب والمخرج والتقارير كلها عربي من غير خلط.
