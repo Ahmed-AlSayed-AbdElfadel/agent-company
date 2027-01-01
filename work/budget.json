@@ -1,7 +1,7 @@
 {
   "date": "2027-01-01",
   "used": {
-    "gemini-3.5-flash-lite": 11
+    "gemini-3.5-flash-lite": 25
   },
   "plan": {
     "orchestrator": "gemini-3.5-flash-lite",

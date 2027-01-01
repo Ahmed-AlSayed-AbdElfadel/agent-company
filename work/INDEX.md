@@ -173,6 +173,16 @@
 | كتابة وصف المنتج الجاهز للنشر | proj-project-b17c71/part-3 | ads | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-b17c71/part-3/test_part.py |
 | برنامج التشغيل الرئيسي للصور والأوصاف | proj-project-b17c71/part-4 | app_eng | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-b17c71/part-4/test_part.py |
 
+## proj-project-b8fe64 — اختبار انقطاع متعمد: الشركة تفشّل نفسها وتتأكد إن الفشل بيبا
+
+الطلب: اختبار انقطاع متعمد: الشركة تفشّل نفسها وتتأكد إن الفشل بيبان.
+
+| الجزء | الفولدر | الوكيل | الحالة | ملفات | اختبار |
+|-------|---------|--------|--------|-------|--------|
+| تصميم سيناريو الانقطاع المتعمد | proj-project-b8fe64/part_1 | analyst | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-b8fe64/part_1/test_part.py |
+| تنفيذ سكريبت اختبار الفشل | proj-project-b8fe64/part_2 | android | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-b8fe64/part_2/test_part.py |
+| تقرير رصد الفشل | proj-project-b8fe64/part_3 | cyber | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-b8fe64/part_3/test_part.py |
+
 ## proj-project-e82670 — بحث من جيت هب: الشركة تدوّر على مشاريع مفتوحة شبه اللي بتعمل
 
 الطلب: بحث من جيت هب: الشركة تدوّر على مشاريع مفتوحة شبه اللي بتعمله وتاخد منها أفكار أو كود مفيد.
