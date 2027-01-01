@@ -164,8 +164,11 @@
   {
     "id": "b22",
     "request": "حماية من التكرار: نفس الطلب مرتين مايعملش شغل مكرر ولا يحرق توكنز.",
-    "status": "pending",
-    "note": ""
+    "status": "in_progress",
+    "note": "",
+    "run_id": "run-20270101-001948-ae94",
+    "deliverable": "outputs/run-20270101-001948-ae94.md",
+    "finished_at": "2027-01-01T00:20:04+00:00"
   },
   {
     "id": "b24",

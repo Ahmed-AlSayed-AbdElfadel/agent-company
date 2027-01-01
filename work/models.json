@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T03:36:15+00:00",
+  "at": "2027-01-01T00:19:47+00:00",
   "count": 39,
   "models": [
     "gemma-4-26b-a4b-it",
@@ -51,12 +51,14 @@
       "listed": true
     },
     "gemini-3.6-flash": {
-      "ok": true,
-      "sample": "تم",
+      "ok": false,
+      "http": 0,
+      "error": "The read operation timed out",
       "listed": true
     },
     "gemini-3-flash-preview": {
-      "skipped": "مش محتاجينه — اللي قبله رد فعلًا",
+      "ok": true,
+      "sample": "تم",
       "listed": true
     },
     "gemini-3.1-flash-lite": {
@@ -74,11 +76,11 @@
   },
   "media": {},
   "structured": {
-    "gemini-3.6-flash": {
+    "gemini-3-flash-preview": {
       "ok": true,
       "sample": "{\"ok\":true,\"note\":\"تم\"}"
     }
   },
-  "winner": "gemini-3.6-flash",
+  "winner": "gemini-3-flash-preview",
   "list_error": null
 }

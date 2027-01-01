@@ -184,6 +184,16 @@
 | أداة فحص الصلاحيات الأساسية | proj-project-e82670/part-3 | None | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-e82670/part-3/test_part.py |
 | ملف التشغيل الرئيسي للبحث والتحليل | proj-project-e82670/part-4 | app_eng | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-e82670/part-4/test_part.py |
 
+## proj-project-f3a4f6 — حماية من التكرار: نفس الطلب مرتين مايعملش شغل مكرر ولا يحرق 
+
+الطلب: حماية من التكرار: نفس الطلب مرتين مايعملش شغل مكرر ولا يحرق توكنز.
+
+| الجزء | الفولدر | الوكيل | الحالة | ملفات | اختبار |
+|-------|---------|--------|--------|-------|--------|
+| تصميم خوارزمية فحص التكرار | proj-project-f3a4f6/part_1 | windows | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-f3a4f6/part_1/test_part.py |
+| واجهة سطر الأوامر الرئيسية لنظام الحماية | proj-project-f3a4f6/part_2 | data_eng | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-f3a4f6/part_2/test_part.py |
+| دليل الاستخدام وسياسة التعامل مع الطلبات المكررة | proj-project-f3a4f6/part_3 | ads | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-f3a4f6/part_3/test_part.py |
+
 ## proj-project-fef44a — قايمة شغل الشركة: الشركة تقترح شغلها الجاي لوحدها والمدير يو
 
 الطلب: قايمة شغل الشركة: الشركة تقترح شغلها الجاي لوحدها والمدير يوافق أو يرفض.
