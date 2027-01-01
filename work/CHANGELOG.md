@@ -118,3 +118,5 @@
 | 2027-01-01T15:58:32+00:00 | proj-project-2a8428 | part_1 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب واترفض (محاولات 3) | اختبارات الكود فشلت:     ^^^^^^^^^^^^^^^^^^ /   File "/tmp/tmp4tm72dpo/part.py", line 40, in <module> /     from __main__ import ChairDataStructure / ImportErro |
 | 2027-01-01T15:58:32+00:00 | proj-project-2a8428 | part_2 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
 | 2027-01-01T15:58:32+00:00 | proj-project-2a8428 | part_3 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
+| 2027-01-01T22:06:59+00:00 | proj-project-9a525a | part-1 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
+| 2027-01-01T22:06:59+00:00 | proj-project-9a525a | part-2 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |

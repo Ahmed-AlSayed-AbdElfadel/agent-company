@@ -191,8 +191,11 @@
   {
     "id": "b26",
     "request": "متابعة الطلبات الناقصة: تفتح الطلبات اللي اتقفلت ناقصة وتكمّلها.",
-    "status": "pending",
-    "note": ""
+    "status": "in_progress",
+    "note": "",
+    "run_id": "run-20270101-220651-d79a",
+    "deliverable": "outputs/run-20270101-220651-d79a.md",
+    "finished_at": "2027-01-01T22:07:00+00:00"
   },
   {
     "id": "b27",

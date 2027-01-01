@@ -153,6 +153,15 @@
 | جدول مقارنة المعايير والأرقام | proj-project-6dd5d1/part_2 | prompt_eng | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-6dd5d1/part_2/test_part.py |
 | اختيار الموديل الأصلح وكتابة التقرير النهائي | proj-project-6dd5d1/part_3 | software_eng | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-6dd5d1/part_3/test_part.py |
 
+## proj-project-9a525a — متابعة الطلبات الناقصة: تفتح الطلبات اللي اتقفلت ناقصة وتكمّ
+
+الطلب: متابعة الطلبات الناقصة: تفتح الطلبات اللي اتقفلت ناقصة وتكمّلها.
+
+| الجزء | الفولدر | الوكيل | الحالة | ملفات | اختبار |
+|-------|---------|--------|--------|-------|--------|
+| فحص وتحديد الطلبات الناقصة | proj-project-9a525a/part-1 | analyst | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-9a525a/part-1/test_part.py |
+| ملف التشغيل الرئيسي للطلبات الناقصة main.py | proj-project-9a525a/part-2 | frontend | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-9a525a/part-2/test_part.py |
+
 ## proj-project-9bcfff — بوابات جودة لكل نوع تسليم: كود، جدول، تصميم، بوست متجر، دليل
 
 الطلب: بوابات جودة لكل نوع تسليم: كود، جدول، تصميم، بوست متجر، دليل.
