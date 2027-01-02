@@ -1,0 +1,11 @@
+{
+  "seat": "devops",
+  "verdict": "rejected",
+  "attempts": 3,
+  "score": 0,
+  "reasons": [
+    "اختبارات الكود فشلت:   File \"/tmp/tmpleojueeg/test_part.py\", line 15, in run_tests /     assert update_part_status(db, 1, \"مكتمل\") == True /            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ / AssertionError"
+  ],
+  "kind": "code",
+  "updated_at": "2027-01-02T09:39:18+00:00"
+}

@@ -124,3 +124,6 @@
 | 2027-01-02T02:43:05+00:00 | proj-project-d5cb08 | part_2 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
 | 2027-01-02T02:43:05+00:00 | proj-project-d5cb08 | part_3 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
 | 2027-01-02T02:43:05+00:00 | proj-project-d5cb08 | part_4 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
+| 2027-01-02T09:39:18+00:00 | proj-project-89f9f8 | part_1 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
+| 2027-01-02T09:39:18+00:00 | proj-project-89f9f8 | part_2 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب (محاولات 1) | عدّى كل البوابات |
+| 2027-01-02T09:39:18+00:00 | proj-project-89f9f8 | part_3 | part.md، part.spec.json، part.meta.json، test_part.py | اتكتب واترفض (محاولات 3) | اختبارات الكود فشلت:   File "/tmp/tmpleojueeg/test_part.py", line 15, in run_tests /     assert update_part_status(db, 1, "مكتمل") == True /            ^^^^^^^^ |

@@ -153,6 +153,16 @@
 | جدول مقارنة المعايير والأرقام | proj-project-6dd5d1/part_2 | prompt_eng | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-6dd5d1/part_2/test_part.py |
 | اختيار الموديل الأصلح وكتابة التقرير النهائي | proj-project-6dd5d1/part_3 | software_eng | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-6dd5d1/part_3/test_part.py |
 
+## proj-project-89f9f8 — تنبيه تليجرام: أول ما تسليم يخلص أو جزء يترفض.
+
+الطلب: تنبيه تليجرام: أول ما تسليم يخلص أو جزء يترفض.
+
+| الجزء | الفولدر | الوكيل | الحالة | ملفات | اختبار |
+|-------|---------|--------|--------|-------|--------|
+| إعداد بوت تليجرام ووظيفة الإرسال الأساسية | proj-project-89f9f8/part_1 | data_eng | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-89f9f8/part_1/test_part.py |
+| قائمة أحداث النظام المطلوبة للتنبيه | proj-project-89f9f8/part_2 | backend | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-89f9f8/part_2/test_part.py |
+| تكامل التنبيهات مع حالة لوحة المكتب والتسليمات | proj-project-89f9f8/part_3 | devops | rejected | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-89f9f8/part_3/test_part.py |
+
 ## proj-project-9a525a — متابعة الطلبات الناقصة: تفتح الطلبات اللي اتقفلت ناقصة وتكمّ
 
 الطلب: متابعة الطلبات الناقصة: تفتح الطلبات اللي اتقفلت ناقصة وتكمّلها.

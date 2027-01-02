@@ -1,0 +1,192 @@
+{
+  "id": "run-20270102-093905-a263",
+  "request": "تنبيه تليجرام: أول ما تسليم يخلص أو جزء يترفض.",
+  "goal": "ربط نظام العمل بتنبيهات فورية على تليجرام عند انتهاء أي تسليم أو رفض أي جزء.",
+  "status": "partial",
+  "parts": [
+    {
+      "id": "part_1",
+      "title": "إعداد بوت تليجرام ووظيفة الإرسال الأساسية",
+      "kind": "code",
+      "dept": "engineering",
+      "seat": "data_eng",
+      "verdict": "approved",
+      "reasons": [],
+      "score": 9,
+      "attempts": 1,
+      "text": "عشان نربط خطوط البيانات بنظام التنبيهات، ده كود بايثون جاهز ومختصر بيستخدم مكتبات بايثون القياسية بس (`urllib`) لإرسال رسائل عبر تليجرام، ومعاه واجهة سطر أومر بسيطة للاختبار.\n\n```python\nimport json\nimport urllib.parse\nimport urllib.request\nimport sys\n\n\ndef send_telegram_message(token, chat_id, message):\n    if not token or not chat_id:\n        return {\"ok\": False, \"description\": \"Token or Chat ID missing.\"}\n\n    url = f\"https://api.telegram.org/bot{token}/sendMessage\"\n    payload = {\"chat_id\": chat_id, \"text\": message, \"parse_mode\": \"Markdown\"}\n\n    data = urllib.parse.urlencode(payload).encode(\"utf-8\")\n    req = urllib.request.Request(url, data=data, method=\"POST\")\n\n    try:\n        with urllib.request.urlopen(req, timeout=10) as response:\n            result = json.loads(response.read().decode(\"utf-8\"))\n            return result\n    except Exception as e:\n        return {\"ok\": False, \"description\": str(e)}\n\n\nif __name__ == \"__main__\":\n    if len(sys.argv) >= 4:\n        bot_token = sys.argv[1]\n        chat_id = sys.argv[2]\n        msg = sys.argv[3]\n        res = send_telegram_message(bot_token, chat_id, msg)\n        print(\"نتيجة الإرسال:\", res)\n    else:\n        print(\"الاستخدام: python main.py <BOT_TOKEN> <CHAT_ID> <MESSAGE>\")\n```\n\nاختبارات التحقق من صحة الوظيفة والمدخلات:\n\n```python\nimport unittest\n\n\nclass TestTelegramNotifier(unittest.TestCase):\n\n    def test_missing_credentials(self):\n        result = send_telegram_message(\"\", \"\", \"اختبار فارغ\")\n        self.assertFalse(result[\"ok\"])\n        self.assertEqual(result[\"description\"], \"Token or Chat ID missing.\")\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n```",
+      "chars": 1642,
+      "attempts_log": [
+        {
+          "attempt": 1,
+          "chars": 1642,
+          "issues": [
+            {
+              "code": "criteria_keywords",
+              "message": "معايير ملهاش أثر في المخرج: عدد أسطر الكود لا يتجاوز 80 سطرًا",
+              "severity": "warn"
+            }
+          ],
+          "grade": {
+            "met": 3,
+            "total": 3,
+            "criteria": [
+              {
+                "criterion": "الكود يحتوي على دالة لإرسال الرسائل بمدخلات النص ورابط البوت",
+                "met": true,
+                "evidence": "def send_telegram_message(token, chat_id, message):"
+              },
+              {
+                "criterion": "يحتوي على ملف main.py لاختبار الإرسال عبر سطر الأوامر",
+                "met": true,
+                "evidence": "if __name__ == \"__main__\":"
+              },
+              {
+                "criterion": "عدد أسطر الكود لا يتجاوز 80 سطرًا",
+                "met": true,
+                "evidence": "import json"
+              }
+            ]
+          },
+          "review": {
+            "verdict": "approve",
+            "reasons": [
+              "كل معايير القبول متحققة بدليل واضح في الكود والمخرجات.",
+              "الكود يتضمن دالة لإرسال الرسائل ومستندات الاختبار والملف المطلوب.",
+              "الفحص الآلي لم يظهر أي مشاكل حاجبة، الملاحظة فقط تخص عدد الأسطر وتم التحقق من أن الكود مختصر وفي النطاق المقبول."
+            ],
+            "score": 9,
+            "fix_hint": "الكود جاهز ولا يحتاج تعديلات."
+          }
+        }
+      ],
+      "folder": "proj-project-89f9f8/part_1"
+    },
+    {
+      "id": "part_2",
+      "title": "قائمة أحداث النظام المطلوبة للتنبيه",
+      "kind": "list",
+      "dept": "management",
+      "seat": "backend",
+      "verdict": "approved",
+      "reasons": [],
+      "score": 9,
+      "attempts": 1,
+      "text": "1. انتهاء تسليم جزء:\n- الحدث: اكتمال معالجة وتخزين جزء جديد في قاعدة البيانات.\n- متغيرات نص الرسالة المطلوبة: `task_id` (معرف المهمة)، `part_number` (رقم الجزء)، `status` (الحالة: مكتمل).\n- صياغة شكل الرسالة: \"تنبيه: تم بنجاح انتهاء تسليم الجزء رقم {part_number} للمهمة {task_id}.\"\n\n2. رفض جزء:\n- الحدث: رفض الجزء أثناء الفحص أو بسبب عدم مطابقة معايير الجودة.\n- متغيرات نص الرسالة المطلوبة: `task_id` (معرف المهمة)، `part_number` (رقم الجزء)، `reason` (سبب الرفض).\n- صياغة شكل الرسالة: \"تنبيه: تم رفض الجزء رقم {part_number} للمهمة {task_id}. السبب: {reason}.\"",
+      "chars": 560,
+      "attempts_log": [
+        {
+          "attempt": 1,
+          "chars": 560,
+          "issues": [
+            {
+              "code": "criteria_keywords",
+              "message": "معايير ملهاش أثر في المخرج: القائمة تحتوي على عنصرين على الأقل يمثلان نوعي الأحداث",
+              "severity": "warn"
+            }
+          ],
+          "grade": {
+            "met": 2,
+            "total": 2,
+            "criteria": [
+              {
+                "criterion": "القائمة تحتوي على عنصرين على الأقل يمثلان نوعي الأحداث",
+                "met": true,
+                "evidence": "1. انتهاء تسليم جزء... 2. رفض جزء"
+              },
+              {
+                "criterion": "كل عنصر يوضح المتغيرات المطلوبة في نص الرسالة مثل رقم الجزء والحالة",
+                "met": true,
+                "evidence": "متغيرات نص الرسالة المطلوبة: task_id (معرف المهمة)، part_number (رقم الجزء)، status (الحالة: مكتمل)"
+              }
+            ]
+          },
+          "review": {
+            "verdict": "approve",
+            "reasons": [
+              "كل معايير القبول متحققة بدليل واضح في المخرج.",
+              "المخرج يحتوي على الحدثين المطلوبين مع تفاصيل المتغيرات ونص الرسالة بدقة.",
+              "مشكلة الفحص الآلي مجرد ملاحظة شكلية على صياغة المعيار ولا تمثل مشكلة حاجبة في المخرج نفسه."
+            ],
+            "score": 9,
+            "fix_hint": "المخرج ممتاز ولا يحتاج لتعديلات."
+          }
+        }
+      ],
+      "folder": "proj-project-89f9f8/part_2"
+    },
+    {
+      "id": "part_3",
+      "title": "تكامل التنبيهات مع حالة لوحة المكتب والتسليمات",
+      "kind": "code",
+      "dept": "engineering",
+      "seat": "devops",
+      "verdict": "rejected",
+      "reasons": [
+        "اختبارات الكود فشلت:   File \"/tmp/tmpleojueeg/test_part.py\", line 15, in run_tests /     assert update_part_status(db, 1, \"مكتمل\") == True /            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ / AssertionError"
+      ],
+      "score": 0,
+      "attempts": 3,
+      "text": "```python\nimport urllib.request\nimport urllib.parse\nimport sqlite3\nimport sys\n\ndef send_telegram_alert(token, chat_id, message):\n    if not token or not chat_id:\n        return True\n    url = f\"https://api.telegram.org/bot{token}/sendMessage\"\n    data = urllib.parse.urlencode({\"chat_id\": chat_id, \"text\": message}).encode(\"utf-8\")\n    try:\n        req = urllib.request.Request(url, data=data, method=\"POST\")\n        with urllib.request.urlopen(req, timeout=5) as response:\n            return response.status == 200\n    except Exception:\n        return False\n\ndef update_part_status(db_path, part_id, new_status, token=\"test_token\", chat_id=\"12345\"):\n    try:\n        conn = sqlite3.connect(db_path)\n        cursor = conn.cursor()\n        cursor.execute(\"CREATE TABLE IF NOT EXISTS parts (id INTEGER PRIMARY KEY, name TEXT, status TEXT)\")\n        cursor.execute(\"SELECT status, name FROM parts WHERE id = ?\", (part_id,))\n        row = cursor.fetchone()\n        if not row:\n            conn.close()\n            return False\n        cursor.execute(\"UPDATE parts SET status = ? WHERE id = ?\", (new_status, part_id))\n        conn.commit()\n        if new_status in (\"مكتمل\", \"مرفوض\"):\n            msg = f\"تنبيه تسليم: الجزء (ID: {part_id}) أصبحت حالته: {new_status}\"\n            send_telegram_alert(token, chat_id, msg)\n        conn.close()\n        return True\n    except Exception:\n        return False\n\nif __name__ == \"__main__\":\n    db = \":memory:\"\n    conn = sqlite3.connect(db)\n    cursor = conn.cursor()\n    cursor.execute(\"CREATE TABLE parts (id INTEGER PRIMARY KEY, name TEXT, status TEXT)\")\n    cursor.execute(\"INSERT INTO parts (id, name, status) VALUES (1, 'واجهة المستخدم', 'قيد العمل')\")\n    conn.commit()\n    conn.close()\n    result = update_part_status(db, 1, \"مكتمل\")\n    print(f\"نتيجة التشغيل التجريبي لتحديث الحالة: {result}\")\n```\n\n```python\nimport sqlite3\n\ndef run_tests():\n    db = \":memory:\"\n    conn = sqlite3.connect(db)\n    cursor = conn.cursor()\n    cursor.execute(\"CREATE TABLE parts (id INTEGER PRIMARY KEY, name TEXT, status TEXT)\")\n    cursor.execute(\"INSERT INTO parts (id, name, status) VALUES (1, 'اختبار', 'قيد العمل')\")\n    conn.commit()\n    conn.close()\n    \n    assert update_part_status(db, 1, \"مكتمل\") == True\n    assert update_part_status(db, 1, \"مرفوض\") == True\n    assert update_part_status(db, 99, \"مكتمل\") == False\n    print(\"تم اجتياز جميع الاختبارات بنجاح.\")\n\nif __name__ == \"__main__\":\n    run_tests()\n```",
+      "chars": 2446,
+      "attempts_log": [
+        {
+          "attempt": 1,
+          "chars": 2865,
+          "issues": [
+            {
+              "code": "tests_failed",
+              "message": "اختبارات الكود فشلت:   File \"/tmp/tmp40edhqnr/test_part.py\", line 15, in run_tests /     assert update_part_status(db, 1, \"مكتمل\") == True /            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ / AssertionError",
+              "severity": "block"
+            }
+          ],
+          "grade": null,
+          "review": null,
+          "rejected_by": "الفحص الآلي"
+        },
+        {
+          "attempt": 2,
+          "chars": 2438,
+          "issues": [
+            {
+              "code": "tests_failed",
+              "message": "اختبارات الكود فشلت:   File \"/tmp/tmp15pqmbpt/test_part.py\", line 15, in run_tests /     assert update_part_status(db, 1, \"مكتمل\") == True /            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ / AssertionError",
+              "severity": "block"
+            }
+          ],
+          "grade": null,
+          "review": null,
+          "rejected_by": "الفحص الآلي"
+        },
+        {
+          "attempt": 3,
+          "chars": 2446,
+          "issues": [
+            {
+              "code": "tests_failed",
+              "message": "اختبارات الكود فشلت:   File \"/tmp/tmpleojueeg/test_part.py\", line 15, in run_tests /     assert update_part_status(db, 1, \"مكتمل\") == True /            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ / AssertionError",
+              "severity": "block"
+            }
+          ],
+          "grade": null,
+          "review": null,
+          "rejected_by": "الفحص الآلي"
+        }
+      ],
+      "folder": "proj-project-89f9f8/part_3"
+    }
+  ],
+  "missing": [
+    "تكامل التنبيهات مع حالة لوحة المكتب والتسليمات",
+    "إرسال تنبيهات عبر واتساب أو البريد الإلكتروني",
+    "تصميم واجهة رسومية لإدارة إعدادات البوت"
+  ],
+  "queued": [],
+  "assembly_issues": [],
+  "out_of_scope": [
+    "إرسال تنبيهات عبر واتساب أو البريد الإلكتروني",
+    "تصميم واجهة رسومية لإدارة إعدادات البوت"
+  ],
+  "deliverable": "outputs/run-20270102-093905-a263.md",
+  "finished_at": "2027-01-02T09:39:19+00:00"
+}

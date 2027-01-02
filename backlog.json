@@ -209,8 +209,11 @@
   {
     "id": "b28",
     "request": "تنبيه تليجرام: أول ما تسليم يخلص أو جزء يترفض.",
-    "status": "pending",
-    "note": ""
+    "status": "in_progress",
+    "note": "",
+    "run_id": "run-20270102-093905-a263",
+    "deliverable": "outputs/run-20270102-093905-a263.md",
+    "finished_at": "2027-01-02T09:39:19+00:00"
   },
   {
     "id": "b29",
