@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-02T09:39:04+00:00",
+  "at": "2027-01-02T16:37:30+00:00",
   "mode": "run",
   "reason": "",
   "code": 0,
@@ -23,8 +23,8 @@
   },
   "chain": "فشل طلب الدورة الجاية: HTTP Error 403: Forbidden",
   "status": "green",
-  "finished_at": "2027-01-02T09:39:19+00:00",
+  "finished_at": "2027-01-02T16:38:10+00:00",
   "budget_used": {
-    "gemini-3.5-flash-lite": 25
+    "gemini-3.5-flash-lite": 39
   }
 }

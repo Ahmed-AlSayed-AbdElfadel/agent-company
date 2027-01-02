@@ -153,6 +153,16 @@
 | جدول مقارنة المعايير والأرقام | proj-project-6dd5d1/part_2 | prompt_eng | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-6dd5d1/part_2/test_part.py |
 | اختيار الموديل الأصلح وكتابة التقرير النهائي | proj-project-6dd5d1/part_3 | software_eng | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-6dd5d1/part_3/test_part.py |
 
+## proj-project-819a20 — مراجعة تجربة المستخدم: تراجع الخطوات وتقول فين الزحمة قبل ال
+
+الطلب: مراجعة تجربة المستخدم: تراجع الخطوات وتقول فين الزحمة قبل البناء.
+
+| الجزء | الفولدر | الوكيل | الحالة | ملفات | اختبار |
+|-------|---------|--------|--------|-------|--------|
+| تحليل خطوات رحلة المستخدم الحالية | proj-project-819a20/part_1 | ux | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-819a20/part_1/test_part.py |
+| تحديد نقاط الزحمة والاحتقان في الواجهة | proj-project-819a20/part_2 | cyber | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-819a20/part_2/test_part.py |
+| سكريبت بايثون للتحقق من تدفق البيانات الرئيسي | proj-project-819a20/part_3 | data_eng | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-819a20/part_3/test_part.py |
+
 ## proj-project-89f9f8 — تنبيه تليجرام: أول ما تسليم يخلص أو جزء يترفض.
 
 الطلب: تنبيه تليجرام: أول ما تسليم يخلص أو جزء يترفض.
