@@ -6,16 +6,16 @@
     "mode": "live",
     "model": "gemini-3.5-flash-lite",
     "created_at": "2026-12-27T23:53:25+02:00",
-    "updated_at": "2027-01-01T22:07:00+00:00",
+    "updated_at": "2027-01-02T02:43:06+00:00",
     "usage": {
-      "date": "2027-01-01",
-      "runs": 4
+      "date": "2027-01-02",
+      "runs": 1
     },
     "last_skip": {
       "at": "2026-12-29T04:25:27+00:00",
       "reason": "الحد اليومي خلص (24/24)"
     },
-    "last_cycle_end": "2027-01-01T22:07:00+00:00"
+    "last_cycle_end": "2027-01-02T02:43:06+00:00"
   },
   "departments": [
     {
@@ -60,10 +60,10 @@
     }
   ],
   "totals": {
-    "tasks_done": 46,
+    "tasks_done": 47,
     "tasks_failed": 6,
     "running": false,
-    "tokens_today": 7278
+    "tokens_today": 13832
   },
   "seats": [
     {
@@ -124,10 +124,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 72361,
-      "last_summary": "خطة 2 أجزاء: متابعة الطلبات الناقصة: فتح الطلبات التي أُغلقت ناقصة وتكميلها بناءً على لوحة المكتب وحالة الكراسي وتجنب التكرار.",
-      "updated_at": "2027-01-01T22:07:00+00:00",
-      "tokens_today": 1270,
+      "tokens": 73981,
+      "last_summary": "خطة 4 أجزاء: إنشاء آلية تسليم جاهز للطباعة بضغطة زر واحدة لإنتاج ملف نهائي مطابق للمواصفات",
+      "updated_at": "2027-01-02T02:43:06+00:00",
+      "tokens_today": 1620,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -142,7 +142,7 @@
       "task": "",
       "tokens": 469,
       "last_summary": "مراجعة 2026-12-27: نقلل توكن المراجعة نفسها",
-      "updated_at": "2027-01-01T22:07:00+00:00",
+      "updated_at": "2027-01-02T02:43:06+00:00",
       "tokens_today": 0,
       "model": "gemini-3.1-flash-lite"
     },
@@ -158,7 +158,7 @@
       "task": "",
       "tokens": 2288,
       "last_summary": "هيكلة الواجهة الرئيسية HTML: اتقبل",
-      "updated_at": "2027-01-01T22:07:00+00:00",
+      "updated_at": "2027-01-02T02:43:06+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -174,7 +174,7 @@
       "task": "",
       "tokens": 6127,
       "last_summary": "تصميم",
-      "updated_at": "2027-01-01T22:07:00+00:00",
+      "updated_at": "2027-01-02T02:43:06+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -190,7 +190,7 @@
       "task": "",
       "tokens": 2822,
       "last_summary": "قائمة متطلبات البيانات والمواصفات: اتقبل",
-      "updated_at": "2027-01-01T22:07:00+00:00",
+      "updated_at": "2027-01-02T02:43:06+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -204,10 +204,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 2334,
-      "last_summary": "تنسيق الواجهة CSS: اتقبل",
-      "updated_at": "2027-01-01T22:07:00+00:00",
-      "tokens_today": 0,
+      "tokens": 3287,
+      "last_summary": "قائمة متطلبات التنسيق الجاهز للطباعة: اتقبل",
+      "updated_at": "2027-01-02T02:43:06+00:00",
+      "tokens_today": 953,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -222,7 +222,7 @@
       "task": "",
       "tokens": 68424,
       "last_summary": "كود سكريبت لتوليد التقرير اليومي وتصديره: اتقبل",
-      "updated_at": "2027-01-01T22:07:00+00:00",
+      "updated_at": "2027-01-02T02:43:06+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -238,8 +238,8 @@
       "task": "",
       "tokens": 40079,
       "last_summary": "ملف التشغيل الرئيسي للطلبات الناقصة main.py: اتقبل",
-      "updated_at": "2027-01-01T22:07:00+00:00",
-      "tokens_today": 1333,
+      "updated_at": "2027-01-02T02:43:06+00:00",
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -254,7 +254,7 @@
       "task": "",
       "tokens": 15244,
       "last_summary": "واجهة سطر الأوامر التشغيلية الرئيسية: اتقبل",
-      "updated_at": "2027-01-01T22:07:00+00:00",
+      "updated_at": "2027-01-02T02:43:06+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -270,7 +270,7 @@
       "task": "",
       "tokens": 73071,
       "last_summary": "هيكل بيانات الكراسي والحالة: اترفض",
-      "updated_at": "2027-01-01T22:07:00+00:00",
+      "updated_at": "2027-01-02T02:43:06+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -284,10 +284,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 38476,
-      "last_summary": "واجهة سطر الأوامر الرئيسية لنظام الحماية: اتقبل",
-      "updated_at": "2027-01-01T22:07:00+00:00",
-      "tokens_today": 0,
+      "tokens": 39841,
+      "last_summary": "إعداد وحدة التصدير البرمجية لملفات الطباعة: اتقبل",
+      "updated_at": "2027-01-02T02:43:06+00:00",
+      "tokens_today": 1365,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -300,10 +300,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 129982,
+      "tokens": 131884,
       "last_summary": "3/3 معيار",
-      "updated_at": "2027-01-01T22:07:00+00:00",
-      "tokens_today": 1000,
+      "updated_at": "2027-01-02T02:43:06+00:00",
+      "tokens_today": 1902,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -316,10 +316,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 199745,
-      "last_summary": "approve — 10/10",
-      "updated_at": "2027-01-01T22:07:00+00:00",
-      "tokens_today": 2059,
+      "tokens": 203904,
+      "last_summary": "approve — 9/10",
+      "updated_at": "2027-01-02T02:43:06+00:00",
+      "tokens_today": 4159,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -332,10 +332,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 26711,
+      "tokens": 28115,
       "last_summary": "3/3 معيار",
-      "updated_at": "2027-01-01T22:07:00+00:00",
-      "tokens_today": 526,
+      "updated_at": "2027-01-02T02:43:06+00:00",
+      "tokens_today": 1404,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -350,7 +350,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2027-01-01T22:07:00+00:00",
+      "updated_at": "2027-01-02T02:43:06+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -366,7 +366,7 @@
       "task": "",
       "tokens": 943,
       "last_summary": "اقتراح مهام جديدة للشركة: اتقبل",
-      "updated_at": "2027-01-01T22:07:00+00:00",
+      "updated_at": "2027-01-02T02:43:06+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -380,10 +380,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 20765,
+      "tokens": 21108,
       "last_summary": "ملخص",
-      "updated_at": "2027-01-01T22:07:00+00:00",
-      "tokens_today": 286,
+      "updated_at": "2027-01-02T02:43:06+00:00",
+      "tokens_today": 343,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -398,7 +398,7 @@
       "task": "",
       "tokens": 3610,
       "last_summary": "دليل النبرة واللهجة المصرية الموحدة: اتقبل",
-      "updated_at": "2027-01-01T22:07:00+00:00",
+      "updated_at": "2027-01-02T02:43:06+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -414,7 +414,7 @@
       "task": "",
       "tokens": 6121,
       "last_summary": "دليل الاستخدام وسياسة التعامل مع الطلبات المكررة: اتقبل",
-      "updated_at": "2027-01-01T22:07:00+00:00",
+      "updated_at": "2027-01-02T02:43:06+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -430,7 +430,7 @@
       "task": "",
       "tokens": 2510,
       "last_summary": "قالب التقرير اليومي وتجميع البيانات: اتقبل",
-      "updated_at": "2027-01-01T22:07:00+00:00",
+      "updated_at": "2027-01-02T02:43:06+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -446,7 +446,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2027-01-01T22:07:00+00:00",
+      "updated_at": "2027-01-02T02:43:06+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -462,7 +462,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2027-01-01T22:07:00+00:00",
+      "updated_at": "2027-01-02T02:43:06+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -478,7 +478,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2027-01-01T22:07:00+00:00",
+      "updated_at": "2027-01-02T02:43:06+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -494,7 +494,7 @@
       "task": "",
       "tokens": 2418,
       "last_summary": "هيكل بيانات المنتج وتحليل المدخلات: اتقبل",
-      "updated_at": "2027-01-01T22:07:00+00:00",
+      "updated_at": "2027-01-02T02:43:06+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -510,8 +510,8 @@
       "task": "",
       "tokens": 5934,
       "last_summary": "فحص وتحديد الطلبات الناقصة: اتقبل",
-      "updated_at": "2027-01-01T22:07:00+00:00",
-      "tokens_today": 804,
+      "updated_at": "2027-01-02T02:43:06+00:00",
+      "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -526,7 +526,7 @@
       "task": "",
       "tokens": 4855,
       "last_summary": "جدول مقارنة المعايير والأرقام: اتقبل",
-      "updated_at": "2027-01-01T22:07:00+00:00",
+      "updated_at": "2027-01-02T02:43:06+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -542,7 +542,7 @@
       "task": "",
       "tokens": 861,
       "last_summary": "اقترح 3 حاجات (معتمد للمراجعة)",
-      "updated_at": "2027-01-01T22:07:00+00:00",
+      "updated_at": "2027-01-02T02:43:06+00:00",
       "tokens_today": 0,
       "model": "gemma-4-26b-a4b-it"
     },
@@ -558,7 +558,7 @@
       "task": "",
       "tokens": 0,
       "last_summary": "",
-      "updated_at": "2027-01-01T22:07:00+00:00",
+      "updated_at": "2027-01-02T02:43:06+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -574,7 +574,7 @@
       "task": "",
       "tokens": 53627,
       "last_summary": "اختيار الموديل الأصلح وكتابة التقرير النهائي: اتقبل",
-      "updated_at": "2027-01-01T22:07:00+00:00",
+      "updated_at": "2027-01-02T02:43:06+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -590,7 +590,7 @@
       "task": "",
       "tokens": 56803,
       "last_summary": "برنامج التشغيل الرئيسي للصور والأوصاف: اتقبل",
-      "updated_at": "2027-01-01T22:07:00+00:00",
+      "updated_at": "2027-01-02T02:43:06+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -606,7 +606,7 @@
       "task": "",
       "tokens": 50639,
       "last_summary": "تنفيذ سكريبت اختبار الفشل: اتقبل",
-      "updated_at": "2027-01-01T22:07:00+00:00",
+      "updated_at": "2027-01-02T02:43:06+00:00",
       "tokens_today": 0,
       "model": "gemini-3.5-flash-lite"
     },
@@ -620,10 +620,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 22220,
-      "last_summary": "تصميم خوارزمية فحص التكرار: اتقبل",
-      "updated_at": "2027-01-01T22:07:00+00:00",
-      "tokens_today": 0,
+      "tokens": 23368,
+      "last_summary": "ملف التشغيل الرئيسي وتكامل النظام: اتقبل",
+      "updated_at": "2027-01-02T02:43:06+00:00",
+      "tokens_today": 1148,
       "model": "gemini-3.5-flash-lite"
     },
     {
@@ -636,10 +636,10 @@
       "hired": true,
       "status": "idle",
       "task": "",
-      "tokens": 19508,
-      "last_summary": "تقرير رصد الفشل: اتقبل",
-      "updated_at": "2027-01-01T22:07:00+00:00",
-      "tokens_today": 0,
+      "tokens": 20446,
+      "last_summary": "جدول معايير فحص جودة ملف الطباعة: اتقبل",
+      "updated_at": "2027-01-02T02:43:06+00:00",
+      "tokens_today": 938,
       "model": "gemini-3.5-flash-lite"
     }
   ],
@@ -775,6 +775,34 @@
     }
   ],
   "handoffs": [
+    {
+      "id": "ho-1e13d75b63",
+      "from": "orchestrator",
+      "to": "windows",
+      "label": "ملف التشغيل الرئيسي وتكامل النظام",
+      "at": "2027-01-02T02:43:03+00:00"
+    },
+    {
+      "id": "ho-e4075ffc64",
+      "from": "orchestrator",
+      "to": "data_eng",
+      "label": "إعداد وحدة التصدير البرمجية لملفات الطباعة",
+      "at": "2027-01-02T02:42:55+00:00"
+    },
+    {
+      "id": "ho-477644194d",
+      "from": "orchestrator",
+      "to": "motion",
+      "label": "قائمة متطلبات التنسيق الجاهز للطباعة",
+      "at": "2027-01-02T02:42:54+00:00"
+    },
+    {
+      "id": "ho-f0f1e35894",
+      "from": "orchestrator",
+      "to": "cyber",
+      "label": "جدول معايير فحص جودة ملف الطباعة",
+      "at": "2027-01-02T02:42:54+00:00"
+    },
     {
       "id": "ho-197160add7",
       "from": "orchestrator",
@@ -1026,69 +1054,57 @@
       "to": "mobile",
       "label": "ملف التشغيل الرئيسي للبرنامج (CLI)",
       "at": "2026-12-30T09:57:37+00:00"
-    },
-    {
-      "id": "ho-84a4bc4b3d",
-      "from": "orchestrator",
-      "to": "social",
-      "label": "دليل النبرة واللهجة المصرية الموحدة",
-      "at": "2026-12-30T09:57:33+00:00"
-    },
-    {
-      "id": "ho-19dd416e94",
-      "from": "orchestrator",
-      "to": "frontend",
-      "label": "تعديل نظام مراقبة التوكنز ليعرض التنبيهات بالمصري",
-      "at": "2026-12-30T09:57:32+00:00"
-    },
-    {
-      "id": "ho-6d868d5fc2",
-      "from": "orchestrator",
-      "to": "cyber",
-      "label": "تحديث بوابات الجودة بالمعايير المصرية",
-      "at": "2026-12-30T09:57:31+00:00"
-    },
-    {
-      "id": "ho-ffd4c8b2f2",
-      "from": "orchestrator",
-      "to": "software_eng",
-      "label": "الملف الرئيسي للتشغيل CLI",
-      "at": "2026-12-30T02:42:58+00:00"
     }
   ],
   "last_run": {
-    "id": "run-20270101-220651-d79a",
-    "request": "متابعة الطلبات الناقصة: تفتح الطلبات اللي اتقفلت ناقصة وتكمّلها.",
-    "goal": "متابعة الطلبات الناقصة: فتح الطلبات التي أُغلقت ناقصة وتكميلها بناءً على لوحة المكتب وحالة الكراسي وتجنب التكرار.",
+    "id": "run-20270102-024250-35b4",
+    "request": "تسليم جاهز للطباعة: التسليم يطلع ملف نهائي بضغطة.",
+    "goal": "إنشاء آلية تسليم جاهز للطباعة بضغطة زر واحدة لإنتاج ملف نهائي مطابق للمواصفات",
     "status": "partial",
-    "at": "2027-01-01T22:07:00+00:00",
-    "deliverable": "outputs/run-20270101-220651-d79a.md",
+    "at": "2027-01-02T02:43:06+00:00",
+    "deliverable": "outputs/run-20270102-024250-35b4.md",
     "tokens": 0,
     "error": "",
     "missing": [
-      "إعادة تصميم واجهة لوحة المكتب بالكامل",
-      "تنفيذ مهام خارج نطاق الطلبات الناقصة المحددة مسبقاً"
+      "تصميم واجهة مستخدم رسومية لتنفيذ الطباعة",
+      "الربط التلقائي مع أجهزة الطابعات الفعلية عبر الشبكة"
     ],
     "parts": [
       {
-        "title": "فحص وتحديد الطلبات الناقصة",
-        "verdict": "approved",
-        "score": 9,
-        "attempts": 1,
-        "seat": "analyst",
-        "kind": "list"
-      },
-      {
-        "title": "ملف التشغيل الرئيسي للطلبات الناقصة main.py",
+        "title": "إعداد وحدة التصدير البرمجية لملفات الطباعة",
         "verdict": "approved",
         "score": 10,
         "attempts": 1,
-        "seat": "frontend",
+        "seat": "data_eng",
         "kind": "code"
+      },
+      {
+        "title": "ملف التشغيل الرئيسي وتكامل النظام",
+        "verdict": "approved",
+        "score": 9,
+        "attempts": 1,
+        "seat": "windows",
+        "kind": "code"
+      },
+      {
+        "title": "قائمة متطلبات التنسيق الجاهز للطباعة",
+        "verdict": "approved",
+        "score": 10,
+        "attempts": 1,
+        "seat": "motion",
+        "kind": "list"
+      },
+      {
+        "title": "جدول معايير فحص جودة ملف الطباعة",
+        "verdict": "approved",
+        "score": 9,
+        "attempts": 1,
+        "seat": "cyber",
+        "kind": "table"
       }
     ]
   },
-  "server_time": "2027-01-01T22:07:00+00:00",
+  "server_time": "2027-01-02T02:43:06+00:00",
   "settings": {
     "model": "gemini-3.5-flash-lite",
     "candidates": 1,
@@ -1106,6 +1122,10 @@
   "candidates": 1,
   "recent_requests": [
     {
+      "at": "2027-01-02T02:43:06+00:00",
+      "request": "تسليم جاهز للطباعة: التسليم يطلع ملف نهائي بضغطة."
+    },
+    {
       "at": "2027-01-01T22:07:00+00:00",
       "request": "متابعة الطلبات الناقصة: تفتح الطلبات اللي اتقفلت ناقصة وتكمّلها."
     },
@@ -1120,10 +1140,6 @@
     {
       "at": "2027-01-01T00:20:04+00:00",
       "request": "حماية من التكرار: نفس الطلب مرتين مايعملش شغل مكرر ولا يحرق توكنز."
-    },
-    {
-      "at": "2026-12-31T11:36:52+00:00",
-      "request": "عربي كامل: الطلب والمخرج والتقارير كلها عربي من غير خلط."
     }
   ]
 }

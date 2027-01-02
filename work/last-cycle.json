@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T22:06:51+00:00",
+  "at": "2027-01-02T02:42:05+00:00",
   "mode": "run",
   "reason": "",
   "code": 0,
@@ -16,6 +16,27 @@
     "product": "gemini-3.1-flash-lite",
     "updater": "gemma-4-26b-a4b-it"
   },
+  "models": {
+    "count": 39,
+    "winner": "gemini-3-flash-preview",
+    "media": {},
+    "structured": {
+      "gemini-3-flash-preview": {
+        "ok": true,
+        "sample": "{\"ok\":true,\"note\":\"تم\"}"
+      }
+    },
+    "working": [
+      "gemini-3-flash-preview"
+    ],
+    "rejected": {
+      "gemini-3.8-flash": "The read operation timed out",
+      "gemini-3.6-flash": "The read operation timed out",
+      "gemini-3.1-flash-lite": "مش محتاجينه — اللي قبله رد فعلًا",
+      "gemini-4-hydrogen": "مش محتاجينه — اللي قبله رد فعلًا",
+      "gemini-helium": "مش محتاجينه — اللي قبله رد فعلًا"
+    }
+  },
   "models_served": {
     "orchestrator": "gemini-3.5-flash-lite",
     "writer": "gemini-3.5-flash-lite",
@@ -23,8 +44,8 @@
   },
   "chain": "فشل طلب الدورة الجاية: HTTP Error 403: Forbidden",
   "status": "green",
-  "finished_at": "2027-01-01T22:07:00+00:00",
+  "finished_at": "2027-01-02T02:43:07+00:00",
   "budget_used": {
-    "gemini-3.5-flash-lite": 46
+    "gemini-3.5-flash-lite": 14
   }
 }

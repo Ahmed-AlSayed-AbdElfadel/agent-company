@@ -202,6 +202,17 @@
 | تنفيذ سكريبت اختبار الفشل | proj-project-b8fe64/part_2 | android | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-b8fe64/part_2/test_part.py |
 | تقرير رصد الفشل | proj-project-b8fe64/part_3 | cyber | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-b8fe64/part_3/test_part.py |
 
+## proj-project-d5cb08 — تسليم جاهز للطباعة: التسليم يطلع ملف نهائي بضغطة.
+
+الطلب: تسليم جاهز للطباعة: التسليم يطلع ملف نهائي بضغطة.
+
+| الجزء | الفولدر | الوكيل | الحالة | ملفات | اختبار |
+|-------|---------|--------|--------|-------|--------|
+| إعداد وحدة التصدير البرمجية لملفات الطباعة | proj-project-d5cb08/part_1 | data_eng | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-d5cb08/part_1/test_part.py |
+| ملف التشغيل الرئيسي وتكامل النظام | proj-project-d5cb08/part_2 | windows | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-d5cb08/part_2/test_part.py |
+| قائمة متطلبات التنسيق الجاهز للطباعة | proj-project-d5cb08/part_3 | motion | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-d5cb08/part_3/test_part.py |
+| جدول معايير فحص جودة ملف الطباعة | proj-project-d5cb08/part_4 | cyber | approved | part.md، part.meta.json، part.spec.json، test_part.py | proj-project-d5cb08/part_4/test_part.py |
+
 ## proj-project-e82670 — بحث من جيت هب: الشركة تدوّر على مشاريع مفتوحة شبه اللي بتعمل
 
 الطلب: بحث من جيت هب: الشركة تدوّر على مشاريع مفتوحة شبه اللي بتعمله وتاخد منها أفكار أو كود مفيد.

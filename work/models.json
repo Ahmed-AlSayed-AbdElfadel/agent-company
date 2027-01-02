@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T00:19:47+00:00",
+  "at": "2027-01-02T02:42:50+00:00",
   "count": 39,
   "models": [
     "gemma-4-26b-a4b-it",
@@ -45,9 +45,8 @@
   "probes": {
     "gemini-3.8-flash": {
       "ok": false,
-      "http": 503,
-      "status": "UNAVAILABLE",
-      "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+      "http": 0,
+      "error": "The read operation timed out",
       "listed": true
     },
     "gemini-3.6-flash": {

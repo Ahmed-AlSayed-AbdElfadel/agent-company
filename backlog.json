@@ -200,8 +200,11 @@
   {
     "id": "b27",
     "request": "تسليم جاهز للطباعة: التسليم يطلع ملف نهائي بضغطة.",
-    "status": "pending",
-    "note": ""
+    "status": "in_progress",
+    "note": "",
+    "run_id": "run-20270102-024250-35b4",
+    "deliverable": "outputs/run-20270102-024250-35b4.md",
+    "finished_at": "2027-01-02T02:43:06+00:00"
   },
   {
     "id": "b28",
